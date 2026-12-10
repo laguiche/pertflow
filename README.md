@@ -65,7 +65,7 @@ affiche et exporte. Elle demande, elle, une petite installation :
 
 ```bash
 cd tools && npm install && npx playwright install chromium
-npm test          # 46 tests, ~185 s
+npm test          # 47 tests, ~190 s
 ```
 
 Tout est détaillé dans [`tools/README.md`](tools/README.md).

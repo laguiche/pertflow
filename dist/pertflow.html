@@ -2478,7 +2478,7 @@ button.synth-goto.review-cr { white-space: nowrap; }
 </style>
 </head>
 <body>
-  <script>window.PERTFLOW_BUILD = {"date":"10/12/2026","tag":"v0.35"};</script>
+  <script>window.PERTFLOW_BUILD = {"date":"11/12/2026","tag":"v0.36"};</script>
 
   <!-- ── Dialogue Paramètres ──────────────────────────────────────────────── -->
   <div id="settings-dialog">
@@ -29271,6 +29271,10 @@ function pertSharedPublish(node) {
   // a besoin tout de suite (c'est elle qui dit « à moi »).
   if (!pertSanitizeLotId(meta.lot_id)) meta.lot_id = pertGenLotId();
   node.properties.shared = { owner: meta.lot_id, owner_title: pertCollabText(meta.title, PERT_SHARED_TITLE_MAX) };
+  // v0.36 : partager, c'est aussi faire figurer le jalon dans la vue stratégique (case
+  // « Afficher dans la vue stratégique » cochée). L'inverse n'est pas vrai : ne plus
+  // partager laisse la case cochée.
+  node.properties.strategic = true;
   pertSharedAfterChange(node);
   showToast("« " + (node.properties.label || "Jalon") + " » est publié : sauvegardez, les autres "
     + "plannings pourront s'y abonner en lisant ce fichier");
@@ -29280,6 +29284,9 @@ function pertSharedPublish(node) {
 function pertSharedUnpublish(node) {
   if (!pertSharedIsMine(node)) return;
   delete node.properties.shared;
+  // v0.36 : la case, affichée cochée tant que le jalon était partagé, le reste — y
+  // compris pour un jalon publié avant la v0.36, qui ne portait pas la propriété.
+  node.properties.strategic = true;
   pertSharedAfterChange(node);
   showToast("« " + (node.properties.label || "Jalon") + " » n'est plus partagé. Les plannings "
     + "abonnés le verront « sans propriétaire » à leur prochaine mise à jour.");
@@ -29316,6 +29323,9 @@ function pertSharedUnsubscribe(node) {
   if (!pertSharedIsCopy(node) || pertIsLotNode(node)) return;
   delete node.properties.shared;
   node.properties.uid = pertGenMilestoneUid();
+  // v0.36 : détaché, il garde la case « Afficher dans la vue stratégique » cochée (copie
+  // d'avant la v0.36 comprise) — on ne le fait pas disparaître de la vue en silence.
+  node.properties.strategic = true;
   pertSharedAfterChange(node);
   showToast("Jalon détaché : il reste dans votre planning comme jalon ordinaire, sa date ne suivra plus celle de son propriétaire");
 }
@@ -29425,6 +29435,9 @@ function pertSharedCopyProps(item, cat) {
   p.deliverables = pertSanitizeDeliverables(p.deliverables);
   p.shared = { owner: item.owner, owner_title: item.owner_title, rev: cat.revision || undefined,
                read_at: pertLocalStamp(new Date()) };
+  // v0.36 : une copie est un jalon partagé, donc cochée pour la vue stratégique ; détachée
+  // (pertSharedUnsubscribe), elle y reste.
+  p.strategic = true;
   if (item.forecastISO) {
     p.shared.forecast = item.forecastISO;
     p.shared.forecast_from = cat.title + (cat.revision ? " rév. " + cat.revision : "");
@@ -33104,6 +33117,10 @@ const PERT_STRAT_PILOT = "";            // clé de couloir des nœuds qui ne vie
 
 // Jalons conservés au niveau 1/2 (au niveau 3 s'y ajoutent ceux du lot détaillé).
 //  - les jalons partagés (publiés ou copies) ;
+//  - v0.36 : les jalons cochés « Afficher dans la vue stratégique » (properties.strategic,
+//    case du panneau). Un jalon non partagé peut compter autant qu'un jalon partagé ;
+//    publier coche la case, ne plus partager ne la décoche pas. Un jalon de lot cochée
+//    dans son planning l'est aussi dans le maître (la propriété voyage avec le nœud) ;
 //  - dans un planning maître, les jalons du PILOTE (ceux qui ne viennent d'aucun lot :
 //    jalons clients) — dans un planning ordinaire, cette notion n'existe pas ;
 //  - en option, les jalons typés (DOTD / COTD / Ingénierie) ;
@@ -33112,6 +33129,7 @@ function pertStratKept(node, opts, master) {
   if (!node || node.type !== "pert/milestone" || !node.properties) return false;
   if (node.properties.anchor) return false;
   if (window.pertIsShared && pertIsShared(node)) return true;
+  if (node.properties.strategic === true) return true;
   if (master && !pertStratLotOf(node)) return true;
   if (opts.typed && window.pertMilestoneTag && pertMilestoneTag(node.properties.tag)) return true;
   if (opts.level === 3 && pertStratLotOf(node) === opts.lot) return true;
@@ -36107,6 +36125,19 @@ function showProperties(node) {
       node.updateSize();
       node.setDirtyCanvas(true, true);
     });
+    // v0.36 Jalon affiché dans la vue stratégique au même titre qu'un jalon partagé
+    // (properties.strategic, lu par pertStratKept). Lecture seule : aucun calcul, aucun
+    // dessin sur le nœud. Un jalon partagé y figure toujours : la case est alors cochée
+    // et grisée ; publier la coche, ne plus partager la laisse cochée.
+    const sharedNow = !!(window.pertIsShared && pertIsShared(node));
+    const stratCb = buildCheckbox(content, "Afficher dans la vue stratégique",
+      sharedNow || node.properties.strategic === true,
+      v => { node.properties.strategic = v; },
+      sharedNow ? "Un jalon partagé figure toujours dans la vue stratégique."
+                : "Fait figurer ce jalon dans la vue stratégique, comme un jalon partagé. "
+                  + "Sans effet sur le calcul ; les retouches de la vue permettent encore de le masquer.");
+    stratCb.id = "milestone-strategic";
+    stratCb.disabled = sharedNow;
 
     // Note libre (comme l'Activite, #12). Panneau uniquement — jamais rendue sur le
     // nœud. Pas de updateSize ni de setDirtyCanvas : la note n'affecte pas l'apparence.

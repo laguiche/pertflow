@@ -37,7 +37,7 @@ cd tools && npm install && npx playwright install chromium && npm test
 
 ```bash
 cd tools
-npm test                        # toute la suite (48 tests, ~190 s)
+npm test                        # toute la suite (47 tests, ~190 s)
 node run-smokes.js -v           # idem, en affichant la sortie de chaque test
 node run-smokes.js import s9    # seulement les tests dont le nom contient "import" ou "s9"
 node smoke-suivi.js             # un test isolé (c'est ainsi qu'on débogue)
@@ -47,7 +47,7 @@ Le lanceur rend `0` si tout passe, `1` sinon, et rejoue en fin de compte rendu l
 tests en échec. Chaque `smoke*.js` reste un **programme autonome** : le contrat entre lui et le
 lanceur se limite au code de sortie, il n'y a aucun framework de test à apprendre.
 
-**Attendu sur `main` : 48/48.** Un test rouge sur un dépôt fraîchement cloné est un bug, pas une
+**Attendu sur `main` : 47/47.** Un test rouge sur un dépôt fraîchement cloné est un bug, pas une
 fatalité — signalez-le.
 
 ---
@@ -259,6 +259,16 @@ positions, durées, cibles et uid ; remplacement cohérent (groupes, registre de
 vide laissée vide ; le planning ouvert n'est pas modifié ; rouverte, la copie présente les mêmes
 contrôles en défaut et, sur un planning sain, les mêmes dates. Cinq mutations éprouvées (liste
 noire au lieu de blanche, lien perdu, remplacement incohérent, révision avancée, historique gardé).
+
+`smoke-jalon-strategique.js` (v0.36) couvre la case « Afficher dans la vue stratégique » d'un
+jalon, cochée par le vrai panneau : un jalon ordinaire reste hors de la vue, coché il y entre (posé
+sur la barre de sa tâche), Ctrl+Z le retire, les retouches le masquent encore ; publier coche la
+case et la grise, ne plus partager la laisse cochée (jalon publié avant la v0.36 compris) ; une
+copie d'abonnement naît cochée et le reste détachée ; la propriété est sauvegardée et relue, un
+ancien fichier ne fait rien apparaître ; dans un planning maître, un jalon coché dans son lot figure
+dans la vue et son panneau reste en lecture seule. Rejoué sur le bundle. Cinq mutations éprouvées
+(case ignorée par la vue, publier sans cocher, ne plus partager sans garder la case, case active
+sur un jalon partagé, copie non cochée).
 
 `smoke-macro-taches.js` (46ᵉ test, v0.33) couvre le champ « Macro-tâche » : valeur vide par défaut
 et sur un `.pert` antérieur, saisie dans le panneau (liste des valeurs déjà saisies), AUCUN effet

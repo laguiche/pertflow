@@ -11,6 +11,21 @@ dans l'historique git, et l'architecture dans [`conception.md`](conception.md)).
 
 ---
 
+## v0.36 — 11/12/2026 · Des jalons non partagés dans la vue stratégique
+
+- **Nouvelle case « Afficher dans la vue stratégique »** dans le panneau d'un jalon : un jalon
+  important qui n'est partagé avec aucun autre planning figure alors dans la vue stratégique au
+  même titre qu'un jalon partagé — à l'écran, à l'impression, dans le PowerPoint et l'Excel.
+  Il s'y comporte comme les autres : posé sur la barre de sa tâche quand c'est possible,
+  masquable dans ✎ Retouches.
+- **Publier un jalon coche la case** ; ne plus le partager la laisse cochée (à vous de la
+  décocher). Tant qu'un jalon est partagé, il figure toujours dans la vue : la case est grisée.
+  Un jalon auquel vous êtes abonné arrive coché, et le reste si vous le détachez.
+- **Planning maître** : un jalon de lot coché dans le planning de son lot figure dans la vue
+  stratégique du maître après synchronisation.
+- Rien ne change pour les fichiers existants : aucun jalon n'apparaît de lui-même, sauf les jalons
+  publiés, qui y figuraient déjà.
+
 ## v0.35 — 10/12/2026 · PertFlow ne parle plus que son propre format
 
 - **L'import et l'export vers l'ancien outil de planification sous Excel sont retirés.** Le bouton
