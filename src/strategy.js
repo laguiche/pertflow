@@ -39,6 +39,10 @@ const PERT_STRAT_PILOT = "";            // clé de couloir des nœuds qui ne vie
 
 // Jalons conservés au niveau 1/2 (au niveau 3 s'y ajoutent ceux du lot détaillé).
 //  - les jalons partagés (publiés ou copies) ;
+//  - v0.36 : les jalons cochés « Afficher dans la vue stratégique » (properties.strategic,
+//    case du panneau). Un jalon non partagé peut compter autant qu'un jalon partagé ;
+//    publier coche la case, ne plus partager ne la décoche pas. Un jalon de lot cochée
+//    dans son planning l'est aussi dans le maître (la propriété voyage avec le nœud) ;
 //  - dans un planning maître, les jalons du PILOTE (ceux qui ne viennent d'aucun lot :
 //    jalons clients) — dans un planning ordinaire, cette notion n'existe pas ;
 //  - en option, les jalons typés (DOTD / COTD / Ingénierie) ;
@@ -47,6 +51,7 @@ function pertStratKept(node, opts, master) {
   if (!node || node.type !== "pert/milestone" || !node.properties) return false;
   if (node.properties.anchor) return false;
   if (window.pertIsShared && pertIsShared(node)) return true;
+  if (node.properties.strategic === true) return true;
   if (master && !pertStratLotOf(node)) return true;
   if (opts.typed && window.pertMilestoneTag && pertMilestoneTag(node.properties.tag)) return true;
   if (opts.level === 3 && pertStratLotOf(node) === opts.lot) return true;

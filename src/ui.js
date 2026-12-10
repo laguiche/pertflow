@@ -952,6 +952,19 @@ function showProperties(node) {
       node.updateSize();
       node.setDirtyCanvas(true, true);
     });
+    // v0.36 Jalon affiché dans la vue stratégique au même titre qu'un jalon partagé
+    // (properties.strategic, lu par pertStratKept). Lecture seule : aucun calcul, aucun
+    // dessin sur le nœud. Un jalon partagé y figure toujours : la case est alors cochée
+    // et grisée ; publier la coche, ne plus partager la laisse cochée.
+    const sharedNow = !!(window.pertIsShared && pertIsShared(node));
+    const stratCb = buildCheckbox(content, "Afficher dans la vue stratégique",
+      sharedNow || node.properties.strategic === true,
+      v => { node.properties.strategic = v; },
+      sharedNow ? "Un jalon partagé figure toujours dans la vue stratégique."
+                : "Fait figurer ce jalon dans la vue stratégique, comme un jalon partagé. "
+                  + "Sans effet sur le calcul ; les retouches de la vue permettent encore de le masquer.");
+    stratCb.id = "milestone-strategic";
+    stratCb.disabled = sharedNow;
 
     // Note libre (comme l'Activite, #12). Panneau uniquement — jamais rendue sur le
     // nœud. Pas de updateSize ni de setDirtyCanvas : la note n'affecte pas l'apparence.

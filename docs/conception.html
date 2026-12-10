@@ -244,7 +244,8 @@ sauvegarde suivante.</p>
 <li>Un <code>.pert</code> antérieur ne porte ni <code>charge_mode</code> ni <code>charge_hours</code> : les défauts du constructeur
     subsistent (LiteGraph <strong>fusionne</strong> les propriétés sérialisées sur celles du nœud neuf) →
     <strong>aucune migration</strong>.</li>
-<li><strong>Jalon</strong> (<code>pert/milestone</code>) : <code>uid, label, due_date, tag</code> (<code>"" | DOTD | COTD | ING</code>).</li>
+<li><strong>Jalon</strong> (<code>pert/milestone</code>) : <code>uid, label, due_date, tag</code> (<code>"" | DOTD | COTD | ING</code>),
+  <code>strategic</code> (v0.36, booléen : figure dans la vue stratégique ; absent = non).</li>
 <li><strong>Label</strong> (<code>pert/label</code>) : <code>uid, text</code> (aucun lien, hors calcul).</li>
 </ul>
 <hr />
@@ -584,7 +585,12 @@ les modifications. Le circuit est donc : décider en revue → clore → chaque 
 tâches, jalons partagés au premier plan. <strong>Une lecture</strong>, au même rang que l'avancement et les
 risques : rien n'est écrit, ni dans le graphe ni dans <code>meta</code>.</p>
 <ul>
-<li><strong>Jalons conservés</strong> : partagés, du pilote (maître), typés en option. Le reste est <em>traversé</em>.</li>
+<li><strong>Jalons conservés</strong> : partagés, cochés « Afficher dans la vue stratégique »
+  (<code>properties.strategic</code>, v0.36), du pilote (maître), typés en option. Le reste est <em>traversé</em>.
+  La case est une propriété du NŒUD, pas une retouche de <code>meta.strategy</code> : elle voyage avec le
+  jalon (un jalon de lot coché dans son planning l'est dans le maître) et se sauvegarde avec lui.
+  Publier, s'abonner et détacher la mettent à <code>true</code> ; ne plus partager ne la remet jamais à
+  <code>false</code> (décision utilisateur). Les retouches gardent le dernier mot pour masquer.</li>
 <li><strong>Regroupement DÉCLARÉ (v0.33)</strong> : une barre = les tâches de même clé lot | groupe |
   macro-tâche (<code>properties.macro_task</code>) ; une tâche sans macro-tâche est sa propre barre. Le
   regroupement <em>calculé</em> des v0.31-v0.32 (fusion des parallèles et des enchaînements, chaque fusion

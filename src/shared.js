@@ -289,6 +289,10 @@ function pertSharedPublish(node) {
   // a besoin tout de suite (c'est elle qui dit « à moi »).
   if (!pertSanitizeLotId(meta.lot_id)) meta.lot_id = pertGenLotId();
   node.properties.shared = { owner: meta.lot_id, owner_title: pertCollabText(meta.title, PERT_SHARED_TITLE_MAX) };
+  // v0.36 : partager, c'est aussi faire figurer le jalon dans la vue stratégique (case
+  // « Afficher dans la vue stratégique » cochée). L'inverse n'est pas vrai : ne plus
+  // partager laisse la case cochée.
+  node.properties.strategic = true;
   pertSharedAfterChange(node);
   showToast("« " + (node.properties.label || "Jalon") + " » est publié : sauvegardez, les autres "
     + "plannings pourront s'y abonner en lisant ce fichier");
@@ -298,6 +302,9 @@ function pertSharedPublish(node) {
 function pertSharedUnpublish(node) {
   if (!pertSharedIsMine(node)) return;
   delete node.properties.shared;
+  // v0.36 : la case, affichée cochée tant que le jalon était partagé, le reste — y
+  // compris pour un jalon publié avant la v0.36, qui ne portait pas la propriété.
+  node.properties.strategic = true;
   pertSharedAfterChange(node);
   showToast("« " + (node.properties.label || "Jalon") + " » n'est plus partagé. Les plannings "
     + "abonnés le verront « sans propriétaire » à leur prochaine mise à jour.");
@@ -334,6 +341,9 @@ function pertSharedUnsubscribe(node) {
   if (!pertSharedIsCopy(node) || pertIsLotNode(node)) return;
   delete node.properties.shared;
   node.properties.uid = pertGenMilestoneUid();
+  // v0.36 : détaché, il garde la case « Afficher dans la vue stratégique » cochée (copie
+  // d'avant la v0.36 comprise) — on ne le fait pas disparaître de la vue en silence.
+  node.properties.strategic = true;
   pertSharedAfterChange(node);
   showToast("Jalon détaché : il reste dans votre planning comme jalon ordinaire, sa date ne suivra plus celle de son propriétaire");
 }
@@ -443,6 +453,9 @@ function pertSharedCopyProps(item, cat) {
   p.deliverables = pertSanitizeDeliverables(p.deliverables);
   p.shared = { owner: item.owner, owner_title: item.owner_title, rev: cat.revision || undefined,
                read_at: pertLocalStamp(new Date()) };
+  // v0.36 : une copie est un jalon partagé, donc cochée pour la vue stratégique ; détachée
+  // (pertSharedUnsubscribe), elle y reste.
+  p.strategic = true;
   if (item.forecastISO) {
     p.shared.forecast = item.forecastISO;
     p.shared.forecast_from = cat.title + (cat.revision ? " rév. " + cat.revision : "");

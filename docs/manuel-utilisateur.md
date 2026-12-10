@@ -179,6 +179,9 @@ Il peut porter :
   (voir §4) — le nœud affiche l'une ou l'autre : `Cible : 01/10/26` ou `Cible : T0+6 mois` ;
 - un **tag** de type (aucun / **DOTD** / **COTD** / **Ingénierie**), affiché sous forme de
   **pastille colorée** — utile pour marquer les jalons contractuels majeurs ;
+- la case **Afficher dans la vue stratégique** : le jalon y figure alors au même titre qu'un
+  jalon partagé (§ « Restituer la stratégie »), même s'il n'est partagé avec personne. Publier
+  un jalon coche la case, et elle reste cochée si vous cessez de le partager ;
 - une liste de **livrables** — ce qui est remis à cette échéance. Le nœud n'en affiche que le
   **nombre** (`3 livrables`) ; leur détail vit dans le panneau (§5) et dans la synthèse (§12).
 
@@ -1824,8 +1827,11 @@ des dates proches. Quand tous les jalons d'un couloir sont posés sur des barres
 la rangée des jalons disparaît. La règle vaut à l'écran, à l'impression, dans le PowerPoint et
 dans l'Excel.
 
-**Ce qui est conservé** : les jalons partagés et, dans un planning maître, les jalons du pilote
-(jalons clients). La case **Jalons typés des lots** conserve aussi les jalons DOTD, COTD et
+**Ce qui est conservé** : les jalons partagés, les jalons dont la case **Afficher dans la vue
+stratégique** est cochée (panneau Propriétés du jalon — dans un planning maître, cochée dans le
+planning du lot) et, dans un planning maître, les jalons du pilote (jalons clients). Comme les
+autres, un jalon coché se pose sur la barre de sa tâche et peut être masqué dans ✎ Retouches.
+Publier un jalon coche sa case ; ne plus le partager la laisse cochée. La case **Jalons typés des lots** conserve aussi les jalons DOTD, COTD et
 Ingénierie situés à l'intérieur des lots.
 
 **Ce qui est regroupé — c'est vous qui le décidez** : une barre réunit les tâches qui portent la

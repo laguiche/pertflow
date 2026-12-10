@@ -187,7 +187,8 @@ sauvegarde suivante.
   - Un `.pert` antérieur ne porte ni `charge_mode` ni `charge_hours` : les défauts du constructeur
     subsistent (LiteGraph **fusionne** les propriétés sérialisées sur celles du nœud neuf) →
     **aucune migration**.
-- **Jalon** (`pert/milestone`) : `uid, label, due_date, tag` (`"" | DOTD | COTD | ING`).
+- **Jalon** (`pert/milestone`) : `uid, label, due_date, tag` (`"" | DOTD | COTD | ING`),
+  `strategic` (v0.36, booléen : figure dans la vue stratégique ; absent = non).
 - **Label** (`pert/label`) : `uid, text` (aucun lien, hors calcul).
 
 ---
@@ -552,7 +553,12 @@ Restituer le planning du pilote sans son détail : couloirs par lot, barres qui 
 tâches, jalons partagés au premier plan. **Une lecture**, au même rang que l'avancement et les
 risques : rien n'est écrit, ni dans le graphe ni dans `meta`.
 
-- **Jalons conservés** : partagés, du pilote (maître), typés en option. Le reste est *traversé*.
+- **Jalons conservés** : partagés, cochés « Afficher dans la vue stratégique »
+  (`properties.strategic`, v0.36), du pilote (maître), typés en option. Le reste est *traversé*.
+  La case est une propriété du NŒUD, pas une retouche de `meta.strategy` : elle voyage avec le
+  jalon (un jalon de lot coché dans son planning l'est dans le maître) et se sauvegarde avec lui.
+  Publier, s'abonner et détacher la mettent à `true` ; ne plus partager ne la remet jamais à
+  `false` (décision utilisateur). Les retouches gardent le dernier mot pour masquer.
 - **Regroupement DÉCLARÉ (v0.33)** : une barre = les tâches de même clé lot | groupe |
   macro-tâche (`properties.macro_task`) ; une tâche sans macro-tâche est sa propre barre. Le
   regroupement *calculé* des v0.31-v0.32 (fusion des parallèles et des enchaînements, chaque fusion
