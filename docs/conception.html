@@ -1,0 +1,889 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Document de conception — PertFlow</title><style>
+    :root { --fg:#1c2230; --muted:#5a6577; --line:#dfe3ea; --accent:#1a4a9a;
+            --codebg:#f4f6fa; --thbg:#eef2f8; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+           color: var(--fg); line-height: 1.55; max-width: 900px; margin: 0 auto;
+           padding: 48px 40px; background: #fff; font-size: 15px; }
+    h1 { font-size: 2em; border-bottom: 3px solid var(--accent); padding-bottom: .3em;
+         color: var(--accent); margin-top: 0; }
+    h2 { font-size: 1.5em; border-bottom: 1px solid var(--line); padding-bottom: .25em;
+         margin-top: 1.8em; color: #14213d; }
+    h3 { font-size: 1.2em; margin-top: 1.4em; color: #14213d; }
+    h4 { font-size: 1.05em; margin-top: 1.1em; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: var(--codebg); padding: .12em .4em; border-radius: 4px;
+           font-family: "SF Mono", "Consolas", "Menlo", monospace; font-size: .88em; }
+    pre { background: var(--codebg); padding: 14px 16px; border-radius: 8px; overflow-x: auto;
+          border: 1px solid var(--line); }
+    pre code { background: none; padding: 0; }
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: .95em; }
+    th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left;
+             vertical-align: top; }
+    th { background: var(--thbg); font-weight: 600; }
+    tr:nth-child(even) td { background: #fafbfd; }
+    img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px;
+          box-shadow: 0 2px 10px rgba(20,40,80,.08); margin: .6em 0; display: block; }
+    blockquote { border-left: 4px solid #9fb6d8; margin: 1em 0; padding: .3em 1em;
+                 color: var(--muted); background: #f7f9fc; border-radius: 0 6px 6px 0; }
+    hr { border: none; border-top: 1px solid var(--line); margin: 2em 0; }
+    ul, ol { padding-left: 1.5em; }
+    li { margin: .2em 0; }
+    @media print {
+      body { max-width: none; padding: 0; font-size: 11pt; }
+      h1, h2, h3, h4 { break-after: avoid; }
+      img, table, pre, blockquote { break-inside: avoid; }
+      a { color: var(--fg); }
+    }
+    @page { margin: 18mm 16mm; }
+    </style></head><body><h1 id="document-de-conception-pertflow">Document de conception — PertFlow</h1>
+<p>Ce document décrit l'<strong>architecture</strong> de PertFlow, ses <strong>choix techniques</strong> et leurs
+<strong>justifications</strong>. Il s'adresse à un développeur qui doit comprendre ou faire évoluer l'outil.
+Le compagnon <a href="maintenance.md">maintenance.md</a> détaille la reprise pratique et les pièges.</p>
+<hr />
+<h2 id="1-objectif-et-contraintes-structurantes">1. Objectif et contraintes structurantes</h2>
+<p>PertFlow est un outil de planification <strong>PERT</strong> en <strong>application web locale</strong> (un fichier HTML).
+Deux contraintes dictent toute l'architecture :</p>
+<ol>
+<li><strong>Ouverture en <code>file://</code> par double-clic — PRIMORDIAL.</strong> L'outil tourne sur des postes
+   d'entreprise verrouillés par la DSI : <strong>aucun serveur</strong>, <strong>aucun build</strong>, <strong>aucune
+   architecture client-serveur</strong>. Deux conséquences absolues :
+   - <strong>Pas de modules ES6</strong> (<code>&lt;script type="module"&gt;</code> + <code>import</code>/<code>export</code>) : ils forceraient un
+     serveur (CORS en <code>file://</code>). Tout le code est chargé par des <code>&lt;script src&gt;</code> <strong>classiques</strong>,
+     et vit dans le <strong>scope global</strong> (les fonctions <code>function pertX()</code> sont globales).
+   - <strong>Pas de <code>fetch()</code>/XHR de fichiers locaux</strong> : les fichiers utilisateur sont lus via
+     <code>&lt;input type="file"&gt;</code> + <code>FileReader</code>, jamais par <code>fetch</code>.</li>
+<li><strong>Licence MIT uniquement</strong> : toutes les bibliothèques sont locales (<code>lib/</code>) et sous licence
+   permissive compatible MIT. Aucune dépendance réseau au runtime.</li>
+</ol>
+<hr />
+<h2 id="2-vue-densemble-et-pile-technique">2. Vue d'ensemble et pile technique</h2>
+<table>
+<thead>
+<tr>
+<th>Besoin</th>
+<th>Choix</th>
+<th>Licence</th>
+<th>Fichier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Canvas / graphe</td>
+<td><strong>LiteGraph.js</strong> (build « core »)</td>
+<td>MIT</td>
+<td><code>lib/litegraph.core.js</code> + <code>.css</code></td>
+</tr>
+<tr>
+<td>Export PDF</td>
+<td><strong>jsPDF</strong></td>
+<td>MIT</td>
+<td><code>lib/jspdf.umd.min.js</code></td>
+</tr>
+<tr>
+<td>Zip/dézip (import &amp; export Excel)</td>
+<td><strong>fflate</strong></td>
+<td>MIT</td>
+<td><code>lib/fflate.min.js</code></td>
+</tr>
+<tr>
+<td>Export PNG</td>
+<td>API Canvas2D native</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>Vanilla JS + CSS custom</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Aucun framework (React/Vue…), aucun bundler au sens classique : la simplicité prime, et la
+contrainte <code>file://</code> l'impose.</p>
+<blockquote>
+<p><strong>LiteGraph : le build « core », jamais le build complet.</strong> L'éditeur publie deux fichiers.
+<code>build/litegraph.js</code> embarque, en plus du canevas, une bibliothèque de ~156 types de nœuds
+(audio, MIDI, webcam, <code>network/websocket</code>, <code>network/httprequest</code>…) dont PertFlow n'utilise
+rien — il définit ses propres nœuds. Or <strong>ouvrir un <code>.pert</code> instancie tout type déclaré dans
+le fichier</strong> : un planning forgé y posait un nœud WebSocket et ouvrait une connexion sortante
+à l'ouverture (audit du 01/09/2026, constat C-01 — reproduit et corrigé). <code>litegraph.core.js</code>
+ne contient aucun de ces nœuds : un type inconnu devient un nœud vide, sans comportement, et
+le planning s'ouvre normalement. <strong>Ne pas revenir au build complet</strong> ; <code>tools/smoke-securite.js</code>
+refuse la suite si cela arrive.</p>
+</blockquote>
+<h3 id="structure-des-fichiers">Structure des fichiers</h3>
+<pre><code>pertflow/
+├── index.html            # Point d'entrée : DOM + &lt;script src&gt; de tout le code
+├── lib/                  # Bibliothèques locales (LiteGraph « core », jsPDF, fflate)
+│   └── LICENCES-TIERCES.txt  # Licences MIT des 3 libs — part dans l'archive de livraison
+├── css/style.css         # Styles globaux (thème sombre)
+├── src/
+│   ├── nodes.js          # Types de nœuds PERT + rendu custom (LiteGraph)
+│   ├── pert_engine.js    # Calcul PERT, conversions dates↔unités, layout, chemin critique,
+│   │                     #   estimation charge/coût
+│   ├── ui.js             # Toolbar, panneau, dialogues, menus, filtre, barre de statut, câblage
+│   ├── storage.js        # Sérialisation/chargement .pert
+│   ├── revisions.js      # Identité de révision : numéro, historique, empreinte, identifiant
+│   │                     #   du planning, fenêtre de sauvegarde, onglet « Historique »
+│   ├── history.js        # Undo/Redo par snapshots
+│   ├── autosave.js       # Filet anti-crash (snapshot localStorage)
+│   ├── align.js          # Boîte d'alignement / distribution des nœuds sélectionnés
+│   ├── t0_marker.js      # Repère T0 + bande « travaux anticipés » (2 couches de rendu)
+│   ├── time_grid.js      # Trame calendaire de fond (optionnelle, intensité réglable) et règle de
+│   │                     #   temps fixe au-dessus du canvas (années toujours lisibles au zoom)
+│   ├── synthesis.js      # Fenêtre de synthèse (planification) + helpers de rendu partagés
+│   ├── suivi.js          # Fenêtre de suivi d'avancement — réutilise ces helpers
+│   ├── import.js         # Bouton Importer + registre des formats, règles T0 / unité communes
+│   ├── import_pert.js    # Import/concaténation d'un .pert dans le planning courant
+│   ├── export.js         # Fenêtre d'export + PNG/PDF + helpers de téléchargement
+│   ├── export_csv.js     # Export CSV
+│   ├── export_xlsx.js    # Mini-writer XLSX générique (sur fflate)
+│   ├── export_gantt.js   # Gantt chargé (Excel) + MS Project (MSPDI XML)
+│   ├── export_microjalons.js  # Micro-jalonnement (Excel)
+│   ├── export_planning_directeur.js  # Planning directeur (Excel) : canevas calendaire + formes
+│   ├── link_routing.js   # Rendu des liens : styles + routage orthogonal (évitement)
+│   ├── link_search.js    # Fenêtre « Relier à… » : créer un lien en désignant l'autre
+│   │                     #   extrémité par une recherche, sans naviguer dans le canvas
+│   ├── risks.js          # Risques : bandeau temporel, rattachement aux tâches, filtre,
+│   │                     #   fenêtre de rapport — observateur du PERT, jamais acteur
+│   ├── verify.js         # Vérifier le planning : refus d'une boucle au tracé, contrôle
+│   │                     #   de structure et de données, réparations sûres (v0.34)
+│   ├── anonymize.js      # Copie anonymisée du planning : textes remplacés, structure
+│   │                     #   intacte, pour transmettre un défaut sans les données (v0.34)
+│   ├── livrables.js      # Livrables des jalons : saisie, analyse, onglet de synthèse,
+│   │                     #   export Excel — lecteur du PERT, comme les risques
+│   ├── shared.js         # Jalons partagés entre plannings : publier, s'abonner, mettre à jour
+│   ├── assembly.js       # Planning maître : fusion des lots par uid, ancrage T0, garde
+│   ├── assembly_ui.js    # Travail à plusieurs, partie visible : menu Partage, fenêtre de
+│   │                     #   synchronisation, revue, filtres, cadres de lots
+│   ├── review.js         # Revue des engagements : décisions, clôture, compte rendu
+│   │                     #   PowerPoint, application d'une revue par les lots
+│   ├── strategy.js       # Vue stratégique : le calcul du résumé (lecture seule du PERT)
+│   ├── strategy_ui.js    # Vue stratégique : la « scène » de formes, le SVG, la fenêtre
+│   ├── export_pptx.js    # Écrivain .pptx minimal (fflate) + déroulé de la restitution
+│   └── strategy_xlsx.js  # Vue stratégique en Excel : canevas du Planning directeur + tableaux
+├── docs/                 # Manuel, conception, maintenance, notes de version (MD + HTML + PDF)
+├── tools/                # Suite de tests + captures d'écran (cf. tools/README.md)
+├── test_cases/           # Jeux d'essai — versionnés en LISTE BLANCHE (cf. tools/README.md)
+├── scripts/
+│   ├── build-bundle.js   # Génère le livrable autonome dist/pertflow.html
+│   └── make-release.js   # Fabrique l'archive de livraison (bundle + manuel + notes + licences)
+└── dist/
+    ├── pertflow.html     # Livrable autonome (versionné)
+    ├── release/          # Archives de livraison — GITIGNORÉ (hébergées par GitHub Releases)
+    └── audit/            # Rapports d'audit de sécurité — GITIGNORÉ (cf. §9)
+</code></pre>
+<p>L'<strong>ordre de chargement</strong> des <code>&lt;script&gt;</code> dans <code>index.html</code> matérialise les dépendances (chaque
+module s'appuie sur les globales définies avant lui ; <code>ui.js</code> est chargé en dernier et fait le
+câblage).</p>
+<hr />
+<h2 id="3-modele-de-donnees">3. Modèle de données</h2>
+<h3 id="le-fichier-pert">Le fichier <code>.pert</code></h3>
+<pre><code class="language-json">{
+  &quot;version&quot;: &quot;1.0&quot;,
+  &quot;meta&quot;: { &quot;lot_id&quot;, &quot;revision&quot;, &quot;history&quot;,
+            &quot;title&quot;, &quot;t0&quot;, &quot;unit&quot;, &quot;layout_gap&quot;, &quot;link_mode&quot;, &quot;prop_width&quot;,
+            &quot;hours_per_month&quot;, &quot;hours_per_day&quot;, &quot;hourly_rate&quot;, &quot;groups&quot;, &quot;autosave&quot; },
+  &quot;graph&quot;: { /* sérialisation LiteGraph native (graph.serialize()) */ }
+}
+</code></pre>
+<ul>
+<li><code>meta.unit</code> ∈ <code>"j" | "sem" | "mois"</code>.</li>
+<li><code>meta.groups</code> = registre <code>{ nom_de_groupe: couleur }</code> (mémoire des couleurs de groupe).</li>
+<li>Les <strong>valeurs calculées</strong> (ES/EF/LS/LF/slack/is_critical, coût) <strong>ne sont PAS sérialisées</strong> :
+  elles sont <strong>recalculées</strong> au chargement (<code>pertRecalc</code>) → cohérence garantie même sur un vieux
+  fichier. Les propriétés <strong>saisies</strong> vivent dans <code>node.properties</code> (sérialisées nativement par
+  LiteGraph).</li>
+</ul>
+<h3 id="identite-de-revision-v0261-revisionsjs">Identité de révision (v0.26.1, <code>revisions.js</code>)</h3>
+<p>Un planning partagé passe de main en main, et chaque sauvegarde est un <strong>téléchargement</strong> recopié
+ensuite à la main : il fallait savoir qui a enregistré quoi, et reconnaître deux fichiers comme
+deux états du même planning. C'est le socle de la comparaison de deux <code>.pert</code> et du travail à
+plusieurs.</p>
+<ul>
+<li><code>meta.lot_id</code> — <strong>identité du planning</strong> (<code>p-…</code>), tirée à la première sauvegarde suivie, jamais
+  modifiée ensuite (ni au renommage du fichier, ni au changement de titre, ni par l'import d'un
+  autre <code>.pert</code>, qui ne touche pas à <code>meta</code>).</li>
+<li><code>meta.revision</code> — numéro de la dernière sauvegarde ; <code>0</code> = jamais sauvegardé avec suivi.</li>
+<li><code>meta.history</code> — les 50 dernières sauvegardes : <code>{ rev, saved_at, saved_by, comment,
+  fingerprint }</code>. <code>saved_at</code> est une heure <strong>locale</strong> (<code>AAAA-MM-JJTHH:MM</code>, jamais
+  <code>toISOString()</code> qui passe en UTC). <code>fingerprint</code> = empreinte <strong>cyrb53</strong> du graphe sérialisé,
+  calculée en JS pur : elle dit « même contenu / contenu différent », sans prétention
+  cryptographique, et sans dépendre d'une API propre à un navigateur.</li>
+<li><strong>La révision n'avance qu'au geste de sauvegarde</strong> (<code>pertSaveProject</code>). L'autosave sérialise sans
+  y passer, et l'undo ne restaure que des champs nommés de <code>meta</code> — ni l'un ni l'autre ne peut
+  donc la faire bouger. Un téléchargement annulé fait sauter un numéro : la numérotation garantit
+  l'ordre, pas la continuité.</li>
+<li>Le <strong>nom de l'auteur</strong> est <strong>enregistré dans le fichier</strong> (<code>meta.author</code>, depuis la v0.30, à la
+  demande des utilisateurs : un fichier = un propriétaire). Le poste en garde une copie
+  (<code>localStorage</code>, clé <code>pertflow.auteur</code>), qui ne sert qu'à préremplir un planning sans auteur.</li>
+<li>Ces champs viennent d'un fichier, donc potentiellement d'un tiers : ils sont <strong>filtrés</strong> au
+  chargement (<code>pertSanitize*</code>) et <strong>jamais injectés en HTML</strong> (<code>textContent</code> seulement).</li>
+</ul>
+<h3 id="les-nuds">Les nœuds</h3>
+<p>Les <strong>quatre</strong> types portent un <strong><code>uid</code></strong> stable, préfixé par famille (<code>a-</code> Activité, <code>j-</code> Jalon,
+<code>l-</code> Label, <code>r-</code> Risque — Jalons et Labels depuis la v0.26.1). Tiré par le constructeur, garanti
+unique par <code>pertEnsureUids</code> (après chargement, collage, duplication), il reconnaît un nœud d'un
+fichier à l'autre — ce que l'id LiteGraph, renuméroté à chaque import, ne permet pas. Un fichier
+antérieur reçoit les uid de ses Jalons et Labels à l'ouverture ; ils deviennent définitifs à sa
+sauvegarde suivante.</p>
+<ul>
+<li><strong>Activité</strong> (<code>pert/activity</code>) : <code>uid, label, duration, etp, charge_mode, charge_hours,
+  responsible, notes, group, color</code>.</li>
+<li><code>charge_mode</code> (<code>"etp"</code> par défaut | <code>"heures"</code>) désigne <strong>laquelle des deux expressions de la
+    charge est saisie</strong> ; l'autre est déduite via l'élongation et les paramètres de coût. Ce
+    drapeau n'est pas cosmétique : il dit ce qui reste <strong>invariant</strong> quand la durée change (en
+    <code>"etp"</code> la charge horaire suit la durée, en <code>"heures"</code> c'est l'ETP déduit qui se dilue).
+    Stocker les deux valeurs sans lui les ferait diverger dès la première modification de durée.</li>
+<li>Ne <strong>jamais</strong> lire <code>etp</code> / <code>charge_hours</code> en direct : passer par <code>pertActivityEtp</code> /
+    <code>pertActivityHours</code> (<code>pert_engine.js</code>), seuls à connaître le mode. <code>pertActivityEtp</code> rend
+    <code>null</code> quand l'ETP n'existe pas (charge en heures sur une durée nulle).</li>
+<li>Un <code>.pert</code> antérieur ne porte ni <code>charge_mode</code> ni <code>charge_hours</code> : les défauts du constructeur
+    subsistent (LiteGraph <strong>fusionne</strong> les propriétés sérialisées sur celles du nœud neuf) →
+    <strong>aucune migration</strong>.</li>
+<li><strong>Jalon</strong> (<code>pert/milestone</code>) : <code>uid, label, due_date, tag</code> (<code>"" | DOTD | COTD | ING</code>).</li>
+<li><strong>Label</strong> (<code>pert/label</code>) : <code>uid, text</code> (aucun lien, hors calcul).</li>
+</ul>
+<hr />
+<h2 id="4-le-moteur-pert-pert_enginejs">4. Le moteur PERT (<code>pert_engine.js</code>)</h2>
+<h3 id="principe">Principe</h3>
+<ul>
+<li><strong>Calcul interne en unités</strong> (offsets depuis T0), <strong>conversion en dates</strong> à l'affichage. On
+  convertit toujours l'<strong>offset cumulé</strong> (jamais pas-à-pas) → conversions inversibles, sans dérive.</li>
+<li><strong>Mois = mois calendaires réels</strong> (<code>pertAddUnits</code> via <code>Date.setMonth</code>), pas un facteur fixe de
+  30 jours (qui dérivait sur les projets longs). Jours (×1) et semaines (×7) sont exacts.</li>
+<li><strong>Forward pass</strong> : <code>ES = max(EF des prédécesseurs)</code>, <code>EF = ES + durée</code>.</li>
+<li><strong>Backward pass</strong> : <code>LF = min(LS des successeurs)</code>, <code>LS = LF − durée</code>. Ancre = <code>max(EF)</code> (fin
+  de projet).</li>
+<li><strong>Marge</strong> <code>slack = LF − EF</code>. <strong>Chemin critique</strong> = marge <strong>minimale</strong> (<code>slack &lt;= minSlack+ε</code>),
+  ce qui reste correct même quand une échéance imposée rend des marges <strong>négatives</strong>.</li>
+<li><strong>Détection de cycle</strong> par DFS tricolore avant tout calcul.</li>
+</ul>
+<h3 id="subtilite-des-jalons">Subtilité des jalons</h3>
+<p>Le rôle d'un jalon dépend de sa <strong>topologie</strong> (calculé dans le forward pass) :</p>
+<ul>
+<li><strong>Jalon entrant</strong> (aucun entrant + au moins un sortant + <code>due_date</code>) : <code>ES = EF = offset(due_date)</code>
+  (planché à T0). Modélise une <strong>contrainte externe</strong> qui retarde la chaîne aval.</li>
+<li><strong>Jalon terminal / point de contrôle</strong> : la <code>due_date</code> <strong>borne le LF</strong>, ne force pas l'ES.</li>
+<li>Le drapeau <code>target_missed</code> (EF calculé &gt; cible) pilote l'alerte visuelle.</li>
+<li><strong>Mode de la cible</strong> (<code>date</code> / <code>offset</code>) : toujours lu par <code>pertMilestoneDueMode</code>. Un jalon neuf
+  naît <strong>sans</strong> mode (<code>due_mode: ""</code>) et se saisit en T0+X ; sans mode, une date saisie fait foi —
+  c'est ce qui garde en date les jalons des fichiers antérieurs à la v0.16, qui n'ont pas de
+  <code>due_mode</code> et héritent du défaut du nœud neuf (LiteGraph fusionne les propriétés lues sur
+  celles du constructeur).</li>
+</ul>
+<h3 id="rendu-du-chemin-critique">Rendu du chemin critique</h3>
+<p><code>pertHighlightCriticalPath</code> colore les <strong>liens</strong> contraignants (via <code>link.color</code>, mécanisme natif
+LiteGraph) et mémorise l'ensemble des nœuds réellement mis en évidence dans
+<code>window.pertCriticalPathIds</code> — dont dérive la barre de statut (coût + nombre), pour rester
+cohérent avec le tracé rouge, qu'il y ait ou non une sélection.</p>
+<h3 id="layout-automatique">Layout automatique</h3>
+<p>Deux moteurs, <strong>déclenchés manuellement</strong> uniquement pour ne jamais casser un placement à la main :
+- <code>pertAutoLayoutTimeOnly</code> — abscisse ∝ ES, <strong>ordonnées conservées</strong>. C'est le <strong>seul</strong> offert par
+  l'interface depuis la v0.31.2 (bouton « ⇥ Réorganiser (axe du temps) », menu du fond).
+- <code>pertAutoLayout</code> — packing par couloirs, abscisse ∝ ES (allure Gantt), tâches d'un même groupe
+  sur des couloirs voisins, jalons terminaux en bande haute. <strong>Retiré de l'interface</strong> le
+  19/11/2026 (peu utilisé, jugé peu satisfaisant) mais <strong>conservé avec ses tests</strong> : l'utilisateur
+  reprendra peut-être le sujet, et un moteur non testé d'ici là pourrirait en silence. Pour le
+  réactiver, rendre une entrée « full » à <code>pertRunReorg</code> (ui.js).</p>
+<hr />
+<h2 id="5-rendu-litegraph-custom-nodesjs-link_routingjs">5. Rendu LiteGraph custom (<code>nodes.js</code>, <code>link_routing.js</code>)</h2>
+<p>LiteGraph fournit le canvas, le pan/zoom, la sélection, la sérialisation et les liens. Tout le
+<strong>rendu des nœuds</strong> est <strong>custom</strong> pour coller au PERT.</p>
+<ul>
+<li><strong>Nœuds dessinés à la main</strong> via <code>onDrawForeground</code> / <code>onDrawBackground</code> (en-tête coloré
+  multi-lignes, sections calculées, pastilles de tag, coin drapeau des jalons, voile d'estompage
+  du filtre).</li>
+<li><strong>Masquage de la barre de titre</strong> : <code>Constructor.title_mode = LiteGraph.NO_TITLE</code> (⚠️ le flag
+  d'instance <code>flags.no_title</code> <strong>n'a aucun effet</strong> — piège classique).</li>
+<li><strong>Positions de slots explicites</strong> (<code>input.pos</code> / <code>output.pos</code>) puisque le titre est masqué.</li>
+<li><strong>Filtre</strong> : voile translucide <strong>sombre</strong> dessiné en <code>onDrawForeground</code> (donc par-dessus le
+  contenu et les slots). L'état de filtre <code>window.pertFilter</code> est un <strong>état de vue non sérialisé</strong>.
+  Quatre natures : groupe, couleur, responsable — qui ne concernent que les Activités — et
+  <strong>recherche</strong> (<code>type:"text"</code>, v0.20), la seule qui porte sur les <strong>trois types de nœuds</strong>, sur
+  leur nom comme sur leurs notes, insensible à la casse et aux accents.</li>
+<li><strong>Rendu des liens</strong> : <code>renderLink</code> est <strong>surchargé sur l'instance</strong> <code>LGraphCanvas</code> (sans patcher
+  la lib). Trois styles (<code>meta.link_mode</code>) : courbe (spline natif), droit (straight natif), et
+  <strong>coudé</strong> = routage <strong>orthogonal custom</strong> qui <strong>contourne</strong> les nœuds (best-effort : canal
+  vertical, sinon bande horizontale, sinon tracé direct). Garde-fous perf : élagage spatial +
+  dégradation au-delà de 300 nœuds. Le lien élastique de création reste une courbe native.</li>
+</ul>
+<hr />
+<h2 id="6-ui-historique-et-recuperation-uijs-historyjs-autosavejs">6. UI, historique et récupération (<code>ui.js</code>, <code>history.js</code>, <code>autosave.js</code>)</h2>
+<ul>
+<li><strong>Menus contextuels</strong> : <code>getMenuOptions</code> / <code>getNodeMenuOptions</code> <strong>surchargés</strong> sur l'instance
+  pour remplacer les menus natifs anglais par des menus français recentrés PERT ; searchbox
+  native neutralisée.</li>
+<li><strong>Règle de temps</strong> (v0.31.2, <code>time_grid.js</code>) : canvas à part (<code>#time-ruler</code>) au-dessus du
+  canvas du graphe, raccourci d'autant (aucun recouvrement) ; visible avec la trame, état constaté
+  au dessin (Paramètres, ouverture, annulation : un seul point). Libellé du niveau haut centré sur
+  la partie VISIBLE de sa période — c'est ce qui garde l'année lisible en zoom avant.</li>
+<li><strong>Panneau Propriétés</strong> : titre de l'élément sélectionné en tête, au-dessus des onglets
+  (v0.31.2) ; reconstruit à la sélection ; helpers <code>buildField</code>, <code>buildCombobox</code>
+  (menu déroulant custom à pastilles, fiable multi-navigateurs — le <code>&lt;datalist&gt;</code> natif est
+  inadapté), <code>buildSelect</code>, <code>buildTextarea</code>, <code>buildReadonly</code>. Depuis v0.19, il est scindé en
+  <strong>deux onglets</strong> — <em>Propriétés</em> (saisie) et <em>Synthèse</em> (valeurs calculées + prédécesseurs /
+  successeurs) — sur la ligne de partage « saisi / déduit ». Le panneau inactif est <strong>masqué,
+  jamais retiré du DOM</strong> (les fonctions de rafraîchissement retrouvent leurs conteneurs par id),
+  le bouton <strong>Supprimer</strong> vit dans un pied fixe hors de la zone qui défile, et l'onglet consulté
+  est mémorisé entre deux sélections. Le voisinage est lu via <code>pertBuildAdjacency</code> (moteur) :
+  une seule source de vérité avec le calcul PERT.</li>
+<li><strong>Undo/Redo</strong> : historique par <strong>snapshots</strong> (<code>meta</code> + <code>graph.serialize()</code>), restaurés par
+  <code>configure()</code> — même mécanisme que la persistance, donc exhaustif. Coalescence des frappes.</li>
+<li><strong>Sauvegarde automatique</strong> : en <code>file://</code>, impossible d'écrire un fichier silencieusement → un
+  <strong>snapshot de récupération dans <code>localStorage</code></strong>, écrit périodiquement tant qu'il reste du
+  travail non sauvegardé, proposé à la restauration au démarrage. Activée par défaut.</li>
+<li><strong>Sauvegarde</strong> (v0.26.1) : le bouton et <code>Ctrl+S</code> ouvrent une fenêtre (nom, commentaire) avant le
+  téléchargement — chaque sauvegarde étant déjà un acte délibéré, on en profite pour la décrire.
+  <code>pertSaveProject()</code> reste la sauvegarde directe (tests, intégrations). Entrée / <code>Ctrl+S</code> / Échap
+  sont traités sur les champs de la fenêtre : les raccourcis globaux ignorent la frappe en saisie.</li>
+<li><strong>Collage</strong> : LiteGraph traite lui-même <code>Ctrl+V</code> quand le canvas a le focus (<code>processKey</code>) ;
+  <code>ui.js</code> ne recolle donc que si la frappe vient d'ailleurs — sinon deux copies superposées
+  (défaut corrigé en v0.26.1).</li>
+<li><strong>Gestion d'erreurs</strong> : <code>showToast</code> / <code>showError</code> / <code>guardUI</code> + filet global — indispensable en
+  <code>file://</code> où l'utilisateur n'a pas la console.</li>
+</ul>
+<h3 id="filtre-et-recherche-windowpertfilter">Filtre et recherche (<code>window.pertFilter</code>)</h3>
+<p>Cinq natures de filtre — <code>group</code>, <code>color</code>, <code>responsible</code>, <code>progress</code> (qui ne « matchent » que des
+Activités) et <code>text</code> (nom <strong>et</strong> notes, sur les trois types de nœuds, insensible à la casse et aux
+accents). Un filtre <strong>n'enlève rien</strong> : il <strong>estompe</strong> les nœuds hors sélection sous un voile, pour
+que le planning reste lisible dans son ensemble.</p>
+<p>C'est un <strong>état de vue</strong> : jamais sérialisé dans le <code>.pert</code>, au même titre que l'onglet courant du
+panneau ou de la synthèse. Une recherche <strong>remplace</strong> le filtre courant (ils partagent une seule
+variable), d'où l'obligation de resynchroniser les marqueurs d'état de la liste — sans quoi l'IHM
+annonce un filtre qui n'est plus actif.</p>
+<h3 id="relier-deux-nuds-eloignes-link_searchjs">Relier deux nœuds éloignés (<code>link_search.js</code>)</h3>
+<p>Tirer un lien à la souris suppose de <strong>voir les deux extrémités en même temps</strong> — hypothèse qui
+tombe dès que le planning dépasse l'écran. Créer un lien devenait alors une manœuvre
+<strong>géométrique</strong> (dézoomer, filtrer, rapprocher un nœud, tirer, le remettre) pour exprimer une
+relation purement <strong>logique</strong>, avec le risque d'abîmer l'agencement au passage.</p>
+<p>La fenêtre <strong>« Relier à… »</strong> renverse le geste : on part du nœud sélectionné et on <strong>désigne</strong>
+l'autre extrémité par une recherche (nom ou notes, plus deux facettes groupe et responsable). La
+vue ne bouge pas, aucun nœud n'est déplacé. Deux points d'entrée, tous deux ancrés sur un nœud —
+relier part toujours d'une extrémité connue : le <strong>menu contextuel</strong> du nœud et un bouton en tête
+du <strong>voisinage</strong> dans l'onglet Synthèse du panneau, là où l'on constate justement ce qui manque.</p>
+<p>Trois partis pris portent le reste :</p>
+<ul>
+<li><strong>Les deux sens sont offerts</strong> (successeur / prédécesseur), et le sens est <strong>mémorisé</strong> d'une
+  ouverture à l'autre. N'offrir qu'un sens obligerait à se placer sur l'amont, donc à naviguer —
+  exactement ce qu'on supprime.</li>
+<li><strong>Ce qui est impossible reste affiché, mais désactivé et motivé</strong> : un candidat déjà lié, ou qui
+  refermerait une boucle, garde sa ligne, grisée, avec la raison en bout. Le faire disparaître
+  laisserait croire à une faute de frappe. Le contrôle de cycle est fait <strong>avant</strong> la création :
+  le moteur sait détecter un cycle, mais il ne peut alors plus <strong>rien</strong> calculer — un seul clic
+  rendrait tout le planning muet.</li>
+<li><strong>La fenêtre ne se ferme pas après un lien</strong> : on relie par rafales (un jalon reçoit cinq
+  prédécesseurs), et la ligne cliquée bascule en « déjà lié », ce qui tient lieu d'accusé de
+  réception.</li>
+</ul>
+<p>Les listes de candidats réutilisent le vocabulaire visuel des listes de voisins du panneau, et
+l'adjacence vient de <code>pertBuildAdjacency</code> — même source de vérité que le calcul, donc le statut
+« déjà lié » ne peut pas diverger de ce que voit le moteur.</p>
+<h3 id="verifier-le-planning-verifyjs">Vérifier le planning (<code>verify.js</code>)</h3>
+<p>Né d'un incident : toutes les tâches d'un utilisateur affichaient « Non calculé », et son
+planning, chargé de données personnelles, ne pouvait pas être transmis. Ce symptôme a deux causes,
+qu'aucun écran ne distinguait : une <strong>boucle</strong> (le moteur s'arrête), ou une <strong>exception</strong> pendant
+le calcul (les valeurs étaient déjà remises à zéro). S'y ajoute un défaut que permet la structure
+de LiteGraph : le <strong>moteur lit <code>graph.links</code></strong>, l'<strong>écran dessine les liens référencés par les
+ports d'entrée</strong>. Un lien présent dans la table sans port qui le référence compte dans le calcul
+sans être dessiné — et peut fermer une boucle invisible.</p>
+<ul>
+<li><strong>Refus au tracé</strong> : <code>onConnectInput</code> des Activités et des Jalons appelle <code>pertLinkGuard</code>, qui
+  rend <code>false</code> si la cible mène déjà à l'origine. Il ne joue que pour un <strong>geste à la souris</strong>
+  (<code>pertCanvas.connecting_node</code> renseigné pendant tout le glisser) : un import ou une
+  synchronisation qui apporte une boucle la garde, visible et désignée, plutôt que de perdre un
+  lien en silence.</li>
+<li><strong>Filet du moteur</strong> : <code>pertRecalc</code> enveloppe <code>pertRecalcCore</code> ; une exception est rattrapée,
+  signalée en barre d'état et mémorisée dans <code>window.pertRecalcError</code> (message + endroit du code,
+  sans valeur du planning).</li>
+<li><strong>Contrôle pur</strong> (<code>pertVerifyPlanning</code>) : boucles par composantes fortement connexes (Tarjan
+  itératif), puis le plus court cycle de chacune ; un contrôle = <code>{ id, level, title, hint,
+  columns, rows, fixes }</code>, sur le patron de l'onglet Analyse (seuls les contrôles en défaut sont
+  affichés, les autres énumérés en une ligne).</li>
+<li><strong>Réparer sans décider à la place de l'utilisateur</strong> : une boucle n'est jamais coupée d'office
+  (ciseau par lien) ; seules les incohérences sans intention sont réparées automatiquement.
+  <code>pertVerifyDropLink</code> retire un lien <strong>à la main</strong>, pas par <code>graph.removeLink</code> : celui-ci
+  déconnecte le port <code>target_slot</code> de la cible quel que soit le lien qui l'occupe vraiment, et
+  couperait un lien sain à la place d'un lien non dessiné. Historique figé <strong>avant</strong> et <strong>après</strong>
+  (sinon la réparation se fond dans la modification précédente) ; <code>pertAsmRebase</code> en fin de série,
+  et les liens verrouillés d'un lot ne sont jamais touchés.</li>
+<li><strong>Copie anonymisée</strong> (<code>anonymize.js</code>, bouton de la fenêtre) : fonction pure sur l'objet
+  sérialisé. <strong>Liste blanche</strong> : une chaîne n'est conservée que si sa clé figure dans
+  <code>PERT_ANON_KEEP</code> (codes, dates, couleurs, identifiants tirés au hasard) ; toute autre est
+  remplacée, y compris celle d'une propriété ajoutée plus tard sans que personne ait pensé au
+  module — une liste noire ferait l'inverse. Remplacement cohérent par famille (même valeur →
+  même repère ; les clés de <code>meta.groups</code> suivent), valeur vide laissée vide. La table des liens
+  et les ports sont recopiés <strong>tels quels</strong> : ce sont eux qui portent le défaut à reproduire.
+  Historique, retouches stratégiques et revue retirés (aucun n'entre dans le calcul) ; signature
+  d'un maître vidée (elle porte sur des libellés changés). <code>meta.anonymized</code> joint le diagnostic
+  (version, contrôles en défaut et leur nombre de lignes, message d'erreur du calcul) ; PertFlow
+  l'ignore à l'ouverture. <strong>Ajouter une propriété texte non personnelle</strong> (un code, une date) :
+  la déclarer dans <code>PERT_ANON_KEEP</code>, sans quoi elle sort remplacée — défaut visible, jamais une fuite.</li>
+</ul>
+<h3 id="les-livrables-des-jalons-livrablesjs">Les livrables des jalons (<code>livrables.js</code>)</h3>
+<p>Un jalon porte <code>properties.deliverables = [{ ref, name, scope }]</code>, portée dans un vocabulaire
+fermé (<code>PERT_DELIVERABLE_SCOPES</code>, <code>nodes.js</code> : CLIENT / PARTENAIRE / INTERNE). Ce qui ne se
+déduit pas du code :</p>
+<ul>
+<li><strong>Aucune date n'est stockée sur un livrable</strong> : il hérite de son jalon (EF, cible, <code>slack</code>,
+  <code>target_missed</code>, <code>is_critical</code>). Le modèle d'analyse (<code>pertBuildDeliverablesModel</code>) est
+  recalculé à chaque lecture, donc toujours juste après une replanification.</li>
+<li><strong>Il n'entre dans aucun calcul</strong> — même règle que l'avancement et les risques. La saisie du
+  panneau ne fait que <code>updateSize</code> (le nœud affiche le nombre de livrables) ; <code>smoke-livrables.js</code>
+  vérifie qu'elle ne déclenche jamais <code>pertRecalc</code> et que l'empreinte du calcul ne bouge pas.</li>
+<li><strong>Le rôle du jalon commande la lecture.</strong> Les livrables d'un jalon <em>entrant</em> sont des
+  <strong>attendus</strong> : leur cible est une donnée d'entrée (le moteur ne borne pas son LF), donc ni
+  « en retard » ni « à marge faible ».</li>
+<li><strong>« Couvert par une activité » = une Activité parmi les prédécesseurs DIRECTS.</strong> L'amont
+  transitif déclarerait couvert tout jalon placé derrière n'importe quelle tâche ; un jalon
+  alimenté par un autre jalon ne fait que recopier sa date, aucune tâche ne produit ses livrables.</li>
+<li><strong>Marge faible = marge PERT du jalon ≤ seuil, hors chemin critique</strong> (il a sa liste) et hors
+  retard. Le seuil est mémorisé <strong>par unité</strong> (<code>meta.deliv_margin = { j, sem, mois }</code>) ; la
+  concomitance compte les livrables produits par <strong>semaine calendaire</strong> de leur date prévue
+  (<code>meta.deliv_concurrency</code>, défaut 5).</li>
+<li><strong>Un <code>.pert</code> est une donnée</strong> : la liste est filtrée dans <code>MilestoneNode.onConfigure</code>
+  (<code>pertSanitizeDeliverables</code>) ; <code>onPropertyChanged</code>, appelé <em>pendant</em> <code>configure()</code>, lit donc
+  encore la liste brute — d'où l'accesseur défensif <code>pertMilestoneDeliverablesFilled</code>.</li>
+</ul>
+<h3 id="les-risques-risksjs">Les risques (<code>risks.js</code>)</h3>
+<p>Un planning ne dit que ce qui est <strong>prévu</strong>. Ce qui le met en défaut vivait dans un tableau à
+part, sans lien avec les dates — alors qu'un risque n'a d'intérêt que rapporté à une <strong>période</strong>
+et à des <strong>tâches</strong>. Le <code>pert/risk</code> est donc un quatrième type de nœud, et le module est un
+<strong>observateur</strong> du moteur.</p>
+<p><strong>La règle qui commande tout : un risque n'entre dans aucun calcul.</strong> Même rang que celle de
+l'avancement — ni <code>es</code>/<code>ef</code>/<code>ls</code>/<code>lf</code>, ni marge, ni chemin critique, ni coût, ni layout. La
+dépendance est à <strong>sens unique</strong>. Techniquement, le type est hors de <code>PERT_TYPES</code>, donc invisible
+de <code>pertBuildAdjacency</code> : le moteur ne peut pas le voir, même par accident. Le seul point de
+contact est <strong>une ligne d'appel en fin de <code>pertRecalc</code></strong> (<code>pertSyncRisks</code>), couture volontaire :
+le moteur dit <em>« c'est recalculé »</em> et ne sait rien du contenu des risques.</p>
+<blockquote>
+<p><strong>Piège vérifié par mutation.</strong> Un bandeau n'ayant ni entrée ni sortie, l'inscrire par erreur
+dans <code>PERT_TYPES</code> ne <strong>déplace aucune tâche</strong> — il devient juste un nœud isolé auquel le moteur
+attribue des dates et qui peut se déclarer critique. Une non-régression limitée aux tâches et
+aux jalons ne le voit pas : <code>smoke-risques.js</code> prend donc l'empreinte de <strong>tous</strong> les nœuds,
+plus la liste des types que le moteur accepte de calculer.</p>
+</blockquote>
+<p>Trois décisions de cadrage portent le reste :</p>
+<ul>
+<li><strong>La fin n'est jamais stockée</strong>, elle est <em>déduite</em> : <code>max(LF)</code> des tâches couvertes, à défaut
+  la fin du projet. C'est ce qui la rend automatiquement juste après un rattachement, un
+  détachement ou une replanification — il n'y a aucun code de synchronisation à écrire, donc
+  aucun à oublier. Le <strong>début</strong>, lui, est saisi et <strong>borné à la lecture</strong> (<code>[T0, min(ES)]</code>) sans
+  que la propriété soit écrasée : détacher rend au risque le début qu'on avait tapé. La borne
+  basse descend sous T0 quand une tâche couverte est <strong>anticipée</strong>, sans quoi le risque ne
+  pourrait pas couvrir la tâche qui inquiète.</li>
+<li><strong>Le rattachement est une liste d'uid dans <code>properties.covers</code>, pas des liens LiteGraph.</strong> Un
+  lien de risque dans <code>graph.links</code> aurait imposé d'ajouter un slot « risque » sur <strong>chaque</strong>
+  Activité, donc de changer la géométrie de tous les plannings existants, y compris ceux qui ne
+  portent aucun risque. Le trait de rattachement est <strong>dessiné</strong> (pointillé, fond de canvas) sans
+  exister dans le graphe. <code>covers</code> référence l'<strong>uid</strong> d'Activité et non l'id LiteGraph : l'uid
+  survit à la sauvegarde, au copier-coller et à l'undo.</li>
+<li><strong>Le bandeau est un objet temporel</strong> : son abscisse et sa largeur <em>sont</em> sa période, calculées
+  (<code>pertRiskSyncGeometry</code>) et non placées à la main ; seule l'ordonnée appartient à l'utilisateur.
+  Un glisser horizontal est repris au lâcher. Écrire les deux dates dans une boîte libre aurait
+  laissé la géométrie mentir sur la période, alors qu'un risque se juge d'abord à son empan.
+  La <strong>réorganisation</strong> ne lui attribue donc qu'une ordonnée : bande en tête du layout, packée en
+  couloirs par <code>pertPackLanes</code> comme les tâches. En tête, parce qu'un risque se lit comme un
+  en-tête au-dessus de la période couverte et que ses traits de rattachement <strong>descendent</strong> vers
+  les tâches — le poser en bas les ferait tous remonter en traversant le planning.</li>
+</ul>
+<p>Le reste réutilise l'existant sans rien dupliquer : la fenêtre de rattachement reprend le patron
+et le vocabulaire visuel de « Relier à… » (désigner par une recherche, fenêtre qui reste ouverte),
+la fenêtre de rapport reprend la coquille mutualisée ci-dessous, et le filtre s'ajoute comme une
+nature de plus dans <code>window.pertFilter</code> — la seule dont la valeur désigne un <strong>nœud</strong> et non une
+propriété, d'où l'invalidation quand le risque est supprimé.</p>
+<h3 id="travailler-a-plusieurs-sharedjs-assemblyjs-assembly_uijs">Travailler à plusieurs (<code>shared.js</code>, <code>assembly.js</code>, <code>assembly_ui.js</code>)</h3>
+<p>PertFlow enregistre par téléchargement : ni verrou fiable, ni détection d'écriture concurrente
+(et aucune API propre à un navigateur, cf. « Identité de révision »). La réponse est donc
+d'organisation — <strong>un fichier = un propriétaire</strong> — et le code la rend praticable.</p>
+<ul>
+<li><strong>Jalon partagé</strong> : <code>properties.shared = { owner, owner_title, … }</code> sur un Jalon. Le rôle n'est
+  jamais déclaré : <em>à moi</em> si <code>owner</code> est le <code>lot_id</code> de ce planning, <em>copie</em> sinon. La copie garde
+  le <strong>même <code>uid</code></strong> que l'original — c'est toute la mécanique d'appariement. Deux règles :
+  publier exige une date-cible (sans elle la copie ne serait pas un jalon entrant) ; la copie porte
+  l'engagement <strong>en date</strong>, jamais en T0 + X (les plannings n'ont pas le même T0).</li>
+<li><strong>Planning maître</strong> : <code>meta.assembly = { lots: [...] }</code>, présent <strong>seulement</strong> dans un maître ;
+  les nœuds venus d'un lot portent <code>properties.lot</code>. Un <code>.pert</code> ordinaire s'écrit comme avant.</li>
+<li><strong>Tout passe par un modèle abstrait</strong> <code>{ nodes: { uid → … }, links: { "a&gt;b" } }</code> : fusionner,
+  calculer hors écran (<code>pertCollabCompute</code> — état global restauré en sortie), comparer. Les id LiteGraph, renumérotés d'un fichier à l'autre, n'y figurent pas.</li>
+<li><strong>Un seul chemin d'écriture</strong>, <code>pertAsmReconcile(modèle)</code> : la synchronisation, le retrait d'un
+  lot, le recalage des ancrages et la garde passent par lui. Il met à jour <strong>en place</strong> un nœud
+  déjà connu (sa position est celle du pilote) et ne touche jamais un nœud du pilote.</li>
+<li><strong>La garde, plutôt qu'un verrou par voie d'édition.</strong> <code>pertHistoryMark</code> est le seul point commun
+  à toutes les modifications : il est enveloppé, et après chaque modification la signature du
+  contenu des lots (propriétés + liens verrouillés, <strong>pas la position</strong>) est comparée à la dernière
+  légitime ; si elle a bougé, le contenu est rétabli. Annuler, rétablir et charger restaurent un
+  état légitime : on se <strong>recale</strong> dessus (<code>pertAsmRebase</code>) au lieu de le corriger — oublier ce
+  recalage ferait défaire une annulation par la garde.</li>
+<li><strong>Lien verrouillé</strong> = il touche l'intérieur d'un lot, ou relie deux nœuds de lots. Un lien entre
+  un jalon partagé et un nœud du pilote reste au pilote : le jalon partagé <em>est</em> l'interface.</li>
+<li><strong>T0 par lot</strong> : un lot dont le T0 diffère reçoit un jalon d'ancrage <code>j-t0-&lt;lot_id&gt;</code> branché sur
+  ses racines (règle du jalon entrant, comme l'import par concaténation), rejoué si le T0 du
+  maître change. Les cibles en T0 + X d'un lot sont converties en dates à la fusion.</li>
+<li><strong>Aucune règle de calcul nouvelle</strong> : un jalon partagé est une échéance chez son producteur, un
+  jalon entrant chez l'abonné, un point de passage dans le maître — trois lectures existantes.</li>
+<li>Deux filtres de plus, <code>lot</code> et <code>shared</code>, dont la valeur désigne un objet (comme <code>risk</code>).</li>
+<li><strong>Une seule source pour la revue</strong> : <code>pertSharedRows()</code> alimente la fenêtre « Jalons partagés et
+  lots », la barre de revue, le panneau <strong>et</strong> l'export Excel de la fenêtre — aucun ne peut dire
+  autre chose que les autres. Cet export est fait pour être <strong>collé</strong> dans un autre outil (ERP) :
+  une ligne par jalon, pas de fusion, vraies dates au format court du poste (<code>date-short</code>, format
+  intégré n° 14 d'Excel), écarts en nombres, <code>uid</code> en colonne comme clé de rapprochement.</li>
+<li><strong>Quitter un abonnement</strong> se fait de deux façons, à ne pas confondre : <em>retirer</em> la copie (elle
+  disparaît avec ses liens) ou la <em>détacher</em> (elle reste, comme jalon ordinaire, sous un autre uid).</li>
+</ul>
+<h3 id="revue-des-engagements-reviewjs">Revue des engagements (<code>review.js</code>)</h3>
+<p>Un engagement entre lots ne se renégocie qu'<strong>en revue</strong>, avec son porteur, et les abonnements
+sont croisés entre lots : les répercuter au fil de l'eau rendait incertaine la capture de toutes
+les modifications. Le circuit est donc : décider en revue → clore → chaque lot applique la revue en
+<strong>une</strong> passe → le maître vérifie à la synchronisation suivante.</p>
+<ul>
+<li><strong>Le relevé</strong> vit dans <code>meta.review = { draft, journal, applied }</code> (clé déclarée aux quatre
+  endroits) : la revue en cours, les revues closes (figées, avec l'engagement d'avant, le libellé,
+  le porteur et la synthèse calculée à la clôture), les revues déjà appliquées ici. Une décision
+  n'est enregistrée que si elle dit quelque chose (« maintenu » sans texte = rien).</li>
+<li><strong>Un seul chemin d'écriture</strong> d'une décision, <code>pertReviewEdit</code>, qui porte les deux règles de
+  cohérence (date saisie ⇒ « modifié » ; « maintenu » ou « à instruire » ⇒ date effacée).</li>
+<li><strong>Engagement en « T0 + X »</strong> : la date (<code>due</code>) reste la valeur de référence (abonnés,
+  simulation) ; <code>offset</code> l'accompagne quand le jalon est réglé en T0 + X chez son porteur
+  (<code>pertReviewOffsetRef</code>). Dans un maître, le jalon d'un lot est converti en date à la fusion :
+  <code>lot_due_offset</code> garde le décalage, et le T0 du lot vient de <code>meta.assembly</code>. Le porteur
+  applique le décalage sans changer le réglage de son jalon.</li>
+<li><strong>Rien n'est appliqué avant la clôture.</strong> La synthèse du compte rendu simule les décisions sur
+  une copie (<code>pertCollabCompute</code>, état global restauré) : aucune règle de calcul nouvelle.</li>
+<li><strong>À la clôture</strong>, le planning du pilote applique lui-même la revue à ce qui n'appartient pas à un
+  lot (ses jalons publiés, ses abonnements) ; les jalons d'un lot restent à son fichier — la garde
+  du maître les rétablirait de toute façon.</li>
+<li><strong>Côté lot</strong>, <code>pertReviewApplyFrom</code> lit le journal du fichier désigné et applique, dans l'ordre
+  de clôture, les revues absentes de <code>applied</code> : jalons publiés <strong>et</strong> abonnements. Idempotent.
+  Dans la même passe (v0.33.3), il refait la mise à jour des abonnements depuis ce fichier
+  (<code>pertSharedApplyRefresh(copies, [catalogue], décisions)</code>) : un seul cran d'annulation.</li>
+<li><strong>Corollaire</strong> : <code>pertSharedApplyRefresh</code> (mise à jour des abonnements) garde l'engagement
+  retenu et signale seulement un engagement publié différent. Les décisions de revue qu'on lui
+  passe l'empêchent de prendre pour un écart l'ancien engagement que le fichier du pilote porte
+  encore pour un lot qui n'a pas appliqué ; une prévision que le fichier relu ne connaît plus est
+  conservée, pas effacée.</li>
+<li><strong>Retrait d'un lot</strong> : les jalons qu'un autre lot attend restent, mais plus rien ne calcule leur
+  date (<code>unbound</code> de <code>pertSharedRows</code>) — ils ne peuvent plus paraître non tenus, donc le périmètre
+  « non tenus + marge faible » les inclut. <code>pertReviewRemovalImpact</code> (calculé sur la fusion sans le
+  lot) alimente la confirmation du retrait ; <code>pertReviewLostItems</code> les décisions abandonnées à la
+  clôture.</li>
+<li><strong>Contrôles du maître</strong> : <code>pertReviewDecided</code> donne la dernière décision de chaque jalon ;
+  l'engagement attendu d'une copie est cette décision s'il y en a une ; un porteur qui ne l'a pas
+  appliquée est signalé (<code>pertReviewAnomalies</code>) ; un engagement qui bouge à la synchronisation est
+  annoncé « décision de la revue » ou « modifié hors revue ».</li>
+<li><strong>Compte rendu</strong> : l'écrivain <code>.pptx</code> de la vue stratégique, dont les tableaux acceptent
+  désormais une hauteur par ligne (<code>rowHs</code>) et un texte sur plusieurs lignes (un paragraphe par
+  ligne). Nom <code>[Réf_]AAAA_MM_JJ_CR_&lt;titre&gt;.pptx</code>, accents de la référence retirés par une
+  expression construite par code (piège des échappements).</li>
+</ul>
+<h3 id="vue-strategique-strategyjs-strategy_uijs-export_pptxjs">Vue stratégique (<code>strategy.js</code>, <code>strategy_ui.js</code>, <code>export_pptx.js</code>)</h3>
+<p>Restituer le planning du pilote sans son détail : couloirs par lot, barres qui regroupent des
+tâches, jalons partagés au premier plan. <strong>Une lecture</strong>, au même rang que l'avancement et les
+risques : rien n'est écrit, ni dans le graphe ni dans <code>meta</code>.</p>
+<ul>
+<li><strong>Jalons conservés</strong> : partagés, du pilote (maître), typés en option. Le reste est <em>traversé</em>.</li>
+<li><strong>Regroupement DÉCLARÉ (v0.33)</strong> : une barre = les tâches de même clé lot | groupe |
+  macro-tâche (<code>properties.macro_task</code>) ; une tâche sans macro-tâche est sa propre barre. Le
+  regroupement <em>calculé</em> des v0.31-v0.32 (fusion des parallèles et des enchaînements, chaque fusion
+  contrôlée) a été <strong>abandonné à l'usage</strong> : juste au sens du graphe, il ne correspondait à aucune
+  intention et l'utilisateur ne pouvait pas y « raconter » sa stratégie. Conséquence assumée : les
+  garanties « ni boucle, ni dépendance inventée » ne tiennent plus par construction ; elles
+  deviennent des <strong>avertissements</strong> (<code>pertStratWarnings</code> : barre prise dans une boucle de la vue —
+  composantes fortement connexes —, ou jalons conservés reliés par la barre sans chemin dans le
+  planning). « Aucune dépendance perdue » reste garanti et testé.</li>
+<li><strong>Réduction transitive séquentielle</strong> : depuis que la vue peut boucler, les arêtes redondantes
+  se retirent une à une sur le graphe déjà réduit — filtrer d'un coup en retirait deux qui se
+  justifiaient mutuellement et perdait une dépendance (vu par le volet aléatoire du test).</li>
+<li><strong>Jalons posés sur une barre (v0.33.2)</strong> : <code>m.host</code> (modèle) = barre de l'UNIQUE tâche voisine
+  du jalon dans son lot (prédécesseur ou successeur), ou du prédécesseur d'un point de passage ;
+  voisins DIRECTS ; plusieurs ACTIVITÉS de même groupe ET même macro-tâche non vide comptent pour
+  une (extension validée le 26/11/2026), deux tâches sans macro-tâche pour deux. Deux jalons du même côté d'une même barre à moins de 5 % de la durée : aucun ne
+  s'y pose. La mise en page met le jalon sur la rangée de sa barre ; la géométrie resserre l'axe
+  pour qu'un libellé de fin de barre tienne à droite ; l'Excel compte le libellé dans l'emprise de
+  la barre (le tassement des rangées ne met pas deux libellés l'un sur l'autre) et allonge la grille.</li>
+<li><strong>Points d'accroche</strong> : chaque lien garde la fin des tâches qui l'émettent et le début de celles
+  qui le reçoivent ; une flèche arrive donc au milieu d'une barre fusionnée quand c'est le cas.</li>
+<li><strong>Une seule scène pour deux dessins</strong> : <code>pertStratScene</code> traduit la vue en rectangles, losanges,
+  lignes et textes ; le SVG de la fenêtre et les formes PowerPoint en sont deux traductions. Un
+  réglage de dessin se fait dans la scène, jamais dans l'un des deux traducteurs.</li>
+<li><strong>Le PowerPoint est un écrivain maison</strong> (comme le XLSX) : un zip de XML, ordre des éléments
+  imposé par le schéma. Formes natives, pas d'image : le pilote les retouche avant la réunion.</li>
+<li><strong>Découpage du travail (WBS, v0.33)</strong> : <code>pertStratWbs</code> rend la hiérarchie lot › groupe ›
+  macro-tâche › tâche, numérotée, en <strong>dernière diapositive</strong>. Calculé sur les activités elles-mêmes,
+  pas sur le modèle de la vue : un WBS est <strong>exhaustif</strong>, une barre masquée par les retouches y reste.
+  Seuls l'alias de groupe et l'ordre des couloirs sont repris, pour parler la langue de la vue.
+  Même calcul pour l'onglet « WBS » de l'Excel, mais lignes complètes (un tableur se filtre :
+  une cellule laissée vide y perdrait son rattachement).</li>
+<li><strong>L'Excel réutilise le Planning directeur</strong> : sa feuille est construite à part
+  (<code>pertPlanningDirecteurSheet</code>) et accepte, facultativement, les libellés des colonnes B/C, les
+  couleurs des barres et une légende toute faite — l'export du PERT brut n'en est pas changé.
+  v0.33.1 : couleur du <strong>groupe</strong> sur les barres, <strong>une bande par sous-couloir</strong> (rangées d'un
+  groupe au pas de 16 pt au lieu d'une ligne de 22 pt chacune, rangées RECALCULÉES sur les
+  emprises dessinées : deux barres contiguës partagent la rangée, alors que <code>pertStratLayout</code>
+  garde un écart utile à l'écran), jalons <strong>toujours sur leur
+  engagement</strong> (<code>it.fill</code> imposé : rouge non tenu, orange <code>low</code>, pilote seulement). La marge
+  faible (<code>low</code> du modèle) se mesure <strong>engagement − date prévue</strong>, pas par la marge PERT : celle
+  d'un jalon terminal vaut 0 quel que soit son engagement (LF = fin de projet).</li>
+<li><strong>Diapositive d'une vue haute</strong> : la scène est redessinée sur une largeur proportionnée à sa
+  hauteur (rapport de la zone utile 1200 × 578) avant la mise à l'échelle — sinon la réduction
+  uniforme laissait une bande blanche à droite.</li>
+<li><strong>Jalon non alimenté</strong> : posé sur son engagement dans les deux modes (<code>at</code>), sinon un jalon
+  isolé s'afficherait à T0, la date que le moteur donne à un nœud sans lien.</li>
+<li><strong>Retouches du pilote</strong> dans <code>meta.strategy</code> (clé déclarée aux quatre endroits habituels) :
+  noms de groupes (un même nom réunit deux groupes), noms de barres, éléments masqués, ordre des
+  couloirs. Clés = lot | groupe | <code>m:&lt;macro-tâche&gt;</code> ou <code>t:&lt;uid de la tâche&gt;</code> (barres, v0.33 :
+  la clé « rang dans le temps » se décalait), uid (jalons), pour survivre aux synchronisations. Un seul chemin d'écriture, <code>pertStratEdit</code> (filtre + cran
+  d'annulation).</li>
+</ul>
+<h3 id="fenetres-de-rapport-synthesisjs-suivijs-risksjs">Fenêtres de rapport (<code>synthesis.js</code>, <code>suivi.js</code>, <code>risks.js</code>)</h3>
+<p>Le bouton <strong>Synthèse</strong> ouvre un menu de fenêtres au même patron (la vue stratégique et
+« Vérifier le planning » sont décrites à part) :</p>
+<ul>
+<li><strong>Synthèse de planification</strong> — le planning <strong>tel qu'il est prévu</strong> : vue d'ensemble, jalons
+  entrants / sortants, agrégats par groupe (charge, coût, fin au plus tard), et un onglet
+  <strong>Analyse</strong>. Ses quatre onglets deviennent <strong>quatre chapitres</strong> à l'impression.</li>
+<li><strong>Suivi d'avancement</strong> — le même planning <strong>confronté à la date du jour</strong>. Il ne recalcule rien.
+  La date du point est surchargeable (<code>window.pertSuiviToday</code>) : sans cette couture, ni test ni
+  capture ne seraient reproductibles.</li>
+<li><strong>Risques</strong> — le même planning vu par <strong>ce qui peut le faire dérailler</strong> : deux onglets,
+  <em>par risque</em> (ce que chacun met en jeu) et <em>par tâche</em> (à combien de risques chacune est
+  exposée). La seconde lecture est celle qui fait ressortir la tâche qui en concentre plusieurs.</li>
+</ul>
+<p>Deux principes structurants. <strong>L'onglet Analyse est fait pour s'enrichir</strong> : un contrôle est un
+objet <code>{ id, title, hint, columns, rows }</code> poussé dans une liste, le rendu est générique ; un
+contrôle <strong>sans anomalie n'est pas affiché</strong> (une liste de choses à regarder, pas des cases vertes à
+faire défiler) et chaque ligne doit <strong>mener au(x) nœud(s)</strong> concerné(s). <strong>La coquille de fenêtre est
+mutualisée</strong> par des <strong>classes</strong> (<code>.synth-content</code>, <code>.synth-tabs</code>, <code>.synth-printing</code>) et non par les
+ids de la synthèse — deux fenêtres coexistant, une règle <code>@media print</code> qui ciblerait un id
+force-afficherait la fenêtre fermée sur le papier.</p>
+<hr />
+<h2 id="7-import-dun-autre-planning-importjs-import_pertjs">7. Import d'un autre planning (<code>import.js</code>, <code>import_pert.js</code>)</h2>
+<p><strong>Importer</strong> n'est pas <strong>Ouvrir</strong> : on <strong>concatène</strong> un <code>.pert</code> au planning courant au lieu de le
+remplacer. On ne peut donc pas passer par <code>graph.configure()</code>, qui repartirait d'un graphe vide :
+chaque nœud est recréé (<code>LiteGraph.createNode</code> + recopie des <code>properties</code>), puis chaque lien
+refait vers le <strong>premier port d'entrée libre</strong> de la cible — les entrées sont dynamiques, le rang
+sérialisé n'a pas de sens dans le graphe d'accueil.</p>
+<p><code>import.js</code> garde un <strong>registre des formats</strong> (<code>pertRegisterImportFormat</code>, même patron que
+l'export) et les deux règles communes à tout import, décidées le 08/07/2026 :</p>
+<ul>
+<li><strong>T0 = le plus ancien des deux + ancrage.</strong> Le bloc qui commençait le plus tard reçoit un jalon
+  d'entrée daté de son T0 d'origine, branché sur ses racines (<code>pertAnchorRoots</code>) : la règle
+  « jalon entrant » du moteur fait le reste, <strong>aucune date absolue ne bouge</strong>. Une racine déjà
+  ancrée n'est pas rebranchée (elle perdrait son statut de jalon entrant).</li>
+<li><strong>L'unité du projet n'est jamais écrasée en silence</strong> : si elle diffère et que le planning n'est
+  pas vide, l'utilisateur choisit — convertir les durées (pivot en jours ouvrés : semaine = 5 j,
+  mois = 261/12 j), les garder telles quelles, ou annuler.</li>
+</ul>
+<p>Groupes et couleurs : conservés (un groupe déjà connu garde la couleur <strong>du projet courant</strong>, avec
+un avertissement) ou rattachés à un groupe unique ; <code>pertApplyGroup</code> tranche dans les deux cas.
+Les uid du fichier peuvent entrer en collision avec ceux du projet (même fichier importé deux
+fois) : <code>pertEnsureUids</code> les dédoublonne. Tant qu'un seul format est inscrit, le bouton ouvre
+directement le sélecteur de fichier ; la fenêtre de choix revient d'elle-même au second format.</p>
+<hr />
+<h2 id="8-exports-exportjs">8. Exports (<code>export*.js</code>)</h2>
+<p>Un <strong>seul bouton</strong> ouvre une fenêtre listant les formats (liste data-driven
+<code>PERT_EXPORT_FORMATS</code> + <code>pertRegisterExportFormat</code>, triée par <code>order</code>).</p>
+<ul>
+<li><strong>PNG / PDF</strong> : <strong>rendu hors-écran</strong> indépendant du zoom (un <code>LGraphCanvas</code> temporaire calé sur
+  la boîte englobante, fond blanc, un seul <code>draw</code>), puis <code>toDataURL</code> / jsPDF (A4, <code>compress:true</code>).</li>
+<li><strong>CSV</strong> : dump brut, séparateur <code>;</code>, décimales <code>,</code>, BOM UTF-8.</li>
+<li><strong>XLSX</strong> : un <code>.xlsx</code> est un <strong>ZIP de XML</strong> → <strong>mini-writer maison sur fflate</strong>
+  (<code>export_xlsx.js</code>, <code>pertXlsxBuild</code>) : cellules texte/nombre/date/formule, styles (formats date,
+  <code>0.00</code>, fills, polices, bordures, alignements) dédupliqués, <code>sharedStrings</code>, hauteurs de ligne,
+  cellules fusionnées, panneaux figés, mise en page — et <strong>formes flottantes DrawingML</strong>
+  (<code>shapes</code>, ancrage <code>twoCellAnchor</code>). <strong>Pas de SheetJS</strong> (Apache-2.0, exclu par « MIT
+  uniquement »). Tout ce qui a été ajouté en v0.23 est <strong>optionnel</strong> : un appelant qui ne passe
+  que <code>{ name, cols, rows }</code> produit le classeur d'avant, octet pour octet.<blockquote>
+<p>L'ordre des éléments d'une <code>&lt;worksheet&gt;</code> est <strong>imposé par le schéma OOXML</strong> (<code>sheetPr</code>,
+<code>sheetViews</code>, <code>sheetFormatPr</code>, <code>cols</code>, <code>sheetData</code>, <code>mergeCells</code>, <code>printOptions</code>,
+<code>pageMargins</code>, <code>pageSetup</code>, <code>drawing</code>). Excel refuse d'ouvrir un classeur qui s'en écarte
+<strong>sans dire lequel</strong> est en cause : la séquence est écrite une fois pour toutes dans
+<code>pertXlsxBuild</code>, ne pas y insérer un élément « au plus commode ».</p>
+</blockquote>
+</li>
+<li><strong>Gantt chargé</strong> et <strong>MS Project (MSPDI XML)</strong> partagent <code>pertScheduleModel()</code> (tri groupes par
+  ES précoce, classement jalons entrée/sortie, colonnes de périodes, liens). Aucune bibliothèque
+  <code>.mpp</code> native n'existant côté navigateur (MIT/offline), MS Project est produit en <strong>MSPDI XML</strong>
+  écrit à la main.<blockquote>
+<p><strong>MS Project REPLANIFIE à l'import</strong> — il ne relit pas les dates fournies. Une tâche
+auto-planifiée est « dès que possible » : le <code>&lt;Start&gt;</code> d'une tâche <strong>sans prédécesseur</strong> est
+écrasé par le début du projet (c'est ainsi que les jalons d'entrée s'empilaient sur T0), et
+celui d'une tâche <strong>avec</strong> prédécesseurs est de toute façon recalculé. D'où les deux règles de
+v0.23.2 : une date ne « tient » qu'accompagnée d'une <strong>contrainte</strong> (SNET) — posée sur les
+tâches sans prédécesseur et sur les tâches anticipées, les seules dont l'amont ne dicte pas la
+date — et la cible d'un jalon de <strong>sortie</strong> part dans <code>&lt;Deadline&gt;</code>, pas dans <code>&lt;Start&gt;</code> (celle
+d'un jalon d'<strong>entrée</strong> reste une donnée d'entrée : aucune deadline, cf. son LF non borné).
+Corollaire : <strong>MSPDI ne transporte aucune mise en forme</strong> (la couleur des barres vit dans le
+<code>.mpp</code>) → groupe et couleur partent en <strong>champs personnalisés</strong> <code>ExtendedAttribute</code>
+(Texte1/Texte2), déclarés <strong>avant</strong> <code>&lt;Tasks&gt;</code> — l'ordre des éléments y est imposé comme en
+OOXML.</p>
+</blockquote>
+</li>
+<li><strong>Planning directeur</strong> (<code>export_planning_directeur.js</code>, v0.23) : transposition du PERT sur un
+  canevas calendaire (une colonne = un mois, en-tête années/trimestres/mois, zébrage, panneaux
+  figés, paysage). Trois règles de cadrage le gouvernent, décidées avec l'utilisateur et à ne pas
+  défaire sans nouvel arbitrage :
+  1. <strong>Abscisse = les dates</strong> (ES → EF, cible pour un jalon) ; <strong>ordonnée = le canvas</strong>
+     (<code>pos[1]</code> du nœud, à l'échelle près). Aucun regroupement, aucun tri, aucun ré-empilement.
+     Le <code>x</code> du canvas ne sert qu'aux <strong>Labels</strong>, qui n'ont pas de date : leur abscisse passe par
+     une régression <code>x → position en mois</code> ajustée sur les nœuds datés (<code>pertPdLabelXFit</code>).
+  2. Les <strong>colonnes B et C restent vides</strong>, mises en forme, à remplir par l'utilisateur : le
+     canevas a deux niveaux de nomenclature là où PertFlow n'a que le groupe.
+  3. <strong>Aucun lien</strong> tracé ; <strong>légende</strong> des couleurs en haut à gauche.</li>
+</ul>
+<p>Les <strong>bandes</strong> (<code>bands</code>) sont une <em>lecture</em> de l'agencement, pas une réorganisation : les nœuds
+  dont les boîtes se chevauchent verticalement partagent une ligne de classeur, le vide entre deux
+  bandes est partagé par moitié. Le plafond <code>PERT_PD_MAX_GAP_PT</code> ne borne que <strong>cette marge</strong> —
+  plafonner la hauteur totale comprimerait le contenu et ferait se recouvrir deux nœuds distincts
+  d'une même bande.</p>
+<blockquote>
+<p><strong>Pourquoi les barres ne sont pas des cellules colorées</strong> (contrairement au Gantt chargé) : une
+tâche démarre au milieu d'un mois. La coloration de cellule oblige à arrondir à la colonne ;
+l'ancrage <code>twoCellAnchor</code> place la forme à <code>(colonne, décalage dans la colonne)</code> et rend la
+date exacte. Corollaire précieux : une mauvaise estimation de la largeur rendue d'une colonne
+ne fausse que la fraction interne, elle <strong>ne se cumule pas</strong> le long de la grille.
+- Téléchargements via <code>pertDownloadBlob</code> (objet URL, fonctionne en <code>file://</code>).</p>
+</blockquote>
+<hr />
+<h2 id="9-packaging-scriptsbuild-bundlejs">9. Packaging (<code>scripts/build-bundle.js</code>)</h2>
+<p>Le développement se fait sur la structure <code>index.html</code> + <code>src/</code> + <code>lib/</code>. Un <strong>script Node natif
+sans dépendance</strong> produit le <strong>livrable autonome</strong> <code>dist/pertflow.html</code> en <strong>inlinant</strong> les
+<code>&lt;link&gt;</code>/<code>&lt;script&gt;</code> (avec garde-fou : échec s'il reste une référence <code>lib/</code>/<code>src/</code>/<code>css/</code>). Il
+injecte <code>window.PERTFLOW_BUILD = { date, tag }</code> (lu par la popup « À propos »). Le bundle est
+<strong>versionné</strong> et régénéré en fin de session.</p>
+<h3 id="ce-que-le-bundle-porte-en-plus-des-sources">Ce que le bundle porte en plus des sources</h3>
+<p>Deux choses n'existent <strong>que</strong> dans le bundle, injectées au build — c'est délibéré, car c'est le
+bundle qui circule :</p>
+<table>
+<thead>
+<tr>
+<th>Injection</th>
+<th>Pourquoi pas dans <code>index.html</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>Content-Security-Policy</code></strong> (<code>default-src 'none'</code>, <code>connect-src 'none'</code>…)</td>
+<td>En développement les scripts sont des fichiers séparés chargés en <code>file://</code>, que <code>script-src 'unsafe-inline'</code> bloquerait : l'application ne démarrerait plus. Dans le bundle tout est en ligne.</td>
+</tr>
+<tr>
+<td><strong>Crédits et licences</strong> des trois bibliothèques</td>
+<td>La licence MIT impose de faire voyager la mention de copyright avec les copies ; c'est le fichier distribué qui est une copie.</td>
+</tr>
+</tbody>
+</table>
+<p>La CSP est la <strong>seconde barrière</strong> du constat C-01 (cf. §2) : le build « core » supprime le code
+fautif, <code>connect-src 'none'</code> en interdit l'effet — y compris pour du code à venir. Les deux sont
+indépendantes à dessein. Une CSP échoue en <strong>silence</strong> côté utilisateur (fonction morte, aucune
+erreur visible) : le contrôle qui l'attrape est <code>tools/smoke-securite.js</code>, qui produit un export
+réel et exige zéro violation.</p>
+<p>Les deux injections sont ancrées sur le <code>&lt;meta charset&gt;</code> d'<code>index.html</code>. Un remaniement du <code>&lt;head&gt;</code>
+les rendrait sans effet <strong>sans rien casser</strong> — d'où un garde-fou qui <strong>refuse d'écrire le bundle</strong>
+si l'ancre a disparu (comme les deux refus de <code>make-release.js</code>).</p>
+<h3 id="audit-de-securite-rejouable-toolsaudit-securitejs">Audit de sécurité rejouable (<code>tools/audit-securite.js</code>)</h3>
+<p><code>node tools/audit-securite.js</code> refait, sur le fichier du jour, les contrôles du dossier remis à une
+DSI : empreintes, <strong>provenance comparée aux paquets npm officiels</strong> (la version de chaque
+bibliothèque est <em>déduite de son empreinte</em>, jamais lue dans un numéro déclaré), vulnérabilités
+connues (base OSV), inventaire des API à effet de bord, reproductibilité du bundle depuis ses
+sources, et <strong>comportement observé</strong> dans un vrai navigateur (planning forgé + parcours complet).
+Sortie : <code>dist/audit/audit-securite-&lt;tag&gt;.html</code> et <code>.pdf</code>, <strong>gitignorés</strong> et absents de l'archive —
+document de travail daté, remis sur demande, pas une certification qui accompagnerait le produit.</p>
+<p>Deux règles y sont structurantes : <strong>les contrôles réseau ne font jamais échouer l'audit</strong> (un
+poste verrouillé n'a pas accès à npm — ils rendent « non vérifié », et le rapport le dit), et
+<strong>aucun attendu n'est codé en dur</strong> (un attendu recopié d'une version antérieure ferait passer
+pour vérifié ce qui ne l'est plus).</p>
+<hr />
+<h2 id="10-recapitulatif-des-choix-et-de-leurs-raisons">10. Récapitulatif des choix et de leurs raisons</h2>
+<table>
+<thead>
+<tr>
+<th>Choix</th>
+<th>Raison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pas de modules ES6, tout en global via <code>&lt;script src&gt;</code></td>
+<td>Ouverture <code>file://</code> sans serveur (CORS)</td>
+</tr>
+<tr>
+<td><code>FileReader</code> au lieu de <code>fetch</code></td>
+<td>Lecture de fichiers locaux en <code>file://</code></td>
+</tr>
+<tr>
+<td>fflate pour lire <strong>et</strong> écrire les Excel</td>
+<td>MIT, déjà nécessaire à l'import ; évite SheetJS (Apache-2.0)</td>
+</tr>
+<tr>
+<td>MS Project en MSPDI XML</td>
+<td>Aucune lib <code>.mpp</code> native MIT/offline en navigateur</td>
+</tr>
+<tr>
+<td>Valeurs PERT recalculées, non sérialisées</td>
+<td>Cohérence garantie au chargement</td>
+</tr>
+<tr>
+<td>Rendu de nœuds/liens custom sur l'instance</td>
+<td>Coller au PERT sans patcher LiteGraph</td>
+</tr>
+<tr>
+<td>Snapshots pour l'undo <strong>et</strong> l'autosave</td>
+<td>Un seul mécanisme robuste et exhaustif</td>
+</tr>
+<tr>
+<td>Autosave en <code>localStorage</code></td>
+<td>Seul stockage persistant possible en <code>file://</code></td>
+</tr>
+<tr>
+<td>Layout manuel (jamais auto)</td>
+<td>Ne jamais casser un placement à la main</td>
+</tr>
+<tr>
+<td>Filtre et onglets = <strong>état de vue</strong>, hors <code>.pert</code></td>
+<td>Un fichier décrit un planning, pas une session de travail</td>
+</tr>
+<tr>
+<td>Avancement <strong>hors de tout calcul</strong></td>
+<td>Le PERT reste l'objectif : le renseigner ne doit rien déplacer</td>
+</tr>
+<tr>
+<td>Charge : un <strong>mode</strong> de saisie, pas deux valeurs libres</td>
+<td>Le mode dit l'invariant quand la durée bouge ; deux valeurs stockées sans lui divergeraient</td>
+</tr>
+<tr>
+<td>Filtre qui <strong>estompe</strong> au lieu de masquer</td>
+<td>Garder le planning lisible dans son ensemble</td>
+</tr>
+<tr>
+<td>Relier par <strong>recherche</strong>, pas seulement à la souris</td>
+<td>Au-delà d'un écran, tirer un lien devient une manœuvre géométrique pour une relation logique</td>
+</tr>
+<tr>
+<td>Cycle refusé <strong>avant</strong> la création du lien</td>
+<td>Un cycle empêche tout calcul : le planning entier deviendrait muet sur un clic</td>
+</tr>
+<tr>
+<td>LiteGraph en build <strong>« core »</strong></td>
+<td>Un <code>.pert</code> ne doit pouvoir instancier que les 3 types de PertFlow</td>
+</tr>
+<tr>
+<td>CSP injectée <strong>au build</strong>, pas dans les sources</td>
+<td>Le bundle est ce qui circule ; en <code>file://</code> la même règle casserait le mode développement</td>
+</tr>
+<tr>
+<td>Révision et historique <strong>dans le fichier</strong>, avancés au seul geste de sauvegarde</td>
+<td>Le fichier circule seul ; l'autosave et l'undo ne sont pas des versions</td>
+</tr>
+<tr>
+<td>Un <code>uid</code> sur <strong>tous</strong> les nœuds</td>
+<td>Reconnaître un nœud d'un fichier à l'autre ; l'id LiteGraph est renuméroté à l'import</td>
+</tr>
+<tr>
+<td>Empreinte en <strong>JS pur</strong> (cyrb53), aucune API propre à un navigateur</td>
+<td>Parc hétérogène : une fonctionnalité ne doit pas dépendre d'un navigateur particulier</td>
+</tr>
+</tbody>
+</table></body></html>

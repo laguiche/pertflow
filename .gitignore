@@ -1,0 +1,62 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node (si serveur de dev)
+node_modules/
+
+# Fichiers de projet sauvegardés — sauf les jeux d'essai, réautorisés un par un plus bas.
+*.pert
+
+# L'outillage de validation et de captures (tools/) EST versionné depuis le 30/07/2026 :
+# c'est la seule chose qui permette à un repreneur de vérifier une modification. Seuls
+# restent hors dépôt ses produits temporaires.
+tools/.smoke-out/
+
+# ── Jeux d'essai (test_cases/) ────────────────────────────────────────────────────────
+# Versionnés, mais en LISTE BLANCHE : tout est ignoré par défaut, chaque fichier partagé
+# est réautorisé nommément. Le sens de la règle est volontaire — un planning déposé ici
+# pour un essai n'est PAS suivi tant qu'on ne l'a pas explicitement décidé.
+#
+# Ce que la liste blanche protège : un classeur déposé pour un essai est souvent un
+# vrai planning. Et le danger n'est pas que dans le contenu visible — un classeur Excel
+# transporte, invisibles, le nom de son auteur, une éventuelle classification, les auteurs
+# de commentaires, un serveur d'impression, et le chemin complet des classeurs liés, même
+# quand ses cellules sont synthétiques. Avant d'ajouter un « ! » pour un fichier Office :
+# ouvrir son zip et regarder docProps/, xl/externalLinks/, xl/comments*, printerSettings.
+test_cases/*
+# Planning de depart de smoke.js : 4 taches, 3 jalons dont un jalon d'entree date, 7
+# liens, unite mois. Donnees fabriquees, aucune donnee reelle.
+!test_cases/planning_essai.pert
+!test_cases/pert_a_exporter.pert
+!test_cases/pert_a_exporter.csv
+!test_cases/pert_a_exporter_gantt.xlsx
+!test_cases/pert_a_exporter_microjalons.xlsx
+!test_cases/Nouveau_projet.pert
+!test_cases/test.pert
+!test_cases/test_2.pert
+!test_cases/test_3.pert
+!test_cases/test_4.pert
+!test_cases/test_5.pert
+!test_cases/test_6.pert
+
+# Le bundle HTML standalone (dist/pertflow.html) EST versionne : il est regenere et
+# committe a chaque fin de session (cf. docs/maintenance.md « Rituel de fin de session »).
+
+# Archives de livraison : regenerables (scripts/make-release.js) et hebergees par les
+# « Releases » GitHub. Les versionner ferait un doublon du bundle, deja suivi.
+dist/release/
+
+# Rapports d'audit de securite (tools/audit-securite.js) : NI dans le depot, NI dans
+# l'archive de livraison (decision utilisateur du 01/09/2026). C'est un document de
+# travail, date, produit a la demande et remis a une DSI qui le reclame. Le verser au
+# depot le figerait a la version du jour et le perimerait en silence ; le mettre dans
+# l'archive le ferait passer pour une certification accompagnant le produit, ce qu'il
+# n'est pas. Il se REGENERE : node tools/audit-securite.js
+dist/audit/

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PertFlow</title>
+  <link rel="stylesheet" href="lib/litegraph.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ── Dialogue Paramètres ──────────────────────────────────────────────── -->
+  <div id="settings-dialog">
+    <div id="settings-box">
+      <h2>Paramètres du projet</h2>
+
+      <!-- Onglets : les champs restent TOUS dans le DOM (seule leur visibilite change),
+           pour que openSettings()/saveSettings() continuent de les lire par leur id. -->
+      <div id="settings-tabs" role="tablist">
+        <button type="button" class="settings-tab active" data-tab="projet"
+                role="tab" aria-selected="true">Projet</button>
+        <button type="button" class="settings-tab" data-tab="affichage"
+                role="tab" aria-selected="false">Affichage</button>
+        <button type="button" class="settings-tab" data-tab="couts"
+                role="tab" aria-selected="false">Coûts</button>
+        <button type="button" class="settings-tab" data-tab="livrables"
+                role="tab" aria-selected="false">Livrables</button>
+        <button type="button" class="settings-tab" data-tab="historique"
+                role="tab" aria-selected="false">Historique</button>
+      </div>
+
+      <div class="settings-panel active" data-panel="projet" role="tabpanel">
+        <label>Titre du projet
+          <input type="text" id="settings-title" placeholder="Mon projet PERT">
+        </label>
+        <label>Date de début (T0)
+          <input type="date" id="settings-t0">
+        </label>
+        <label>Unité de durée
+          <select id="settings-unit">
+            <option value="j">Jours</option>
+            <option value="sem">Semaines</option>
+            <option value="mois" selected>Mois</option>
+          </select>
+        </label>
+        <!-- Couleur des nouvelles tâches : le bleu historique devenait trompeur dès
+             qu'un groupe se l'appropriait (une tâche neuve semblait déjà rattachée). -->
+        <label>Couleur des nouvelles tâches
+          <select id="settings-newtask-mode">
+            <option value="libre">Couleur libre (aucun groupe)</option>
+            <option value="groupe">Rattachée à un groupe existant</option>
+          </select>
+        </label>
+        <label id="settings-newtask-group-row">Groupe par défaut
+          <span class="settings-inline">
+            <select id="settings-newtask-group"></select>
+            <span id="settings-newtask-swatch" class="group-swatch" title="Couleur du groupe"></span>
+          </span>
+        </label>
+        <p class="settings-hint">« Couleur libre » donne aux tâches créées la première couleur de
+          la palette qu'aucun groupe n'utilise : elles restent visiblement non rattachées.
+          « Rattachée à un groupe » crée directement les tâches dans le groupe choisi, avec sa
+          couleur. Sans aucun groupe défini, seule la couleur libre est possible.</p>
+        <label class="settings-check">
+          <input type="checkbox" id="settings-autosave">
+          Sauvegarde automatique (récupération après plantage)
+        </label>
+        <p class="settings-hint">La sauvegarde automatique conserve une copie de récupération
+          dans le navigateur (proposée au redémarrage après un plantage). Elle ne remplace pas
+          la sauvegarde du fichier .pert.</p>
+      </div>
+
+      <div class="settings-panel" data-panel="affichage" role="tabpanel">
+        <label>Espacement horizontal entre tâches (px)
+          <input type="number" id="settings-hgap" min="0" step="5">
+        </label>
+        <label>Style des liens
+          <select id="settings-linkmode">
+            <option value="courbe">Courbe</option>
+            <option value="droit">Droit</option>
+            <option value="coude">Coudé (contourne les tâches)</option>
+          </select>
+        </label>
+        <label class="settings-check">
+          <input type="checkbox" id="settings-propwidth">
+          Largeur des tâches proportionnelle à la durée
+        </label>
+        <label class="settings-check">
+          <input type="checkbox" id="settings-timegrid">
+          Trame temporelle en fond (repères de périodes)
+        </label>
+        <label class="settings-range">
+          <span class="range-head">Intensité de la trame
+            <output id="settings-timegrid-val">100 %</output></span>
+          <input type="range" id="settings-timegrid-intensity"
+                 min="20" max="400" step="10" value="100">
+        </label>
+        <!-- Apercu : le dialogue couvre le canvas d'un voile sombre, un apercu « en direct »
+             sur le planning serait donc trompeur. Cette vignette dessine la trame avec les
+             MEMES constantes et sur le meme fond que le canvas. -->
+        <canvas id="settings-timegrid-preview" width="292" height="44"></canvas>
+        <p class="settings-hint">Bandes discrètes délimitant les années (planning en mois),
+          les mois (en semaines) ou les semaines (en jours), avec la subdivision
+          correspondante. Purement visuel : n'affecte ni le calcul ni le filtre.
+          L'intensité dépend du goût et de l'écran — la vignette donne le ton, le rendu
+          définitif se juge sur votre planning.</p>
+      </div>
+
+      <div class="settings-panel" data-panel="couts" role="tabpanel">
+        <label>Heures par mois
+          <input type="number" id="settings-hpm" min="0" step="1">
+        </label>
+        <label>Heures par jour (semaine = 5×)
+          <input type="number" id="settings-hpd" min="0" step="0.5">
+        </label>
+        <label>Taux horaire moyen (€/h)
+          <input type="number" id="settings-rate" min="0" step="1">
+        </label>
+        <p class="settings-hint">Servent au coût estimé des tâches (charge en heures × taux),
+          et à convertir la charge d'une tâche entre ETP et heures quand elle est exprimée
+          en ETP (durée convertie en heures × ETP). Les jalons et les labels n'ont pas de coût.</p>
+      </div>
+
+      <!-- v0.29 : seuils de l'analyse des livrables (onglet « Livrables » de la synthese).
+           La marge est memorisee PAR UNITE : le champ montre celle de l'unite choisie. -->
+      <div class="settings-panel" data-panel="livrables" role="tabpanel">
+        <label><span id="settings-deliv-margin-label">Marge faible : seuil</span>
+          <input type="number" id="settings-deliv-margin" min="0" step="0.5">
+        </label>
+        <label>Livrables concomitants : alerte à partir de (par semaine)
+          <input type="number" id="settings-deliv-concurrency" min="2" step="1">
+        </label>
+        <p class="settings-hint">Servent seulement à l'analyse des livrables (fenêtre Synthèse,
+          onglet « Livrables ») : un livrable tenu dont le jalon a une marge inférieure ou égale
+          au seuil est signalé, de même que toute semaine où ce nombre de livrables, ou plus,
+          est dû. Sans effet sur le calcul du planning.</p>
+      </div>
+
+      <!-- v0.26.1 : identite de revision du planning (src/revisions.js). La liste est
+           reconstruite a chaque ouverture ; seul le nom de l'auteur est saisi ici. -->
+      <div class="settings-panel" data-panel="historique" role="tabpanel">
+        <div id="settings-history-id"></div>
+        <label>Votre nom (auteur de vos sauvegardes)
+          <input type="text" id="settings-author" autocomplete="off" spellcheck="false"
+                 maxlength="60" placeholder="Ex. : Alice Martin">
+        </label>
+        <p class="settings-hint">Enregistré dans le fichier, comme les autres paramètres, et inscrit
+          dans l'historique à chacune de vos sauvegardes. Il est aussi retenu sur ce poste, pour
+          préremplir les plannings qui n'ont pas encore d'auteur.</p>
+        <div id="settings-history-list"></div>
+      </div>
+
+      <div class="dialog-buttons">
+        <button id="settings-cancel">Annuler</button>
+        <button id="settings-ok" class="primary">Valider</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toolbar ──────────────────────────────────────────────────────────── -->
+  <div id="toolbar">
+    <span id="project-title">PertFlow</span>
+    <div class="tb-sep"></div>
+    <button id="btn-insert" title="Insérer un objet dans le planning : Activité, Jalon, Label ou Risque">➕ Insérer ▾</button>
+    <div class="tb-sep"></div>
+    <button id="btn-layout" title="Replacer les nœuds sur l'axe du temps (abscisse = date au plus tôt) en conservant leur hauteur">⇥ Réorganiser (axe du temps)</button>
+    <button id="btn-zoom-out" title="Dézoomer (utile sans molette ni pavé tactile multipoint)">➖</button>
+    <button id="btn-fit" title="Ajuster le zoom pour afficher tout le planning à l'écran">🔍 Tout afficher</button>
+    <button id="btn-zoom-in" title="Zoomer (utile sans molette ni pavé tactile multipoint)">➕</button>
+    <button id="btn-snap" title="Activer / désactiver la grille aimantée (alignement des nœuds)">▦ Grille</button>
+    <div class="tb-sep"></div>
+    <div id="filter-control" title="Mettre en évidence un groupe (WP/métier) ou une couleur ; les autres tâches sont estompées">
+      <button id="filter-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span id="filter-current">🔎 Filtre : aucun</span>
+        <span class="filter-caret">▾</span>
+      </button>
+      <!-- La zone de recherche est FIXE dans le menu (et non reconstruite avec les
+           lignes par refreshFilterOptions) : sinon la saisie en cours serait perdue
+           à chaque réouverture du menu. -->
+      <div id="filter-menu" class="filter-menu" hidden>
+        <div id="filter-search-row">
+          <input type="text" id="filter-search" autocomplete="off" spellcheck="false"
+                 placeholder="Rechercher un nom, une note…"
+                 title="Met en évidence les nœuds dont le nom ou les notes contiennent ce texte">
+          <span id="filter-search-count"></span>
+        </div>
+        <div id="filter-options"></div>
+      </div>
+    </div>
+    <div class="tb-sep"></div>
+    <button id="btn-settings" title="Paramètres du projet">⚙ Paramètres</button>
+    <div class="tb-sep"></div>
+    <button id="btn-import" title="Importer et concaténer un autre projet PertFlow (.pert)">📥 Importer</button>
+    <div class="tb-sep"></div>
+    <button id="btn-open" title="Ouvrir un fichier .pert">📂 Ouvrir</button>
+    <button id="btn-save" title="Sauvegarder le projet">💾 Sauvegarder</button>
+    <button id="btn-export" title="Exporter le planning (PNG, PDF, CSV, Excel, MS Project)">⬇ Exporter</button>
+    <button id="btn-synthesis" title="Synthèse du planning : « Planification » (jalons, groupes, coûts), « Avancement » (suivi des tâches et des jalons) , « Risques » (périodes exposées et tâches couvertes) ou « Vue stratégique » (le planning résumé par lots et groupes, pour une restitution, exportable en PowerPoint) — imprimables en PDF ; « Vérifier le planning » contrôle sa structure (boucles, liens abîmés) et la répare">📊 Synthèse ▾</button>
+    <button id="btn-collab" title="Travailler à plusieurs : jalons partagés entre plannings (publier, s'abonner, mettre à jour), synchronisation des lots dans un planning maître, revue des engagements">⇄ Partage ▾</button>
+    <div class="tb-sep"></div>
+    <button id="btn-undo" title="Annuler (Ctrl+Z)" disabled>↶ Annuler</button>
+    <button id="btn-redo" title="Rétablir (Ctrl+Y)" disabled>↷ Rétablir</button>
+    <div class="tb-sep"></div>
+    <button id="btn-info" title="À propos de PertFlow (auteur, licence, version)">ℹ À propos</button>
+  </div>
+
+  <!-- ── Dialogue « Sauvegarder le planning » — v0.26.1 (src/revisions.js) ─── -->
+  <div id="save-dialog" class="dialog-overlay" style="display:none">
+    <div class="dialog save-dialog-box">
+      <h3>Sauvegarder le planning</h3>
+      <p id="save-rev-info" class="dialog-note"></p>
+      <label class="dialog-field">Votre nom
+        <input type="text" id="save-author" autocomplete="off" spellcheck="false"
+               maxlength="60" placeholder="Ex. : Alice Martin">
+      </label>
+      <label class="dialog-field"><span>Commentaire <span class="dialog-optional">(facultatif)</span></span>
+        <input type="text" id="save-comment" autocomplete="off" maxlength="200"
+               placeholder="Ce qui a changé : essais recalés, ajout du WP3…">
+      </label>
+      <p class="dialog-note">Nom et commentaire sont inscrits dans l'historique du fichier
+        (⚙ Paramètres → Historique). Votre nom est enregistré dans le fichier.</p>
+      <div class="dialog-buttons">
+        <button id="save-cancel">Annuler</button>
+        <button id="save-ok" class="primary">Sauvegarder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Dialogue À propos ────────────────────────────────────────────────── -->
+  <div id="about-dialog" class="dialog-overlay" style="display:none">
+    <div class="dialog">
+      <h3>À propos de PertFlow</h3>
+      <div id="about-content"></div>
+      <div class="dialog-buttons">
+        <button id="about-close" class="primary">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Dialogue d'import (choix du format) — Lot 2 refonte import ────────── -->
+  <div id="import-dialog" class="dialog-overlay" style="display:none">
+    <div class="dialog import-dialog-box">
+      <h3>Importer un planning</h3>
+      <!-- Liste des formats construite dynamiquement (src/import.js) -->
+      <div id="import-format-list"></div>
+      <p class="dialog-note">
+        Le contenu importé est <b>concaténé</b> au projet courant (pour le remplacer,
+        utilisez « 📂 Ouvrir »).
+      </p>
+      <div class="dialog-buttons">
+        <button id="import-cancel">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Dialogue d'export (choix du format) — Session 9 ──────────────────── -->
+  <div id="export-dialog" class="dialog-overlay" style="display:none">
+    <div class="dialog export-dialog-box">
+      <h3>Exporter le planning</h3>
+      <!-- Liste des formats construite dynamiquement (src/export.js) -->
+      <div id="export-format-list"></div>
+      <p class="dialog-note">
+        Le fichier est déposé dans le dossier de téléchargement du navigateur
+        (le mode <code>file://</code> ne permet pas de choisir le dossier).
+      </p>
+      <div class="dialog-buttons">
+        <button id="export-cancel">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Dialogue de synthèse globale (imprimable en PDF) ──────────────────── -->
+  <div id="synthesis-dialog" class="dialog-overlay" style="display:none">
+    <div class="dialog synthesis-dialog-box">
+      <h3>Synthèse du planning — planification</h3>
+      <!-- Onglets + panneaux construits dynamiquement (src/synthesis.js). À l'écran un
+           seul panneau est visible ; à l'IMPRESSION ils le sont tous, chacun ouvrant un
+           chapitre sur une nouvelle page (cf. @media print dans css/style.css).
+           Les CLASSES synth-tabs / synth-content portent le gabarit partagé avec la
+           fenêtre de suivi ; les ids ne servent plus qu'au JS. -->
+      <div id="synthesis-tabs" class="synth-tabs" role="tablist"></div>
+      <div id="synthesis-content" class="synth-content"></div>
+      <div class="dialog-buttons">
+        <button id="synthesis-close">Fermer</button>
+        <button id="synthesis-print" class="primary">🖨 Imprimer / PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Fenêtre de suivi d'avancement (src/suivi.js) ───────────────────────────
+       Même coquille que la synthèse (classes partagées) : deux onglets, Tâches et
+       Jalons, tous deux datés par rapport au jour du point d'avancement. -->
+  <div id="suivi-dialog" class="dialog-overlay" style="display:none">
+    <div class="dialog suivi-dialog-box">
+      <h3>Suivi d'avancement</h3>
+      <div id="suivi-tabs" class="synth-tabs" role="tablist"></div>
+      <div id="suivi-content" class="synth-content"></div>
+      <div class="dialog-buttons">
+        <button id="suivi-close">Fermer</button>
+        <button id="suivi-print" class="primary">🖨 Imprimer / PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Fenêtre « Relier à… » (src/link_search.js) ─────────────────────────────
+       Créer un lien sans naviguer : sur un très grand PERT, relier deux nœuds
+       éloignés imposait de dézoomer, filtrer, déplacer le nœud, tirer le lien, puis
+       le remettre en place — une manœuvre géométrique pour une relation logique.
+       Ouverte par le menu contextuel d'un nœud et par le bouton du panneau Synthèse.
+       Contenu construit dynamiquement (liste, facettes, sens). -->
+  <div id="linksearch-dialog" class="dialog-overlay" style="display:none">
+    <div class="dialog linksearch-dialog-box">
+      <h3 id="linksearch-title">Relier</h3>
+      <div id="linksearch-dir" class="ls-dir"></div>
+      <input type="text" id="linksearch-text" autocomplete="off" spellcheck="false"
+             placeholder="Rechercher par nom ou note…">
+      <div class="ls-facets">
+        <select id="linksearch-group" title="Restreindre à un groupe (Activités)"></select>
+        <select id="linksearch-resp" title="Restreindre à un responsable (Activités)"></select>
+      </div>
+      <div id="linksearch-count" class="ls-count"></div>
+      <div id="linksearch-list" class="ls-list"></div>
+      <p class="dialog-note">
+        Un clic sur un nœud crée le lien ; la fenêtre <b>reste ouverte</b> pour en
+        enchaîner plusieurs. La vue ne bouge pas et aucun nœud n'est déplacé.
+      </p>
+      <div class="dialog-buttons">
+        <button id="linksearch-close" class="primary">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Fenêtre « Couvrir des tâches… » (src/risks.js) ────────────────────────
+       Rattacher un risque aux tâches sur lesquelles il pèse, en les DÉSIGNANT par
+       une recherche plutôt qu'en les cherchant à l'écran (même parti pris que
+       « Relier à… »). Chaque ligne bascule : un clic couvre, un clic découvre. La
+       période exposée est rappelée en tête et se met à jour à chaque basculement —
+       c'est l'accusé de réception du geste. -->
+  <div id="risklink-dialog" class="dialog-overlay" style="display:none">
+    <div class="dialog linksearch-dialog-box">
+      <h3 id="risklink-title">Risque</h3>
+      <div id="risklink-periode" class="rl-periode"></div>
+      <input type="text" id="risklink-text" autocomplete="off" spellcheck="false"
+             placeholder="Rechercher une tâche par nom ou note…">
+      <div class="ls-facets">
+        <select id="risklink-group" title="Restreindre à un groupe"></select>
+        <select id="risklink-resp" title="Restreindre à un responsable"></select>
+      </div>
+      <label class="rl-only"><input type="checkbox" id="risklink-only">
+        N'afficher que les tâches déjà couvertes</label>
+      <div id="risklink-count" class="ls-count"></div>
+      <div id="risklink-list" class="ls-list"></div>
+      <p class="dialog-note">
+        Un clic sur une tâche la <b>couvre</b> ; un clic sur une tâche déjà couverte
+        l'en <b>retire</b>. La fenêtre reste ouverte, la vue ne bouge pas et aucun
+        nœud n'est déplacé.
+      </p>
+      <div class="dialog-buttons">
+        <button id="risklink-close" class="primary">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Fenêtre « Risques » (src/risks.js) ────────────────────────────────────
+       3e volet du bouton 📊 Synthèse. Deux onglets = deux chapitres à l'impression :
+       « Par risque » (ce que chacun met en jeu) et « Par tâche » (quelles tâches
+       sont exposées, et à combien de risques). Contenu construit dynamiquement. -->
+  <div id="risks-dialog" class="dialog-overlay" style="display:none">
+    <div class="dialog suivi-dialog-box">
+      <h3>Risques du planning</h3>
+      <div id="risks-tabs" class="synth-tabs" role="tablist"></div>
+      <div id="risks-content" class="synth-content"></div>
+      <div class="dialog-buttons">
+        <button id="risks-close">Fermer</button>
+        <button id="risks-print" class="primary">🖨 Imprimer / PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Fenêtre « Vérifier le planning » — v0.34 (src/verify.js) ──────────────
+       Contrôle de structure et de données : boucles (désignées, coupées au choix de
+       l'utilisateur), liens non dessinés ou vers un nœud disparu, références de ports,
+       doublons, durées et cibles illisibles. Répare ce qui ne demande aucune décision,
+       en un seul cran d'annulation. Contenu construit dynamiquement. -->
+  <div id="verify-dialog" class="dialog-overlay" style="display:none">
+    <div class="dialog suivi-dialog-box">
+      <h3>Vérifier le planning</h3>
+      <div id="verify-content" class="synth-content"></div>
+      <div class="dialog-buttons">
+        <button id="verify-close">Fermer</button>
+        <button id="verify-anon" title="Enregistrer une copie du planning où tous les textes saisis sont remplacés (« Tâche 12 », « Groupe 3 »…) : liens, durées et dates restent tels quels, pour transmettre un défaut sans transmettre de données">📤 Copie anonymisée</button>
+        <button id="verify-rerun" title="Refaire la vérification">↻ Revérifier</button>
+        <button id="verify-repair" class="primary" title="Appliquer les réparations qui ne demandent aucune décision (les boucles ne sont jamais coupées d'office) — Ctrl+Z annule l'ensemble">🔧 Réparer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Fenêtre « Jalons partagés et lots » — v0.30 (src/assembly_ui.js) ──────
+       L'état du travail à plusieurs : engagements tenus ou non entre plannings, et,
+       dans un planning maître, les lots intégrés. Même coquille que la synthèse
+       (onglets = chapitres imprimés). Contenu construit dynamiquement. -->
+  <div id="collab-dialog" class="dialog-overlay" style="display:none">
+    <div class="dialog suivi-dialog-box collab-dialog-box">
+      <h3>Jalons partagés et lots</h3>
+      <div id="collab-tabs" class="synth-tabs" role="tablist"></div>
+      <div id="collab-content" class="synth-content"></div>
+      <div class="dialog-buttons">
+        <button id="collab-close">Fermer</button>
+        <button id="collab-print">🖨 Imprimer / PDF</button>
+        <button id="collab-xlsx" title="Télécharger les jalons partagés (et les lots) en classeur Excel : une ligne par jalon, de vraies dates, prêt à copier-coller dans un autre outil">⬇ Excel</button>
+        <button id="collab-review-missed" title="Parcourir dans le planning les seuls jalons dont l'engagement n'est pas tenu">▶ Revue des non tenus</button>
+        <button id="collab-review-risk" title="Parcourir les jalons non tenus, ceux dont la marge est faible (seuil des Paramètres, onglet Livrables) et, dans un planning maître, ceux dont plus aucun lot intégré ne calcule la date">▶ Non tenus et marge faible</button>
+        <button id="collab-review" class="primary" title="Parcourir les jalons partagés un par un, dans le planning">▶ Passer en revue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Fenêtre « Vue stratégique » — v0.31 (src/strategy.js, src/strategy_ui.js) ──
+       Le planning résumé pour une restitution : couloirs par lot, barres regroupant les
+       tâches d'un même groupe entre les mêmes jalons conservés. Lecture seule. Le dessin
+       est une feuille claire, imprimée en paysage et exportée en PowerPoint. -->
+  <div id="strategy-dialog" class="dialog-overlay" style="display:none">
+    <div class="dialog strategy-dialog-box">
+      <h3>Vue stratégique</h3>
+      <div class="strategy-controls">
+        <label>Niveau
+          <select id="strategy-level">
+            <option value="1">1 · Jalons et lots</option>
+            <option value="2">2 · Lots et groupes</option>
+            <option value="3">3 · Détail d'un lot</option>
+          </select>
+        </label>
+        <select id="strategy-lot" title="Lot détaillé (niveau 3)"></select>
+        <label>Mode
+          <select id="strategy-mode" title="Pilote : l'état réel (date prévue, engagements non tenus et chemin critique en rouge). Diffusion : les jalons sur leurs engagements, sans rouge.">
+            <option value="pilote">Pilote — état réel</option>
+            <option value="diffusion">Diffusion — engagements</option>
+          </select>
+        </label>
+        <label class="panel-check" title="Conserver aussi les jalons typés (DOTD, COTD, Ingénierie) à l'intérieur des lots"><input type="checkbox" id="strategy-typed"> Jalons typés des lots</label>
+        <button id="strategy-retouch-toggle" type="button" title="Renommer un groupe ou une barre, masquer un élément, ordonner les couloirs — enregistré dans le fichier, conservé d'une synchronisation à l'autre">✎ Retouches</button>
+      </div>
+      <p id="strategy-info" class="strategy-info"></p>
+      <div id="strategy-warnings" class="strategy-warnings" hidden></div>
+      <div id="strategy-retouch" class="strategy-retouch" hidden></div>
+      <div id="strategy-view" class="strategy-view"></div>
+      <div class="dialog-buttons">
+        <button id="strategy-close">Fermer</button>
+        <button id="strategy-print">🖨 Imprimer / PDF</button>
+        <button id="strategy-xlsx" title="Télécharger la vue en Excel : le canevas du Planning directeur (lots et groupes en colonnes B et C), plus les tableaux des barres et des jalons">⬇ Excel</button>
+        <button id="strategy-pptx" class="primary" title="Télécharger la restitution en PowerPoint : vue d'ensemble, stratégie, une page par lot, jalons partagés — en formes modifiables">⬇ PowerPoint</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Dialogue de récupération (sauvegarde automatique) ─────────────────── -->
+  <div id="recovery-dialog" class="dialog-overlay" style="display:none">
+    <div class="dialog">
+      <h3>Récupération d'un travail non sauvegardé</h3>
+      <p>Une copie de récupération a été trouvée (issue probablement d'un plantage) :</p>
+      <p id="recovery-when" style="font-weight:600"></p>
+      <p>Voulez-vous restaurer ce travail ? (« Ignorer » repart du projet vierge et
+        supprime la copie de récupération.)</p>
+      <div class="dialog-buttons">
+        <button id="recovery-ignore">Ignorer</button>
+        <button id="recovery-restore" class="primary">Restaurer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Zone principale ──────────────────────────────────────────────────── -->
+  <div id="main">
+    <div id="canvas-container">
+      <!-- v0.30 Barre de revue des jalons partagés (src/assembly_ui.js) : flotte au-dessus
+           du canvas, NON modale — une revue se fait dans le planning, pas dans un tableau. -->
+      <div id="review-bar" hidden>
+        <div class="review-row">
+          <span class="review-title">Revue des jalons partagés</span>
+          <label class="review-field" title="Référence de la revue (facultative) : elle préfixe le nom du compte rendu">Réf.
+            <input type="text" id="review-ref" maxlength="40" placeholder="facultative"></label>
+          <select id="review-scope" title="Jalons parcourus par la revue">
+            <option value="all">Tous les jalons partagés</option>
+            <option value="missed">Non tenus seulement</option>
+            <option value="risk" title="Avec, dans un planning maître, les jalons dont plus aucun lot intégré ne calcule la date">Non tenus et marge faible</option>
+          </select>
+          <span id="review-summary" class="review-summary"></span>
+          <button id="review-pptx" type="button" title="Télécharger le compte rendu de la revue en cours (PowerPoint)">⬇ Compte rendu</button>
+          <button id="review-closeout" type="button" class="primary" title="Clore la revue : les décisions sont figées dans le fichier, vos propres engagements sont modifiés, et chaque lot pourra appliquer la revue en une fois">✔ Clore la revue</button>
+          <button id="review-close" type="button" title="Quitter la revue (le relevé est gardé dans le fichier, on le reprend plus tard)">✕</button>
+        </div>
+        <div class="review-row">
+          <span id="review-count"></span>
+          <button id="review-prev" type="button" title="Jalon partagé précédent">◀</button>
+          <span class="review-body">
+            <span id="review-name"></span>
+            <span id="review-who"></span>
+            <span id="review-info"></span>
+          </span>
+          <button id="review-next" type="button" title="Jalon partagé suivant">▶</button>
+        </div>
+        <!-- v0.32 Décision prise en revue (src/review.js) : maintenu par défaut ; saisir un
+             engagement passe à « modifié », repasser à « maintenu » l'efface. -->
+        <div class="review-row review-decision">
+          <label class="review-field">Décision
+            <select id="review-decision">
+              <option value="maintenu">Maintenu</option>
+              <option value="modifie">Modifié</option>
+              <option value="instruire">À instruire</option>
+            </select></label>
+          <label class="review-field" id="review-due-field" title="Nouvel engagement décidé en revue">Nouvel engagement
+            <input type="date" id="review-due"></label>
+          <!-- Jalon réglé en T0 + X chez son porteur : l'engagement se décide en T0 + X
+               (T0 du porteur), la date équivalente est affichée à côté. -->
+          <label class="review-field" id="review-offset-field" style="display:none"
+                 title="Nouvel engagement décidé en revue, en décalage depuis le T0 du porteur">Nouvel engagement
+            <span id="review-offset-t0">T0 +</span>
+            <input type="number" id="review-offset" step="any">
+            <span id="review-offset-unit"></span><span id="review-offset-date"></span></label>
+          <textarea id="review-text" rows="2" maxlength="2000" placeholder="Constat, compromis, actions… (repris dans le compte rendu)"></textarea>
+        </div>
+      </div>
+      <!-- v0.31.2 Règle de temps (src/time_grid.js) : années puis trimestres / mois /
+           semaines, toujours visible quand la trame est activée. -->
+      <canvas id="time-ruler" hidden></canvas>
+      <canvas id="pertCanvas"></canvas>
+    </div>
+
+    <!-- ── Panneau propriétés ───────────────────────────────────────────── -->
+    <!-- Deux onglets : les champs SAISIS d'un côté, tout ce qui est CALCULÉ ou déduit
+         du graphe de l'autre (dates, marges, coût, prédécesseurs/successeurs). Le
+         bouton Supprimer vit dans un pied fixe, hors de la zone qui défile, pour
+         rester accessible depuis les deux onglets. -->
+    <div id="properties-panel">
+      <!-- v0.31.2 Titre de l'élément sélectionné, au-dessus des onglets : sur un planning
+           dézoomé le titre du nœud ne se lit plus, et l'onglet Synthèse ne le rappelait
+           nulle part (retour d'essai du 19/11/2026). -->
+      <div id="properties-title" class="prop-title" hidden>
+        <span class="prop-title-kind"></span>
+        <span class="prop-title-name"></span>
+      </div>
+      <div id="properties-tabs" role="tablist">
+        <button type="button" class="prop-tab active" data-tab="proprietes"
+                role="tab" aria-selected="true">Propriétés</button>
+        <button type="button" class="prop-tab" data-tab="synthese"
+                role="tab" aria-selected="false">Synthèse</button>
+      </div>
+      <div id="properties-body">
+        <div id="properties-content" class="prop-panel active" data-panel="proprietes"></div>
+        <!-- id préfixé « properties- » : « synthesis-content » est DÉJÀ pris par la
+             fenêtre de synthèse globale (§ modale plus haut). Deux éléments de même
+             id ne lèvent aucune erreur — getElementById rend le premier du document,
+             et le panneau écrivait silencieusement dans la modale. -->
+        <div id="properties-synthesis" class="prop-panel" data-panel="synthese"></div>
+      </div>
+      <div id="properties-footer"></div>
+    </div>
+  </div>
+
+  <!-- ── Barre de statut ──────────────────────────────────────────────────── -->
+  <div id="statusbar">
+    <span id="status-t0">T0 non défini</span>
+    <span class="st-sep">|</span>
+    <span id="status-unit">Unité : mois</span>
+    <span class="st-sep">|</span>
+    <span id="status-nodes">0 tâche(s)</span>
+    <span class="st-sep">|</span>
+    <span id="status-pert">Aucun nœud à calculer</span>
+    <span class="st-sep">|</span>
+    <span id="status-cost">Coût total : 0 k€ · Chemin critique : 0 k€</span>
+    <span class="st-sep">|</span>
+    <span id="status-hint">Clic droit sur le canvas pour ajouter un nœud · Suppr pour effacer · Ctrl+A pour tout sélectionner</span>
+  </div>
+
+  <!-- Fichier open (Session 3) -->
+  <input type="file" id="file-input" accept=".pert,.json" style="display:none">
+  <!-- Import par concatenation d'un projet PertFlow (distinct de #file-input, qui remplace) -->
+  <input type="file" id="pert-input" accept=".pert,.json" style="display:none">
+
+  <script src="lib/litegraph.core.js"></script>
+  <script src="lib/jspdf.umd.min.js"></script>
+  <script src="lib/fflate.min.js"></script>
+  <script src="src/nodes.js"></script>
+  <script src="src/pert_engine.js"></script>
+  <script src="src/import.js"></script>
+  <script src="src/import_pert.js"></script>
+  <script src="src/history.js"></script>
+  <script src="src/autosave.js"></script>
+  <script src="src/storage.js"></script>
+  <script src="src/revisions.js"></script>
+  <script src="src/export.js"></script>
+  <script src="src/export_csv.js"></script>
+  <script src="src/export_xlsx.js"></script>
+  <script src="src/export_gantt.js"></script>
+  <script src="src/export_microjalons.js"></script>
+  <script src="src/export_planning_directeur.js"></script>
+  <script src="src/link_routing.js"></script>
+  <script src="src/t0_marker.js"></script>
+  <script src="src/time_grid.js"></script>
+  <script src="src/align.js"></script>
+  <script src="src/synthesis.js"></script>
+  <!-- Chargé APRÈS synthesis.js : le suivi réutilise ses helpers de rendu
+       (synthEl / synthTable / synthSection / synthNodeLink / pertSynthGoToNode). -->
+  <script src="src/suivi.js"></script>
+  <script src="src/link_search.js"></script>
+  <script src="src/risks.js"></script>
+  <!-- v0.34 Vérifier le planning : refus de boucle au tracé, contrôle et réparation. -->
+  <script src="src/verify.js"></script>
+  <script src="src/anonymize.js"></script>
+  <!-- v0.29 Livrables des jalons : reutilise les helpers de rendu de synthesis.js et
+       s'inscrit dans la fenetre d'export (export.js / export_xlsx.js) -->
+  <script src="src/livrables.js"></script>
+  <!-- v0.30 travail à plusieurs. Ordre imposé : shared (jalons partagés) → assembly
+       (planning maître ; enveloppe pertHistoryMark, donc APRÈS history.js) → assembly_ui. -->
+  <script src="src/shared.js"></script>
+  <script src="src/assembly.js"></script>
+  <script src="src/assembly_ui.js"></script>
+  <!-- v0.32 revue des engagements : decisions, cloture, compte rendu, application par les lots -->
+  <script src="src/review.js"></script>
+  <!-- v0.31 Vue stratégique : le calcul (lecture seule), puis la fenêtre et le dessin. -->
+  <script src="src/strategy.js"></script>
+  <script src="src/strategy_ui.js"></script>
+  <!-- v0.31 Export PowerPoint (écrivain .pptx minimal sur fflate + déroulé de la vue stratégique). -->
+  <script src="src/export_pptx.js"></script>
+  <!-- v0.31 Export Excel de la vue stratégique (canevas du Planning directeur + tableaux). -->
+  <script src="src/strategy_xlsx.js"></script>
+  <script src="src/ui.js"></script>
+</body>
+</html>

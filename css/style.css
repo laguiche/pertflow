@@ -1,0 +1,1770 @@
+/* ─── Reset & base ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  background: #1a1a2e;
+  color: #dde3ec;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ─── Toolbar ───────────────────────────────────────────────────────────────── */
+#toolbar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  background: #12122a;
+  border-bottom: 1px solid #2a2a5a;
+  /* Retour à la ligne quand la largeur manque (petites résolutions) : la
+     toolbar s'étale sur plusieurs lignes plutôt que de rogner des boutons
+     inaccessibles. min-height conserve la hauteur d'origine sur une ligne. */
+  flex-wrap: wrap;
+  row-gap: 4px;
+  min-height: 42px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+#project-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: #7eb8f7;
+  white-space: nowrap;
+  min-width: 80px;
+}
+
+.tb-sep {
+  width: 1px;
+  height: 22px;
+  background: #2a2a5a;
+  margin: 0 3px;
+  flex-shrink: 0;
+}
+
+#toolbar button {
+  padding: 4px 10px;
+  border: 1px solid #2a3a6a;
+  border-radius: 4px;
+  background: #1a2a4a;
+  color: #ccd6f0;
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+#toolbar button:hover {
+  background: #243a6a;
+  border-color: #6a9fd8;
+  color: #fff;
+}
+
+#toolbar button:active {
+  background: #1a3060;
+}
+
+/* Bouton toggle actif (ex. grille aimantee) : etat enfonce mis en evidence. */
+#toolbar button.active {
+  background: #1a4a9a;
+  border-color: #4a8ad8;
+  color: #fff;
+}
+
+#toolbar button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ─── Main area ─────────────────────────────────────────────────────────────── */
+#main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+#canvas-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+#time-ruler { position: absolute; top: 0; left: 0; display: block; }
+#time-ruler[hidden] { display: none; }
+
+#pertCanvas {
+  display: block;
+  background: #1e1e3a;
+}
+
+/* ─── Properties panel ──────────────────────────────────────────────────────── */
+/* Le panneau ne défile plus en entier : seule sa zone centrale (#properties-body) le
+   fait, de sorte que les onglets restent en haut et le bouton Supprimer en bas,
+   toujours atteignables quel que soit l'onglet et la longueur du contenu. */
+#properties-panel {
+  width: 250px;
+  flex-shrink: 0;
+  background: #12122a;
+  border-left: 1px solid #2a2a5a;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+}
+
+#properties-body {
+  flex: 1 1 auto;
+  min-height: 0;          /* sans quoi le flex refuse de rétrécir et rien ne défile */
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#properties-footer { flex: 0 0 auto; }
+
+/* ─── Onglets du panneau (Propriétés / Synthèse) ──────────────────────────────
+   Même principe que les onglets des Paramètres : le panneau inactif est MASQUÉ,
+   jamais retiré du DOM — fillCalcSection() et consorts continuent de retrouver
+   leurs conteneurs par leur id même quand l'onglet n'est pas affiché. */
+/* Titre de l'élément sélectionné (v0.31.2) : au plus trois lignes, nom complet en
+   info-bulle. */
+#properties-title {
+  flex: 0 0 auto;
+  padding: 2px 2px 8px;
+  display: grid;
+  gap: 1px;
+}
+#properties-title[hidden] { display: none; }
+#properties-title .prop-title-kind {
+  font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.6px; color: #7788aa;
+}
+#properties-title .prop-title-name {
+  font-size: 14px; font-weight: 600; color: #e3e8f0; line-height: 1.3;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+#properties-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid #2a2a5a;
+  flex: 0 0 auto;
+}
+
+#properties-tabs .prop-tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #7788aa;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 6px 4px;
+  cursor: pointer;
+  border-radius: 3px 3px 0 0;
+  font-family: inherit;
+}
+
+#properties-tabs .prop-tab:hover { background: #1a2240; color: #b9c6de; }
+
+#properties-tabs .prop-tab.active {
+  color: #7eb8f7;
+  border-bottom-color: #5a8fd8;
+  background: #1a2240;
+}
+
+/* Spécificité id+classe : doit l'emporter sur le `display: flex` de
+   #properties-content, qui est déclaré par id seul. */
+#properties-panel .prop-panel { display: none; }
+#properties-panel .prop-panel.active { display: flex; flex-direction: column; gap: 8px; }
+
+.prop-empty {
+  color: #445;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+  margin-top: 24px;
+}
+
+#properties-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#properties-content label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  color: #8899bb;
+}
+
+#properties-content input,
+#properties-content textarea,
+#properties-content select {
+  background: #1a2240;
+  border: 1px solid #2a3a6a;
+  border-radius: 3px;
+  color: #dde3ec;
+  padding: 5px 7px;
+  font-size: 12px;
+  font-family: inherit;
+  transition: border-color 0.15s;
+}
+
+#properties-content input[type="color"] {
+  padding: 2px 4px;
+  height: 28px;
+  cursor: pointer;
+}
+
+/* Case a cocher du panneau (ex. « Texte en gras » du Label) : case EN LIGNE avec son
+   libelle, et non empilee (le panneau met les <label> en flex-column par defaut). */
+#properties-content label.panel-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #dde3ec;
+  cursor: pointer;
+}
+
+#properties-content label.panel-check input[type="checkbox"] {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+
+/* Charge d'une tâche : ETP et heures CÔTE À CÔTE (31/07/2026). Les deux expriment la
+   même grandeur — les empiler comme deux réglages indépendants laisserait croire
+   qu'elles s'additionnent. Le champ déduit est grisé : il se lit, il ne se saisit pas.
+   `min-width: 0` sur les colonnes, sinon la largeur mini d'un <input> (~170 px) déborde
+   du panneau au lieu de se partager la place. */
+.charge-pair {
+  display: flex;
+  gap: 8px;
+  /* Les deux cases doivent rester alignees meme si un libelle passe sur deux lignes
+     (250 px de panneau, donc ~14 caracteres par colonne) : l'<input> est le dernier
+     enfant de son <label>, aligner les BAS aligne les cases. */
+  align-items: flex-end;
+}
+
+.charge-pair > label {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Idem sur l'<input> lui-même : sa taille intrinsèque (attribut `size`) l'emporterait
+   sur le partage de place du conteneur flex. */
+.charge-pair input {
+  width: 100%;
+  min-width: 0;
+}
+
+#properties-content input.field-derived {
+  background: #141b30;
+  border-style: dashed;
+  color: #8fa8cc;
+  cursor: default;
+}
+
+#properties-content input:focus,
+#properties-content textarea:focus {
+  outline: none;
+  border-color: #5a8fd8;
+}
+
+#properties-content textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.readonly-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 0;
+  border-bottom: 1px solid #1e2a40;
+  font-size: 11px;
+}
+
+.ro-label { color: #8899bb; }
+.ro-value { color: #aaccff; font-weight: 600; }
+
+/* Section des valeurs calculées (PERT) — et intertitre du panneau de saisie
+   (« Suivi et coût »), qui marque le passage aux fonctions secondaires : même
+   graphie, pour qu'un seul niveau de titre existe dans le panneau. */
+#calc-section { margin-top: 8px; }
+.calc-title,
+.prop-subtitle {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8899bb;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 6px 0 4px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #1e2a40;
+}
+.readonly-row.ro-critical .ro-value { color: #ff7777; }
+
+/* ─── Prédécesseurs / successeurs (onglet Synthèse) ───────────────────────────
+   Chaque voisin est un bouton : sur un PERT dense, lire le nom ne suffit pas, on
+   veut pouvoir aller voir le nœud. Le clic le sélectionne et centre la vue dessus. */
+.link-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  background: #16203a;
+  border: 1px solid #24325a;
+  border-radius: 3px;
+  padding: 5px 7px;
+  color: #dde3ec;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.link-row:hover { background: #1e2c4e; border-color: #5a8fd8; }
+.link-row .lk-glyph { flex: 0 0 auto; color: #7eb8f7; }
+.link-row .lk-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.link-row .lk-date { flex: 0 0 auto; color: #8899bb; font-size: 10px; }
+/* Voisin sur le chemin critique : même code couleur que les nœuds et les liens. */
+.link-row.lk-critical { border-color: #8b2222; }
+.link-row.lk-critical .lk-glyph { color: #ff7777; }
+
+/* « Aucun » : information à part entière (tâche de début ou de fin de réseau) */
+.link-none {
+  font-size: 11px;
+  color: #667;
+  font-style: italic;
+  padding: 3px 0 5px;
+}
+
+#btn-delete-node {
+  margin-top: 10px;
+  padding: 7px;
+  background: #5c1515;
+  border: 1px solid #8b2222;
+  border-radius: 4px;
+  color: #ffaaaa;
+  cursor: pointer;
+  font-size: 12px;
+  width: 100%;
+  transition: background 0.15s;
+}
+
+#btn-delete-node:hover {
+  background: #8b2222;
+  color: #fff;
+}
+
+/* Bouton d'action neutre du panneau (ex. propagation de groupe par couleur) */
+.panel-action {
+  margin-top: 8px;
+  padding: 6px 7px;
+  background: #1e2a40;
+  border: 1px solid #34507a;
+  border-radius: 4px;
+  color: #b9d2f5;
+  cursor: pointer;
+  font-size: 11px;
+  width: 100%;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.panel-action:hover {
+  background: #2a3c5c;
+  color: #fff;
+}
+
+/* Stepper − / + de taille de police du Label */
+.font-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.font-stepper-btn {
+  width: 30px;
+  height: 28px;
+  background: #1e2a40;
+  border: 1px solid #34507a;
+  border-radius: 4px;
+  color: #b9d2f5;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  transition: background 0.15s;
+}
+
+.font-stepper-btn:hover {
+  background: #2a3c5c;
+  color: #fff;
+}
+
+.font-stepper-value {
+  min-width: 46px;
+  text-align: center;
+  font-size: 12px;
+  color: #dde3ec;
+}
+
+/* ─── Status bar ────────────────────────────────────────────────────────────── */
+#statusbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  background: #0e0e24;
+  border-top: 1px solid #1e1e44;
+  height: 22px;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: #6677aa;
+}
+
+.st-sep { color: #2a2a5a; }
+
+#status-pert { color: #8899bb; }
+#status-pert.pert-error { color: #ff7777; font-weight: 700; }
+
+#status-hint { margin-left: auto; color: #444; font-size: 10px; }
+
+/* ─── Settings dialog ───────────────────────────────────────────────────────── */
+#settings-dialog {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+#settings-box {
+  background: #16183a;
+  border: 1px solid #2a3a7a;
+  border-radius: 8px;
+  padding: 24px;
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+}
+
+#settings-box h2 {
+  font-size: 14px;
+  color: #7eb8f7;
+  margin-bottom: 4px;
+}
+
+#settings-box label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: #8899bb;
+}
+
+#settings-box input,
+#settings-box select {
+  background: #1a2240;
+  border: 1px solid #2a3a6a;
+  border-radius: 4px;
+  color: #dde3ec;
+  padding: 6px 9px;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+#settings-box input:focus,
+#settings-box select:focus {
+  outline: none;
+  border-color: #5a8fd8;
+}
+
+/* #18 ligne de case a cocher : checkbox en ligne avec son libelle (et non empilee) */
+#settings-box label.settings-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+#settings-box label.settings-check input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+
+/* ─── Onglets du dialogue Paramètres ─────────────────────────────────────────── */
+/* Le dialogue accumulait une douzaine de réglages de natures différentes en une
+   seule colonne. Trois onglets les regroupent — Projet / Affichage / Coûts — sans
+   rien retirer du DOM : les panneaux inactifs sont seulement masqués, de sorte que
+   openSettings() et saveSettings() continuent de lire tous les champs par leur id. */
+#settings-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid #2a3a6a;
+  margin-bottom: 4px;
+}
+
+#settings-box .settings-tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #8899bb;
+  font-size: 12px;
+  padding: 7px 4px;
+  cursor: pointer;
+  border-radius: 4px 4px 0 0;
+}
+
+#settings-box .settings-tab:hover { background: #1a2240; color: #b9c6de; }
+
+#settings-box .settings-tab.active {
+  color: #7eb8f7;
+  border-bottom-color: #5a8fd8;
+  background: #1a2240;
+}
+
+#settings-box .settings-panel { display: none; flex-direction: column; gap: 12px; }
+#settings-box .settings-panel.active { display: flex; }
+
+/* Curseur d'intensité de la trame : le libellé et sa valeur sur une ligne, le
+   curseur dessous (la valeur suit le déplacement, cf. ui.js). */
+#settings-box label.settings-range { gap: 6px; }
+#settings-box .range-head { display: flex; justify-content: space-between; align-items: baseline; }
+#settings-box .range-head output { color: #7eb8f7; font-size: 12px; font-variant-numeric: tabular-nums; }
+#settings-box input[type="range"] { width: 100%; padding: 0; accent-color: #5a8fd8; cursor: pointer; }
+
+/* Vignette d'aperçu de la trame : même fond que le canvas (#1e1e3a) pour que la
+   teinte perçue soit celle du planning, et non celle du dialogue. */
+#settings-timegrid-preview {
+  width: 100%;
+  height: 44px;
+  display: block;
+  background: #1e1e3a;
+  border: 1px solid #2a3a6a;
+  border-radius: 4px;
+}
+
+/* Ligne « champ + pastille de couleur » (groupe par défaut des nouvelles tâches) :
+   le select prend toute la largeur restante, la pastille reste collée à sa droite. */
+#settings-box .settings-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#settings-box .settings-inline select { flex: 1 1 auto; min-width: 0; }
+
+/* Pastille montrant la couleur héritée du groupe choisi (lecture seule) */
+#settings-box .group-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.35);
+  flex: 0 0 auto;
+  background: transparent;
+}
+
+/* Note explicative sous une case a cocher (ex. sauvegarde auto) */
+#settings-box p.settings-hint {
+  margin: -4px 0 2px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #8a93b5;
+}
+
+/* S8.5 groupe de paramètres d'estimation de coût */
+#settings-box fieldset.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid #2a3a6a;
+  border-radius: 6px;
+  padding: 10px 12px 12px;
+  margin: 0;
+}
+
+#settings-box fieldset.settings-group legend {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #7eb8f7;
+  padding: 0 6px;
+}
+
+.dialog-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.dialog-buttons button {
+  padding: 7px 18px;
+  border-radius: 4px;
+  border: 1px solid #2a3a6a;
+  background: #1a2240;
+  color: #ccd6f0;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.15s;
+}
+
+.dialog-buttons button.primary {
+  background: #1a4a9a;
+  border-color: #4a8ad8;
+  color: #fff;
+}
+
+.dialog-buttons button:hover { opacity: 0.85; }
+
+/* ─── Dialogue generique (ex. groupe et couleur a l'import, unite divergente) ──── */
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog {
+  background: #16183a;
+  border: 1px solid #2a3a7a;
+  border-radius: 8px;
+  padding: 24px;
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+}
+
+.dialog h3 {
+  font-size: 14px;
+  color: #7eb8f7;
+  margin: 0;
+}
+
+.dialog select {
+  background: #1a2240;
+  border: 1px solid #2a3a6a;
+  border-radius: 4px;
+  color: #dde3ec;
+  padding: 6px 9px;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.dialog select:focus { outline: none; border-color: #5a8fd8; }
+
+/* Pastilles de couleur (dialogue d'import) */
+.color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.color-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.color-swatch.selected {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px #5a8fd8;
+}
+
+.dialog input[type="color"] {
+  width: 100%;
+  height: 34px;
+  background: #1a2240;
+  border: 1px solid #2a3a6a;
+  border-radius: 4px;
+  padding: 2px;
+  cursor: pointer;
+}
+
+/* Champ Groupe du dialogue d'import (S7 A) + note dynamique */
+.dialog-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: #aab4c8;
+}
+.dialog-field input[type="text"] {
+  background: #1a2240;
+  border: 1px solid #2a3a6a;
+  border-radius: 4px;
+  color: #dde3ec;
+  padding: 6px 9px;
+  font-size: 13px;
+  font-family: inherit;
+}
+.dialog-field input[type="text"]:focus { outline: none; border-color: #5a8fd8; }
+.dialog-optional { color: #6f7a94; }
+
+/* ─── Sauvegarde et historique des révisions (v0.26.1) ─────────────────────────── */
+/* Fenêtre de sauvegarde un peu plus large que les autres : la phrase « Précédente :
+   révision 14, le … par … » doit tenir sans se hacher. */
+.save-dialog-box { width: 380px; }
+#save-rev-info { margin: 0; color: #aab4c8; font-size: 12px; }
+
+/* Onglet Historique des Paramètres : identité en tête, puis la liste des sauvegardes,
+   la plus récente d'abord, dans une zone qui défile (50 entrées au plus). */
+#settings-history-id { display: flex; flex-direction: column; gap: 3px; }
+#settings-history-id .history-rev { font-size: 13px; color: #dde3ec; font-weight: 600; }
+#settings-history-id .history-lotid {
+  font-size: 11px; color: #8a93b5; font-family: Consolas, "Courier New", monospace;
+}
+#settings-history-list {
+  max-height: 210px;
+  overflow-y: auto;
+  border: 1px solid #2a3a6a;
+  border-radius: 4px;
+}
+#settings-history-list .history-item { padding: 7px 10px; border-top: 1px solid #222c55; }
+#settings-history-list .history-item:first-child { border-top: 0; }
+#settings-history-list .history-head {
+  display: flex; gap: 8px; font-size: 11px; color: #8a93b5;
+  font-variant-numeric: tabular-nums;
+}
+#settings-history-list .history-num { color: #7eb8f7; font-weight: 600; flex: 0 0 auto; }
+#settings-history-list .history-comment {
+  font-size: 12px; color: #dde3ec; margin-top: 2px; overflow-wrap: anywhere;
+}
+#settings-history-list .history-comment.none { color: #6f7a94; font-style: italic; }
+#settings-history-list .history-empty { margin: 0; padding: 10px; font-size: 11px; color: #8a93b5; }
+.dialog-note {
+  margin: -4px 0 0;
+  font-size: 11px;
+  color: #8b97ad;
+  line-height: 1.35;
+}
+/* Couleur verrouillee (groupe existant) : pastilles + selecteur grises */
+.color-swatches.locked { opacity: 0.4; pointer-events: none; }
+.dialog input[type="color"]:disabled { opacity: 0.45; cursor: default; }
+
+/* ─── Fenêtres d'export (S9) et d'import (lot 2) : liste de formats ──────────── */
+/* Les deux fenêtres partagent le même pattern (liste de lignes cliquables) : on
+   partage aussi les styles plutôt que de les dupliquer. */
+.export-dialog-box, .import-dialog-box { width: 400px; }
+#export-format-list, #import-format-list { display: flex; flex-direction: column; gap: 6px; }
+.export-format-row, .import-format-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  background: #1a2240;
+  border: 1px solid #2a3a6a;
+  border-radius: 6px;
+  color: #dde3ec;
+  cursor: pointer;
+  text-align: left;
+}
+.export-format-row:hover, .import-format-row:hover { background: #243a6a; border-color: #6a9fd8; }
+.export-format-icon, .import-format-icon { font-size: 20px; flex: 0 0 auto; width: 24px; text-align: center; }
+.export-format-text, .import-format-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.export-format-label, .import-format-label { font-size: 13px; color: #eaf0fb; }
+.export-format-desc, .import-format-desc { font-size: 11px; color: #8b97ad; line-height: 1.3; }
+
+/* Choix « conserver les groupes / retaguer » du dialogue d'import .pert (lot 2) */
+.dialog-radios { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
+.dialog-radio { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #dde3ec; cursor: pointer; }
+.dialog-radio input { margin: 0; }
+/* Avertissement de conflit de couleur de groupe (le projet courant gagne) */
+.dialog-warn { color: #e8b45a; }
+
+/* ─── Coquille commune aux fenetres de rapport (synthese, suivi) ──────────────── */
+/* Les deux fenetres partagent gabarit, onglets, tableaux et regles d'impression : ce
+   sont des CLASSES (.synth-content, .synth-tabs, .synth-printing) et non les ids de la
+   synthese, sans quoi la fenetre de suivi aurait exige la duplication de tout le bloc.
+   L'impression, elle, cible la fenetre PORTANT le marqueur .synth-printing (pose par
+   pertPrintDialog) : viser une fenetre par son id force-afficherait l'autre, pourtant
+   fermee, des lors qu'il y en a deux. */
+.synthesis-dialog-box { width: 680px; max-width: 92vw; }
+/* Le suivi affiche des tableaux plus larges (groupe + dates + amont en cause). */
+.suivi-dialog-box { width: 880px; max-width: 95vw; }
+.synth-content {
+  max-height: 62vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 13px;
+  color: #dde3ec;
+}
+
+/* ─── Onglets de la synthèse (= chapitres à l'impression) ─────────────────────── */
+.synth-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid #2a3a6a;
+  flex-wrap: wrap;
+}
+
+.synth-tabs .synth-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #8899bb;
+  font-size: 12px;
+  font-family: inherit;
+  padding: 7px 12px;
+  cursor: pointer;
+  border-radius: 4px 4px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.synth-tabs .synth-tab:hover { background: #1a2240; color: #b9c6de; }
+.synth-tabs .synth-tab.active {
+  color: #7eb8f7;
+  border-bottom-color: #5a8fd8;
+  background: #1a2240;
+}
+
+/* Nombre de points d'attention, porté par l'onglet Analyse : on doit savoir qu'il y a
+   quelque chose à y voir sans avoir à l'ouvrir. */
+.synth-tab-badge {
+  background: #8a5b00;
+  color: #ffd9a0;
+  border-radius: 9px;
+  padding: 0 6px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+/* Un seul panneau visible à l'écran ; tous le sont à l'impression (cf. @media print). */
+.synth-content .synth-panel { display: none; flex-direction: column; gap: 18px; }
+.synth-content .synth-panel.active { display: flex; }
+
+/* Titre de chapitre : redondant à l'écran avec l'onglet actif, indispensable sur
+   papier où les onglets n'existent plus. */
+.synth-chapter { display: none; }
+
+/* Nom de nœud cliquable dans un tableau de synthèse : rendu comme du texte souligné et
+   non comme un bouton — une rangée de boutons dans un tableau serait assourdissante. */
+.synth-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: #9ecbff;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  text-align: left;
+}
+.synth-link:hover { color: #d6e9ff; text-decoration-style: solid; }
+
+/* Dans les listes de jalons, la couleur de la ligne PORTE UN SENS (tenue de la
+   date-cible : rouge / orange / vert / neutre). Le nom doit donc garder la couleur de
+   sa ligne ; c'est le soulignement pointillé, seul, qui signale qu'on peut cliquer.
+   Sans cette règle, le bleu du lien effaçait le code couleur sur la cellule la plus
+   regardée du tableau. Dans l'onglet Analyse, où la couleur ne signifie rien, les
+   liens restent bleus. */
+.synth-content .synth-table tr[class*="synth-mile-"] .synth-link { color: inherit; }
+.synth-content .synth-table tr[class*="synth-mile-"] .synth-link:hover {
+  text-decoration-style: solid;
+}
+
+/* Bouton « mettre en évidence » en queue de ligne d'analyse. */
+.synth-goto {
+  background: #1e2a40;
+  border: 1px solid #34507a;
+  border-radius: 4px;
+  color: #cfe0ff;
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+.synth-goto:hover { background: #2a3d5e; border-color: #5a8fd8; }
+.synth-table th.synth-goto-col, .synth-table td.synth-goto-col { width: 1%; text-align: right; }
+
+/* ─── Fenêtre de suivi d'avancement ──────────────────────────────────────────── */
+/* Titre de section + action alignés sur une même ligne : le bouton « voir dans le
+   planning » appartient à la section, le coller au titre l'exprime mieux qu'une ligne
+   d'action de plus au-dessus du tableau. */
+.suivi-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.suivi-section-head h4 { flex: 1 1 auto; }
+.suivi-section-head .synth-goto { flex: 0 0 auto; }
+
+/* Dans une cellule « amont », les deux états ne demandent pas la même action : une
+   tâche PAS COMMENCÉE se lance ou se replanifie, une tâche EN COURS se surveille. La
+   couleur de la ligne ne dit que le niveau d'alerte du jalon — la distinction utile se
+   joue donc ici, et doit rester lisible y compris sur une ligne déjà rouge. */
+.suivi-amont-ko  { color: #ff9c9c !important; font-weight: 700; }
+.suivi-amont-wip { color: #e8b45a !important; font-weight: 400; }
+body.synthesis-printing .suivi-amont-ko  { color: #b00000 !important; font-weight: 700; }
+body.synthesis-printing .suivi-amont-wip { color: #8a5b00 !important; }
+
+/* Explication d'un contrôle d'analyse : ce que le point d'attention signifie et
+   pourquoi il vaut la peine d'être regardé. */
+.synth-hint {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #8a93b5;
+  margin: -2px 0 8px;
+}
+.synth-section h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #7eb8f7;
+  border-bottom: 1px solid #2a3a6a;
+  padding-bottom: 4px;
+}
+.synth-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 22px; }
+.synth-kv { display: flex; justify-content: space-between; gap: 12px; }
+.synth-kv .k { color: #9aa6bf; }
+.synth-kv .v { color: #eef2f8; font-weight: 600; text-align: right; }
+.synth-table { width: 100%; border-collapse: collapse; }
+.synth-table th, .synth-table td {
+  text-align: left; padding: 4px 8px; border-bottom: 1px solid #23305c;
+}
+.synth-table th { color: #9aa6bf; font-weight: 600; }
+.synth-table th.num, .synth-table td.num {
+  text-align: right; font-variant-numeric: tabular-nums;
+}
+.synth-neg { color: #ec8a8a; }
+.synth-pos { color: #86c98a; }
+.synth-empty { color: #77839e; font-style: italic; }
+
+/* Code couleur de tenue de cible des jalons, dans les listes entrants / sortants.
+   MEMES etats que les nœuds Jalon de la zone de travail (MilestoneNode.targetState,
+   nodes.js #20) : rouge = cible non tenue, orange = tenue tout juste, vert = tenue
+   avec marge. Teintes eclaircies par rapport au nœud (fond sombre du tableau) mais
+   meme semantique. « none » (aucune cible, ou jalon purement entrant) garde la police
+   normale : aucun verdict a rendre, donc aucune couleur.
+   La couleur porte sur toute la LIGNE plutot que sur une cellule : c'est le jalon qui
+   est tenu ou non, pas l'une de ses proprietes. Le `td` doit reprendre la couleur,
+   sinon la regle plus specifique de .synth-neg/.synth-pos (colonne Marge) primerait
+   sur celle du `tr` et la ligne paraitrait bicolore. */
+.synth-table tr.synth-mile-alert td { color: #f08d8d; font-weight: 700; }
+.synth-table tr.synth-mile-neutral td { color: #e8b45f; }
+.synth-table tr.synth-mile-safe td { color: #86c98a; }
+.synth-chip {
+  display: inline-block; width: 11px; height: 11px; border-radius: 3px;
+  vertical-align: -1px; margin-right: 6px; border: 1px solid rgba(255,255,255,0.25);
+}
+.synth-tag {
+  display: inline-block; padding: 0 7px; border-radius: 8px;
+  font-size: 11px; color: #fff;
+}
+
+/* Impression : n'imprimer QUE la synthese, en noir sur blanc. La classe
+   body.synthesis-printing est posee par pertPrintDialog() avant window.print()
+   et retiree a l'evenement afterprint, en meme temps que le marqueur .synth-printing
+   pose sur la fenetre a imprimer. */
+@media print {
+  @page { margin: 14mm; }
+  body.synthesis-printing > *:not(.synth-printing) { display: none !important; }
+  body.synthesis-printing .synth-printing {
+    display: block !important; position: static !important; inset: auto !important;
+    background: #fff !important;
+  }
+  body.synthesis-printing .synth-printing .dialog {
+    position: static; box-shadow: none; border: none; width: auto;
+    background: #fff; color: #000; padding: 0; gap: 12px;
+  }
+  body.synthesis-printing .synth-printing h3 { color: #000; }
+  body.synthesis-printing .dialog-buttons { display: none !important; }
+  /* display:block OBLIGATOIRE ici : Chrome ignore `break-before` sur un élément dont
+     le parent est un conteneur flex — les chapitres se seraient enchaînés sans saut
+     de page, silencieusement. */
+  body.synthesis-printing .synth-content {
+    display: block !important;
+    max-height: none; overflow: visible; color: #000;
+  }
+  body.synthesis-printing .synth-section { margin-bottom: 14px; }
+  /* Les onglets n'ont pas de sens sur papier : la barre disparaît, et les quatre
+     panneaux s'impriment à la suite, chacun ouvrant un CHAPITRE sur une page neuve
+     (sauf le premier, qui suit le titre de la synthèse). */
+  body.synthesis-printing .synth-tabs { display: none !important; }
+  body.synthesis-printing .synth-content .synth-panel {
+    display: block !important;
+    break-before: page;
+  }
+  body.synthesis-printing .synth-content .synth-panel:first-of-type {
+    break-before: auto;
+  }
+  body.synthesis-printing .synth-chapter {
+    display: block;
+    color: #000;
+    font-size: 15px;
+    margin: 0 0 10px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #333;
+  }
+  body.synthesis-printing .synth-hint { color: #444; }
+  /* Sur papier, un lien ne mène nulle part : le nom redevient du texte noir, et la
+     colonne d'action disparaît — elle ne ferait qu'ajouter une colonne vide. */
+  body.synthesis-printing .synth-link {
+    color: #000 !important; text-decoration: none; padding: 0;
+  }
+  body.synthesis-printing .synth-goto-col { display: none !important; }
+  body.synthesis-printing .synth-section { break-inside: avoid; }
+  body.synthesis-printing .synth-section h4 { color: #000; border-color: #999; }
+  body.synthesis-printing .synth-kv .k,
+  body.synthesis-printing .synth-table th { color: #333; }
+  body.synthesis-printing .synth-kv .v { color: #000; }
+  body.synthesis-printing .synth-table th,
+  body.synthesis-printing .synth-table td { border-color: #bbb; }
+  body.synthesis-printing .synth-neg { color: #b00000; }
+  body.synthesis-printing .synth-pos { color: #1a7a1a; }
+  body.synthesis-printing .synth-empty { color: #555; }
+  /* Tenue de cible a l'impression : teintes assombries pour rester lisibles sur blanc
+     (l'orange clair de l'ecran passe mal au papier), semantique inchangee. */
+  body.synthesis-printing .synth-table tr.synth-mile-alert td { color: #b00000; font-weight: 700; }
+  body.synthesis-printing .synth-table tr.synth-mile-neutral td { color: #8a5b00; }
+  body.synthesis-printing .synth-table tr.synth-mile-safe td { color: #1a7a1a; }
+}
+
+/* ─── Contrôle de filtre custom (toolbar, S7 C) ──────────────────────────────── */
+/* Menu déroulant maison : les <option> natives n'affichent pas de couleur de fond
+   sous Firefox → on dessine nos propres lignes avec pastilles de couleur. */
+#filter-control { position: relative; display: inline-flex; }
+
+#filter-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid #2a3a6a;
+  border-radius: 4px;
+  background: #1a2a4a;
+  color: #ccd6f0;
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+}
+#filter-trigger:hover { background: #243a6a; border-color: #6a9fd8; color: #fff; }
+#filter-current {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 170px;
+  overflow: hidden;
+}
+.filter-caret { opacity: 0.7; font-size: 10px; }
+
+.filter-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(255,255,255,0.35);
+  flex: 0 0 auto;
+}
+/* Pastille "aucun" : petit damier neutre */
+.filter-swatch.none {
+  background: repeating-linear-gradient(45deg, #6a7390, #6a7390 3px, #aab2c8 3px, #aab2c8 6px);
+}
+/* Pastille "icone" (responsable, dimension sans couleur) : glyphe centre, sans cadre */
+.filter-swatch.icon {
+  border: none;
+  background: none;
+  font-size: 12px;
+  line-height: 14px;
+  text-align: center;
+}
+
+.filter-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  min-width: 200px;
+  max-height: 340px;
+  overflow-y: auto;
+  background: #16183a;
+  border: 1px solid #2a3a7a;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  z-index: 1000;
+  padding: 4px;
+}
+.filter-menu[hidden] { display: none; }
+
+/* Zone de recherche du menu de filtre : fixe en haut, elle ne défile pas avec la
+   liste des options (le menu peut être long : groupes + responsables + couleurs). */
+#filter-search-row {
+  position: sticky;
+  top: 0;
+  background: #16183a;
+  padding: 8px 8px 6px;
+  border-bottom: 1px solid #2a3a7a;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 1;
+}
+
+#filter-search {
+  width: 100%;
+  background: #1a2240;
+  border: 1px solid #2a3a6a;
+  border-radius: 4px;
+  color: #dde3ec;
+  padding: 5px 7px;
+  font-size: 12px;
+  font-family: inherit;
+}
+#filter-search:focus { outline: none; border-color: #5a8fd8; }
+#filter-search::placeholder { color: #6a7390; }
+
+/* Compte de résultats : discret quand ça trouve, alerte quand ça ne trouve rien. */
+#filter-search-count {
+  font-size: 10px;
+  color: #7b88a8;
+  min-height: 12px;
+}
+#filter-search-count.empty { color: #e0a56a; }
+
+.filter-menu-header {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #7b88a8;
+  padding: 6px 8px 2px;
+}
+
+.filter-menu-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: #dde3ec;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+/* Ligne « liste déroulante » du menu de filtre (avancement) : même gabarit qu'une
+   ligne d'option, mais le contrôle est un <select> — le vocabulaire est fermé.
+   Style aligné sur #filter-search, la seule autre saisie du menu. */
+.filter-select-row {
+  padding: 2px 8px 4px;
+}
+.filter-select-row select {
+  width: 100%;
+  background: #1a2240;
+  border: 1px solid #2a3a6a;
+  border-radius: 4px;
+  color: #dde3ec;
+  padding: 5px 7px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.filter-select-row select:focus { outline: none; border-color: #5a8fd8; }
+
+.filter-menu-row:hover { background: #243a6a; }
+.filter-menu-row.active { background: #1a4a9a; }
+.filter-row-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ─── Combobox du panneau (input + bouton ▾ + menu custom) ─────────────────────── */
+/* Menu custom robuste multi-navigateurs (le <datalist> natif filtre par la valeur
+   courante sous Chrome/Edge et est masque par autocomplete="off" sous Firefox). */
+.combo-wrap {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+.combo-wrap input { flex: 1 1 auto; min-width: 0; }
+.combo-toggle {
+  flex: 0 0 auto;
+  width: 26px;
+  background: #1a2240;
+  border: 1px solid #2a3a6a;
+  border-radius: 3px;
+  color: #aab4cc;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 0.15s, background 0.15s;
+}
+.combo-toggle:hover { background: #243a6a; border-color: #5a8fd8; color: #dde3ec; }
+
+.combo-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 4px;
+  max-height: 240px;
+  overflow-y: auto;
+  background: #16183a;
+  border: 1px solid #2a3a7a;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  z-index: 1000;
+  padding: 4px;
+}
+.combo-menu[hidden] { display: none; }
+.combo-menu-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: #dde3ec;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+.combo-menu-row:hover { background: #243a6a; }
+.combo-menu-row.active { background: #1a4a9a; }
+.combo-row-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.combo-menu-empty {
+  padding: 6px 8px;
+  font-size: 11px;
+  color: #7b88a8;
+  font-style: italic;
+}
+
+/* ─── Toast ─────────────────────────────────────────────────────────────────── */
+#toast {
+  position: fixed;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: #1a3060;
+  border: 1px solid #4a7ad8;
+  color: #cde;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 999;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Variante erreur : toast rouge pour les echecs (import, chargement, export...). */
+#toast.error {
+  background: #5c1515;
+  border-color: #b14444;
+  color: #ffd6d6;
+}
+
+/* ─── LiteGraph overrides ────────────────────────────────────────────────────── */
+.lgraphcanvas {
+  outline: none;
+}
+
+/* ─── Fenêtre « Relier à… » (src/link_search.js) ────────────────────────────────
+   Réutilise le vocabulaire visuel des listes de voisins du panneau (.lk-glyph,
+   .lk-name, .lk-critical) : c'est la même matière — des nœuds désignés par leur
+   nom — et elle doit se lire de la même façon d'un écran à l'autre. */
+.linksearch-dialog-box { width: 520px; max-width: 94vw; }
+
+/* Sens du lien : deux boutons exclusifs, l'actif en bleu plein. Un couple de boutons
+   plutôt qu'une liste déroulante — le sens se change souvent, il doit tenir en un
+   clic et rester lisible sans être déplié. */
+.ls-dir { display: flex; gap: 6px; }
+.ls-dir-btn {
+  flex: 1 1 0;
+  background: #1a2240;
+  border: 1px solid #2a3a6a;
+  border-radius: 4px;
+  color: #aab4c8;
+  padding: 6px 8px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.ls-dir-btn:hover { background: #243a6a; border-color: #5a8fd8; color: #dde3ec; }
+.ls-dir-btn.active { background: #1a4a9a; border-color: #5a8fd8; color: #fff; font-weight: 600; }
+
+#linksearch-text, #risklink-text {
+  background: #1a2240;
+  border: 1px solid #2a3a6a;
+  border-radius: 4px;
+  color: #dde3ec;
+  padding: 7px 9px;
+  font-size: 13px;
+  font-family: inherit;
+}
+#linksearch-text:focus, #risklink-text:focus { outline: none; border-color: #5a8fd8; }
+#linksearch-text::placeholder, #risklink-text::placeholder { color: #6a7390; }
+
+.ls-facets { display: flex; gap: 8px; }
+.ls-facets select { flex: 1 1 0; min-width: 0; }
+
+.ls-count { font-size: 11px; color: #8899bb; }
+/* Aucun résultat : signalé en orange, comme le compteur du menu de filtre. */
+.ls-count.empty { color: #e0a56a; }
+
+.ls-list {
+  max-height: 46vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ls-row {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  width: 100%;
+  text-align: left;
+  background: #16203a;
+  border: 1px solid #24325a;
+  border-radius: 3px;
+  padding: 6px 8px;
+  color: #dde3ec;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.ls-row:hover { background: #1e2c4e; border-color: #5a8fd8; }
+.ls-row .lk-glyph { flex: 0 0 auto; color: #7eb8f7; }
+.ls-row .lk-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Groupe · responsable : ce qui départage deux tâches de même nom. Secondaire, donc
+   discret, et écrasable en premier quand la place manque. */
+.ls-row .ls-meta {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #7f8aa8;
+  font-size: 10px;
+}
+.ls-row .ls-tail { flex: 0 0 auto; color: #8899bb; font-size: 10px; }
+.ls-row.lk-critical { border-color: #8b2222; }
+.ls-row.lk-critical .lk-glyph { color: #ff7777; }
+
+/* Candidats impossibles : présents mais éteints, avec la raison en bout de ligne
+   (cf. décision 2 du module). Ce ne sont pas des <button> — ni clic, ni tabulation. */
+.ls-row.ls-taken, .ls-row.ls-cycle {
+  cursor: default;
+  background: #121a2e;
+  border-color: #1e2a40;
+  color: #6a7390;
+}
+.ls-row.ls-taken:hover, .ls-row.ls-cycle:hover { background: #121a2e; border-color: #1e2a40; }
+.ls-row.ls-taken .lk-glyph, .ls-row.ls-cycle .lk-glyph { color: #4a5878; }
+.ls-row.ls-taken .ls-tail { color: #6a9fd8; }
+.ls-row.ls-cycle .ls-tail { color: #e0a56a; }
+
+/* Bouton « + Relier à… » du panneau Synthèse, en tête des listes de voisins. */
+.ls-panel-btn {
+  width: 100%;
+  background: #1a2240;
+  border: 1px dashed #3a4a7a;
+  border-radius: 3px;
+  color: #7eb8f7;
+  padding: 6px;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.ls-panel-btn:hover { background: #243a6a; border-color: #5a8fd8; color: #fff; }
+
+
+/* ─── Gestion des risques (src/risks.js) ────────────────────────────────────────
+   La fenêtre « Couvrir des tâches… » réutilise TOUT le vocabulaire visuel de
+   « Relier à… » (.ls-row, .ls-meta, .ls-tail, .ls-count) : c'est le même geste —
+   désigner un nœud par une recherche — et il doit se lire de la même façon. Seules
+   deux différences sont propres aux risques : la période rappelée en tête, et la
+   marque d'état d'une ligne (une tâche est couverte ou ne l'est pas). */
+
+/* Période exposée, rappelée sous le titre et remise à jour à chaque basculement :
+   c'est l'accusé de réception du geste — on voit la fin du risque se déplacer quand
+   on couvre une tâche plus tardive. */
+.rl-periode {
+  font-size: 12px;
+  color: #e0a56a;
+  background: #2a1f14;
+  border: 1px solid #6a4a24;
+  border-radius: 4px;
+  padding: 5px 8px;
+}
+
+.rl-only {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: #8899bb;
+  cursor: pointer;
+}
+.rl-only input { cursor: pointer; }
+
+/* Marque d'état : un carré DESSINÉ en CSS (bordure + fond), jamais un glyphe de
+   coche — on ne maîtrise pas les polices du poste, et un glyphe absent s'afficherait
+   en carré « tofu » sans la moindre erreur. Même précaution que les marqueurs
+   d'avancement tracés au Canvas2D. */
+.rl-box {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid #5a6a8a;
+  border-radius: 2px;
+  background: transparent;
+  align-self: center;
+}
+.rl-box.on {
+  background: #e0a56a;
+  border-color: #e0a56a;
+  box-shadow: inset 0 0 0 2px #16203a;
+}
+
+/* Une tâche déjà couverte reste PARFAITEMENT cliquable (c'est ainsi qu'on la
+   retire) : on la teinte, on ne l'éteint pas. C'est la différence avec les lignes
+   bloquées de « Relier à… », où le clic n'a rien à faire. */
+.rl-row.rl-couverte {
+  background: #221a2e;
+  border-color: #6a4a24;
+}
+.rl-row.rl-couverte:hover { background: #2e2338; border-color: #e0a56a; }
+.rl-row.rl-couverte .lk-name { color: #f0d0a8; }
+
+/* Renvoi explicatif du panneau (origine d'une valeur calculée, prérequis manquant).
+   Discret : c'est une note de lecture, pas un champ. */
+.prop-hint {
+  font-size: 10px;
+  line-height: 1.5;
+  color: #8899bb;
+  margin: 2px 0 0;
+}
+
+
+/* ─── Livrables d'un jalon (v0.29, src/livrables.js) ─────────────────────────────
+   Une carte par livrable : reference + portee + retrait sur une ligne, nom en dessous.
+   Trois champs cote a cote ne tiendraient pas dans les 250 px du panneau.
+   `min-width: 0` : sans lui, la largeur intrinseque d'un <input> deborde du panneau. */
+.deliv-list { display: flex; flex-direction: column; gap: 6px; }
+.deliv-empty { margin: 0; font-size: 11px; color: #6c7a99; font-style: italic; }
+.deliv-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid #24345c;
+  border-radius: 4px;
+  background: #151d36;
+}
+.deliv-row { display: flex; gap: 4px; align-items: center; }
+#properties-content .deliv-row .deliv-ref { flex: 1 1 0; min-width: 0; }
+#properties-content .deliv-row .deliv-scope { flex: 0 0 92px; min-width: 0; padding: 4px; }
+#properties-content .deliv-name { width: 100%; min-width: 0; box-sizing: border-box; }
+.deliv-del {
+  flex: 0 0 auto;
+  background: transparent;
+  border: 1px solid #3a4a72;
+  border-radius: 3px;
+  color: #b0bcd8;
+  cursor: pointer;
+  font-size: 11px;
+  padding: 3px 6px;
+}
+.deliv-del:hover { background: #5a2030; color: #fff; border-color: #a04050; }
+.panel-action.deliv-add { margin: 2px 0 6px; }
+.panel-action.deliv-add:disabled { opacity: 0.5; cursor: default; }
+/* Ligne de total d'un tableau de synthese (v0.29, synthese par portee des livrables). */
+.synth-table tr.synth-total td { font-weight: 700; border-top: 2px solid currentColor; }
+
+/* ─── Travail à plusieurs (v0.30) : jalons partagés, lots, revue ─────────────────
+   src/shared.js, src/assembly.js, src/assembly_ui.js. */
+
+/* Panneau d'un nœud qui appartient à un autre planning : lecture seule, et la raison. */
+.collab-locked {
+  background: #16233f;
+  border: 1px solid #335c99;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 4px;
+}
+.collab-locked-title { color: #9ecbff; font-size: 12px; font-weight: 700; }
+.collab-locked-hint { color: #8a93b5; font-size: 11px; line-height: 1.45; margin: 4px 0 2px; }
+.readonly-row.collab-ro-long { flex-direction: column; align-items: flex-start; gap: 2px; }
+.readonly-row.collab-ro-long .ro-value { text-align: left; white-space: pre-wrap; word-break: break-word; }
+.shared-synth { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
+
+/* Fenêtre de synchronisation : une carte par fichier désigné. */
+.collab-dialog-box { width: 1040px; }
+.asm-lot {
+  border: 1px solid #2a3a6a;
+  border-left: 4px solid #5a8fd8;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.asm-lot.asm-nouveau { border-left-color: #7bc47f; }
+.asm-lot.asm-identique { border-left-color: #55607c; opacity: 0.75; }
+.asm-lot.asm-divergent { border-left-color: #e8b45f; }
+.asm-lot.asm-refuse { border-left-color: #cc4444; }
+.asm-lot-head { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.asm-lot-title { flex: 1 1 auto; font-weight: 700; color: #eef2f8; }
+.asm-lot-status {
+  flex: 0 0 auto; font-size: 11px; padding: 1px 8px; border-radius: 9px;
+  background: #1e2c4e; color: #9ecbff;
+}
+.asm-refuse .asm-lot-status { background: #4a1c1c; color: #ffb3b3; }
+.asm-divergent .asm-lot-status { background: #4a3a12; color: #ffd9a0; }
+.asm-lot-sub { font-size: 11px; color: #8899bb; }
+.asm-lot-comment { font-size: 12px; color: #b9c6de; font-style: italic; }
+.asm-lot-reason { font-size: 12px; color: #f0a0a0; }
+.asm-lot-diff { font-size: 12px; color: #dde3ec; }
+.asm-lot-shared { font-size: 12px; color: #9ecbff; }
+.asm-lot-shared.asm-alert { color: #f0b36a; font-weight: 700; }
+.asm-details { font-size: 12px; color: #b9c6de; }
+.asm-details summary { cursor: pointer; color: #8899bb; }
+.asm-details ul { margin: 2px 0 4px 18px; padding: 0; }
+.asm-details-title { margin-top: 4px; color: #9aa6bf; font-weight: 600; }
+.asm-cycle {
+  border: 1px solid #cc4444; background: #2a1414; border-radius: 6px;
+  padding: 10px 12px; color: #ffc9c9; display: flex; flex-direction: column; gap: 6px;
+}
+.asm-cycle-title { font-weight: 700; color: #ff8a8a; }
+ul.asm-anomalies { margin: 0 0 0 18px; padding: 0; color: #f0c98a; line-height: 1.6; }
+
+/* Barre de revue : flotte au-dessus du canvas, sans le masquer ni le bloquer. */
+#review-bar {
+  position: absolute;
+  top: 10px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 24px);
+  background: #16183a;
+  border: 1px solid #5a8fd8;
+  border-left-width: 5px;
+  border-radius: 8px;
+  padding: 7px 12px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.55);
+  font-size: 12px;
+  color: #dde3ec;
+}
+#review-bar[hidden] { display: none; }
+#review-bar.review-alert { border-color: #cc4444; }
+#review-bar.review-safe { border-color: #2e9e2e; }
+#review-bar.review-neutral { border-color: #d0a000; }
+#review-bar .review-title { color: #7eb8f7; font-weight: 700; white-space: nowrap; }
+#review-count { color: #8899bb; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#review-bar .review-body { display: flex; flex-direction: column; min-width: 220px; max-width: 520px; }
+#review-name { font-weight: 700; color: #eef2f8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#review-who { color: #9ecbff; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#review-info { font-size: 11px; color: #b9c6de; }
+#review-bar.review-alert #review-info { color: #f08d8d; font-weight: 700; }
+#review-bar button {
+  background: #1e2c4e; color: #dde3ec; border: 1px solid #2a3a6a; border-radius: 4px;
+  padding: 4px 10px; cursor: pointer; font-size: 13px;
+}
+#review-bar button:hover { background: #2a3d5e; border-color: #5a8fd8; }
+#review-bar .review-check { display: flex; align-items: center; gap: 4px; white-space: nowrap; color: #b9c6de; cursor: pointer; }
+/* v0.32 : la barre porte aussi la décision (trois rangées). */
+#review-bar { flex-direction: column; align-items: stretch; gap: 6px; width: min(1120px, calc(100% - 24px)); }
+/* Commentaire de revue : ses sauts de ligne sont gardés à l'affichage. */
+.synth-pre { white-space: pre-line; }
+button.synth-goto.review-cr { white-space: nowrap; }
+#review-bar .review-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+#review-bar .review-row .review-body { flex: 1 1 auto; }
+#review-bar .review-field { display: flex; align-items: center; gap: 5px; white-space: nowrap; color: #b9c6de; }
+#review-bar input, #review-bar select, #review-bar textarea {
+  background: #0f1430; color: #eef2f8; border: 1px solid #2a3a6a; border-radius: 4px;
+  padding: 3px 6px; font: inherit; font-size: 12px;
+}
+#review-ref { width: 110px; }
+#review-offset { width: 72px; }
+#review-offset-date { color: #f0c98a; margin-left: 4px; }
+#review-bar textarea { flex: 1 1 260px; min-width: 200px; resize: vertical; }
+#review-bar .review-summary { color: #f0c98a; white-space: nowrap; margin-left: auto; }
+#review-bar button.primary { background: #2a5a9e; border-color: #5a8fd8; }
+#review-bar .review-decision.review-modifie #review-decision { border-color: #e0a53a; color: #ffd28a; }
+#review-bar .review-decision.review-instruire #review-decision { border-color: #5a8fd8; color: #9ecbff; }
+
+@media print {
+  body.synthesis-printing .asm-lot { border-color: #999; break-inside: avoid; opacity: 1; }
+  body.synthesis-printing .asm-lot-title,
+  body.synthesis-printing .asm-lot-diff,
+  body.synthesis-printing .asm-lot-comment,
+  body.synthesis-printing .asm-details { color: #000; }
+  body.synthesis-printing .asm-lot-sub { color: #444; }
+  body.synthesis-printing .asm-lot-status { background: none; color: #000; border: 1px solid #999; }
+  body.synthesis-printing .asm-lot-reason,
+  body.synthesis-printing .asm-lot-shared.asm-alert,
+  body.synthesis-printing ul.asm-anomalies { color: #b00000; }
+  body.synthesis-printing .asm-lot-shared { color: #000; }
+  body.synthesis-printing .asm-cycle { background: none; color: #b00000; }
+  body.synthesis-printing .asm-lot input[type=checkbox] { display: none; }
+}
+
+
+/* ── Vue stratégique (v0.31, src/strategy_ui.js) ─────────────────────────────── */
+.strategy-dialog-box { width: 1180px; max-width: 96vw; max-height: 92vh; display: flex; flex-direction: column; }
+.strategy-controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 6px; }
+.strategy-controls label { display: inline-flex; gap: 6px; align-items: center; }
+.strategy-info { margin: 2px 0 8px; color: #9aa6b9; font-size: 12.5px; }
+/* La vue est une feuille claire : elle défile dans la fenêtre, à l'échelle 1. */
+.strategy-view { overflow: auto; background: #ffffff; border-radius: 4px; border: 1px solid #2a3345; min-height: 120px; }
+.strategy-view svg { display: block; }
+.strategy-view .synth-empty { color: #566275; padding: 18px; }
+@page strategy { size: A4 landscape; margin: 10mm; }
+@media print {
+  body.synthesis-printing .strategy-dialog-box { page: strategy; width: auto; max-width: none; max-height: none; }
+  body.synthesis-printing .strategy-controls { display: none !important; }
+  body.synthesis-printing .strategy-retouch { display: none !important; }
+  body.synthesis-printing .strategy-warnings { display: none !important; }
+  body.synthesis-printing .strategy-info { color: #444; }
+  body.synthesis-printing .strategy-view { overflow: visible; border: 0; }
+  body.synthesis-printing .strategy-view svg { width: 100%; height: auto; }
+}
+
+/* Panneau des retouches de la vue strategique (v0.31) */
+.strategy-retouch { max-height: 30vh; overflow: auto; margin-bottom: 8px; padding: 8px 10px; border: 1px solid #2a3345; border-radius: 4px; background: #11172a; font-size: 12.5px; }
+.strategy-retouch h4 { margin: 8px 0 4px; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #9aa6b9; }
+.strategy-retouch h4:first-child { margin-top: 0; }
+.strategy-retouch .sr-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+.strategy-retouch .sr-head h4 { margin: 0; }
+.strategy-retouch .sr-head span { display: inline-flex; gap: 6px; }
+.strategy-retouch .sr-row { display: grid; grid-template-columns: 180px 1fr auto; gap: 6px 10px; align-items: center; padding: 2px 0; }
+.strategy-retouch .sr-row .sr-lot { color: #9aa6b9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.strategy-retouch .sr-row input[type="text"] { width: 100%; box-sizing: border-box; }
+.strategy-retouch .sr-off { opacity: 0.55; }
+.strategy-retouch .sr-foot { margin-top: 8px; display: flex; justify-content: space-between; align-items: center; color: #9aa6b9; }
+
+/* Sections repliables du menu de filtre (v0.33) : risques, groupes, macro-tâches,
+   responsables, couleurs. En-tête = bouton, même graphie que .filter-menu-header ;
+   le chevron est dessiné en CSS (bordures), pas avec un glyphe : on ne maîtrise pas
+   les polices du poste DSI. */
+/* Sélecteur préfixé par #toolbar : le menu vit dans la barre d'outils, dont la règle
+   « #toolbar button » encadrerait l'en-tête comme une ligne d'option. */
+.filter-fold-head, #toolbar .filter-fold-head, #toolbar .filter-fold-head:hover {
+  background: transparent;
+  border: none;
+  padding: 6px 8px 2px;
+  border-radius: 0;
+  color: #7b88a8;
+  font-size: 10px;
+}
+.filter-fold-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+#toolbar .filter-fold-head:hover { color: #dde3ec; }
+.filter-fold-chev {
+  width: 0; height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 5px solid currentColor;
+  transition: transform 0.12s;
+}
+.filter-fold.open .filter-fold-chev { transform: rotate(90deg); }
+.filter-fold-count {
+  margin-left: auto;
+  font-size: 10px;
+  color: #5d6a8a;
+  text-transform: none;
+}
+
+/* Avertissements de la vue stratégique (v0.33) : ce qu'une macro-tâche fait dire à la
+   vue et que le planning ne dit pas. Information du pilote : jamais imprimés. */
+.strategy-warnings { max-height: 18vh; overflow: auto; margin: 0 0 8px; padding: 6px 10px; border: 1px solid #6b5a2a; border-left: 3px solid #e0a56a; border-radius: 4px; background: #241f14; color: #e8d9b8; font-size: 12.5px; }
+.strategy-warnings .sw-title { font-weight: 600; color: #e0a56a; margin-bottom: 2px; }
+.strategy-warnings ul { margin: 2px 0 0; padding-left: 18px; }
+.strategy-warnings li { margin: 1px 0; }
+.strategy-warnings.sw-hint { border-color: #2a3a6a; border-left-color: #6a8ad0; background: #141b30; color: #c8d2e8; }
+
+/* ─── Vérifier le planning (v0.34, src/verify.js) ──────────────────────────────
+   Bilan en tête (vert / orange / rouge), un encart par contrôle avec son niveau,
+   et sous chaque boucle une rangée de ciseaux : un par lien du chemin. */
+#status-pert.pert-error { cursor: pointer; text-decoration: underline dotted; }
+.verify-summary { margin: 0 0 12px; padding: 8px 12px; border-radius: 4px; font-weight: 600; font-size: 13px; }
+.verify-summary.ok   { background: #14301c; color: #9fe0a8; border-left: 3px solid #4caf50; }
+.verify-summary.warn { background: #2e2814; color: #f0d79a; border-left: 3px solid #e0a56a; }
+.verify-summary.bad  { background: #331818; color: #ffb3b3; border-left: 3px solid #ff6b6b; }
+.verify-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 3px; margin-right: 4px; vertical-align: 1px; text-transform: uppercase; letter-spacing: 0.03em; }
+.verify-badge-bloquant { background: #7a2020; color: #ffdede; }
+.verify-badge-anomalie { background: #6b5320; color: #ffeec8; }
+.verify-badge-info     { background: #23305c; color: #c8d6f5; }
+.verify-path { line-height: 1.7; }
+.verify-cuts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.verify-cut { font-size: 11px; padding: 2px 8px; border-radius: 3px; border: 1px solid #5a3a3a; background: #2a1a1a; color: #f0c8c8; cursor: pointer; }
+.verify-cut:hover:not(:disabled) { background: #4a2424; border-color: #ff6b6b; }
+.verify-cut:disabled { opacity: 0.5; cursor: not-allowed; }
+.verify-passed { font-size: 11px; color: #86c98a; margin: 10px 0 0; line-height: 1.5; }
+/* Panneau d'un nœud non calculé : l'explication est une ALERTE, pas un état vide —
+   elle ne doit pas se fondre dans le gris de .prop-empty. */
+.prop-empty.prop-uncomputed { color: #ff9a9a; font-size: 12px; margin-top: 12px; }
+.prop-uncomputed .verify-open {
+  margin-top: 6px; width: 100%; padding: 6px 10px; font-size: 12px; cursor: pointer;
+  border: 1px solid #7a3030; border-radius: 4px; background: #2a1a1a; color: #ffd0d0;
+}
+.prop-uncomputed .verify-open:hover { background: #4a2424; border-color: #ff6b6b; }
