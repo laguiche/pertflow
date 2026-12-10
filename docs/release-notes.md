@@ -11,7 +11,7 @@ dans l'historique git, et l'architecture dans [`conception.md`](conception.md)).
 
 ---
 
-## v0.36 — (date de publication) · Des jalons non partagés dans la vue stratégique
+## v0.36 — 11/12/2026 · Des jalons non partagés dans la vue stratégique
 
 - **Nouvelle case « Afficher dans la vue stratégique »** dans le panneau d'un jalon : un jalon
   important qui n'est partagé avec aucun autre planning figure alors dans la vue stratégique au
