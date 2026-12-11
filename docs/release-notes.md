@@ -11,6 +11,17 @@ dans l'historique git, et l'architecture dans [`conception.md`](conception.md)).
 
 ---
 
+## v0.36.1 — 11/12/2026 · Fin de projet lisible en mois, projet de référence
+
+- **La barre d'état arrondit la fin de projet** à deux décimales, comme les marges. Sur un
+  planning en mois dont un jalon a une cible en date (jalon d'abonnement, livraison d'un
+  fournisseur), elle affichait un nombre brut du type « 15.274193548387096 mois ».
+- **Un projet de référence complet rejoint le dépôt** (`exemples/projet-reference/`) : le programme
+  fictif ALCYON, un planning maître et six lots en mois, avec révisions, abonnements, revues des
+  engagements, vue stratégique et une copie défectueuse à réparer. Son `LISEZMOI.md` en raconte
+  l'histoire et donne les valeurs attendues ; il sert de jeu de comparaison pour toute autre
+  implémentation du format `.pert`. Il n'est pas inclus dans l'archive de livraison.
+
 ## v0.36 — 11/12/2026 · Des jalons non partagés dans la vue stratégique
 
 - **Nouvelle case « Afficher dans la vue stratégique »** dans le panneau d'un jalon : un jalon
