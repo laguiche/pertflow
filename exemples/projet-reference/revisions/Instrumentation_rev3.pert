@@ -9,27 +9,27 @@
         "saved_at": "2026-03-12T09:00",
         "saved_by": "Claire Vasseur",
         "comment": "Premier planning instrumentation",
-        "fingerprint": "1b293fb4206d9f"
+        "fingerprint": "0fdb454aaac471"
       },
       {
         "rev": 2,
         "saved_at": "2026-07-20T11:00",
         "saved_by": "Claire Vasseur",
-        "comment": "Chaîne d'acquisition : +10 j (choix du convertisseur)",
-        "fingerprint": "118b790cb55a36"
+        "comment": "Chaîne d'acquisition : +0,5 mois (choix du convertisseur)",
+        "fingerprint": "02de3167750ccb"
       },
       {
         "rev": 3,
         "saved_at": "2026-12-04T15:00",
         "saved_by": "Mehdi Haddad",
         "comment": "Avancement au 11/12 (revue COPIL n°3 pas encore appliquée)",
-        "fingerprint": "1cc5f67fbdc085"
+        "fingerprint": "0c5768e7455d7a"
       }
     ],
     "author": "",
     "title": "ALCYON — Instrumentation",
     "t0": "2026-03-02",
-    "unit": "j",
+    "unit": "mois",
     "layout_gap": 30,
     "link_mode": "coude",
     "prop_width": true,
@@ -62,8 +62,8 @@
         "id": 1,
         "type": "pert/milestone",
         "pos": [
-          5160,
-          464
+          330,
+          1124
         ],
         "size": [
           226.642578125,
@@ -91,11 +91,11 @@
         "properties": {
           "uid": "j-mlowyts0-z4uim5",
           "label": "Spécification système validée",
-          "due_date": "2026-05-25",
+          "due_date": "2026-06-02",
           "due_mode": "date",
-          "due_offset": 60,
+          "due_offset": 3,
           "tag": "ING",
-          "notes": "Cible en T0 + X (60 j ouvrés) chez son porteur.",
+          "notes": "Cible en T0 + 3 mois chez son porteur.",
           "deliverables": [
             {
               "ref": "SYS-01",
@@ -112,7 +112,7 @@
             "owner": "p-mlowyts0-igehg5",
             "owner_title": "ALCYON — Programme",
             "rev": 1,
-            "forecast": "2026-05-11",
+            "forecast": "2026-05-18",
             "forecast_from": "ALCYON — Programme rév. 1",
             "read_at": "2026-03-12T09:00"
           },
@@ -125,7 +125,7 @@
         "type": "pert/milestone",
         "pos": [
           60,
-          464
+          812
         ],
         "size": [
           270.787109375,
@@ -157,9 +157,9 @@
           "label": "Accord d'approvisionnement anticipé",
           "due_date": "",
           "due_mode": "offset",
-          "due_offset": -25,
+          "due_offset": -1.5,
           "tag": "ING",
-          "notes": "Jalon d'entrée en T0 − 25 : débloque les commandes à long délai AVANT T0.",
+          "notes": "Jalon d'entrée en T0 − 1,5 mois : débloque les commandes à long délai AVANT T0.",
           "deliverables": []
         },
         "bgcolor": "#ffffff"
@@ -168,12 +168,12 @@
         "id": 3,
         "type": "pert/activity",
         "pos": [
-          1560,
-          740
+          150,
+          1124
         ],
         "size": [
-          900,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 2,
@@ -185,7 +185,7 @@
             "link": null,
             "pos": [
               0,
-              58
+              94
             ]
           }
         ],
@@ -197,15 +197,15 @@
               2
             ],
             "pos": [
-              900,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-gt6j3j",
           "label": "Étude préliminaire des capteurs",
-          "duration": 15,
+          "duration": 0.75,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -224,12 +224,12 @@
         "id": 4,
         "type": "pert/activity",
         "pos": [
-          1290,
-          464
+          165,
+          1436
         ],
         "size": [
-          1200,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 7,
@@ -241,7 +241,7 @@
             "link": 1,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -250,7 +250,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -262,15 +262,15 @@
               3
             ],
             "pos": [
-              1200,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-mw6bwk",
           "label": "Achat d'une sonde CTD de démonstration",
-          "duration": 20,
+          "duration": 1,
           "etp": 0.3,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -289,12 +289,12 @@
         "id": 5,
         "type": "pert/activity",
         "pos": [
-          2520,
-          740
+          255,
+          1748
         ],
         "size": [
-          300,
-          126
+          140,
+          180
         ],
         "flags": {},
         "order": 10,
@@ -306,7 +306,7 @@
             "link": 2,
             "pos": [
               0,
-              58
+              112
             ]
           },
           {
@@ -315,7 +315,7 @@
             "link": 3,
             "pos": [
               0,
-              78
+              132
             ]
           },
           {
@@ -324,7 +324,7 @@
             "link": null,
             "pos": [
               0,
-              98
+              152
             ]
           }
         ],
@@ -336,15 +336,15 @@
               5
             ],
             "pos": [
-              300,
-              58
+              140,
+              112
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-jz71io",
           "label": "Essais préliminaires de la sonde CTD",
-          "duration": 5,
+          "duration": 0.25,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -363,12 +363,12 @@
         "id": 6,
         "type": "pert/activity",
         "pos": [
-          5250,
-          740
+          420,
+          1748
         ],
         "size": [
-          900,
-          126
+          140,
+          144
         ],
         "flags": {},
         "order": 11,
@@ -380,7 +380,7 @@
             "link": 4,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -389,7 +389,7 @@
             "link": 5,
             "pos": [
               0,
-              78
+              96
             ]
           },
           {
@@ -398,7 +398,7 @@
             "link": null,
             "pos": [
               0,
-              98
+              116
             ]
           }
         ],
@@ -417,15 +417,15 @@
               36
             ],
             "pos": [
-              900,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-0gd44e",
           "label": "Spécification des capteurs",
-          "duration": 15,
+          "duration": 0.75,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -444,12 +444,12 @@
         "id": 7,
         "type": "pert/activity",
         "pos": [
-          6180,
-          740
+          495,
+          2060
         ],
         "size": [
-          2400,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 12,
@@ -461,7 +461,7 @@
             "link": 6,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -470,7 +470,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -482,15 +482,15 @@
               7
             ],
             "pos": [
-              2400,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-k2j5m2",
           "label": "Conception de la chaîne d'acquisition",
-          "duration": 40,
+          "duration": 2,
           "etp": 2,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -509,8 +509,8 @@
         "id": 8,
         "type": "pert/milestone",
         "pos": [
-          8610,
-          740
+          645,
+          1124
         ],
         "size": [
           204.62890625,
@@ -549,9 +549,9 @@
         "properties": {
           "uid": "j-mmn6gow0-mx6x36",
           "label": "Interfaces capteurs figées",
-          "due_date": "2026-07-31",
-          "due_mode": "date",
-          "due_offset": null,
+          "due_date": "",
+          "due_mode": "offset",
+          "due_offset": 5.5,
           "tag": "ING",
           "notes": "Point de passage (prédécesseur ET successeur) dont la cible borne la date au plus tard.",
           "deliverables": [
@@ -573,12 +573,12 @@
         "id": 9,
         "type": "pert/activity",
         "pos": [
-          6090,
-          464
+          405,
+          812
         ],
         "size": [
-          2400,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 8,
@@ -590,7 +590,7 @@
             "link": 8,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -599,7 +599,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -611,15 +611,15 @@
               9
             ],
             "pos": [
-              2400,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-dfim9l",
           "label": "Commande des capteurs CTD (long délai)",
-          "duration": 40,
+          "duration": 2,
           "etp": 0.2,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -638,12 +638,12 @@
         "id": 10,
         "type": "pert/activity",
         "pos": [
-          8640,
-          464
+          675,
+          2372
         ],
         "size": [
-          600,
-          126
+          140,
+          144
         ],
         "flags": {},
         "order": 28,
@@ -655,7 +655,7 @@
             "link": 9,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -664,7 +664,7 @@
             "link": 10,
             "pos": [
               0,
-              78
+              96
             ]
           },
           {
@@ -673,7 +673,7 @@
             "link": null,
             "pos": [
               0,
-              98
+              116
             ]
           }
         ],
@@ -685,15 +685,15 @@
               40
             ],
             "pos": [
-              600,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-t7g8pj",
           "label": "Étalonnage des capteurs CTD",
-          "duration": 10,
+          "duration": 0.5,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -712,12 +712,12 @@
         "id": 11,
         "type": "pert/activity",
         "pos": [
-          6690,
-          2948
+          435,
+          1436
         ],
         "size": [
-          1800,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 9,
@@ -729,7 +729,7 @@
             "link": 11,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -738,7 +738,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -750,15 +750,15 @@
               12
             ],
             "pos": [
-              1800,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-92o9xz",
           "label": "Commande du courantomètre ADCP",
-          "duration": 30,
+          "duration": 1.5,
           "etp": 0.2,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -777,12 +777,12 @@
         "id": 12,
         "type": "pert/activity",
         "pos": [
-          8640,
-          2948
+          675,
+          1748
         ],
         "size": [
-          900,
-          126
+          140,
+          162
         ],
         "flags": {},
         "order": 29,
@@ -794,7 +794,7 @@
             "link": 12,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -803,7 +803,7 @@
             "link": 13,
             "pos": [
               0,
-              78
+              114
             ]
           },
           {
@@ -812,7 +812,7 @@
             "link": null,
             "pos": [
               0,
-              98
+              134
             ]
           }
         ],
@@ -824,15 +824,15 @@
               41
             ],
             "pos": [
-              900,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-w2wmj2",
           "label": "Intégration du courantomètre ADCP",
-          "duration": 15,
+          "duration": 0.75,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -851,12 +851,12 @@
         "id": 13,
         "type": "pert/activity",
         "pos": [
-          6180,
-          2396
+          495,
+          3932
         ],
         "size": [
-          1800,
-          122
+          140,
+          140
         ],
         "flags": {},
         "order": 13,
@@ -868,7 +868,7 @@
             "link": 14,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -877,7 +877,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              96
             ]
           }
         ],
@@ -889,15 +889,15 @@
               15
             ],
             "pos": [
-              1800,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-027oui",
           "label": "Sélection de la station météo",
-          "duration": 30,
+          "duration": 1.5,
           "etp": 0.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -916,12 +916,12 @@
         "id": 14,
         "type": "pert/activity",
         "pos": [
-          8010,
-          2396
+          615,
+          812
         ],
         "size": [
-          1200,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 21,
@@ -933,7 +933,7 @@
             "link": 15,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -942,7 +942,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -954,15 +954,15 @@
               19
             ],
             "pos": [
-              1200,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-bycpj7",
           "label": "Commande de la station météo",
-          "duration": 20,
+          "duration": 1,
           "etp": 0.2,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -981,12 +981,12 @@
         "id": 15,
         "type": "pert/activity",
         "pos": [
-          6180,
-          2672
+          495,
+          4244
         ],
         "size": [
-          600,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 14,
@@ -998,7 +998,7 @@
             "link": 16,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -1007,7 +1007,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -1019,15 +1019,15 @@
               17
             ],
             "pos": [
-              600,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-p0usye",
           "label": "Conception du mât instrumenté",
-          "duration": 10,
+          "duration": 0.5,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1046,12 +1046,12 @@
         "id": 16,
         "type": "pert/activity",
         "pos": [
-          6810,
-          2672
+          555,
+          6116
         ],
         "size": [
-          1200,
-          122
+          140,
+          140
         ],
         "flags": {},
         "order": 22,
@@ -1063,7 +1063,7 @@
             "link": 17,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -1072,7 +1072,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              96
             ]
           }
         ],
@@ -1084,15 +1084,15 @@
               18
             ],
             "pos": [
-              1200,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-2ztvkw",
           "label": "Fabrication du mât",
-          "duration": 20,
+          "duration": 1,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1111,12 +1111,12 @@
         "id": 17,
         "type": "pert/activity",
         "pos": [
-          9240,
-          2396
+          705,
+          3932
         ],
         "size": [
-          480,
-          126
+          140,
+          162
         ],
         "flags": {},
         "order": 30,
@@ -1128,7 +1128,7 @@
             "link": 18,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -1137,7 +1137,7 @@
             "link": 19,
             "pos": [
               0,
-              78
+              114
             ]
           },
           {
@@ -1146,7 +1146,7 @@
             "link": null,
             "pos": [
               0,
-              98
+              134
             ]
           }
         ],
@@ -1158,15 +1158,15 @@
               42
             ],
             "pos": [
-              480,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-6x6ohw",
           "label": "Intégration de la station météo",
-          "duration": 8,
+          "duration": 0.5,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1185,12 +1185,12 @@
         "id": 18,
         "type": "pert/activity",
         "pos": [
-          6180,
-          1016
+          495,
+          2372
         ],
         "size": [
-          300,
-          122
+          140,
+          176
         ],
         "flags": {},
         "order": 15,
@@ -1202,7 +1202,7 @@
             "link": 20,
             "pos": [
               0,
-              58
+              112
             ]
           },
           {
@@ -1211,7 +1211,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              132
             ]
           }
         ],
@@ -1223,15 +1223,15 @@
               21
             ],
             "pos": [
-              300,
-              58
+              140,
+              112
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-i53w4h",
           "label": "Sélection du capteur d'oxygène dissous",
-          "duration": 5,
+          "duration": 0.25,
           "etp": 0.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1250,12 +1250,12 @@
         "id": 19,
         "type": "pert/activity",
         "pos": [
-          6510,
-          1016
+          540,
+          4556
         ],
         "size": [
-          1200,
-          122
+          140,
+          176
         ],
         "flags": {},
         "order": 23,
@@ -1267,7 +1267,7 @@
             "link": 21,
             "pos": [
               0,
-              58
+              112
             ]
           },
           {
@@ -1276,7 +1276,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              132
             ]
           }
         ],
@@ -1288,15 +1288,15 @@
               22
             ],
             "pos": [
-              1200,
-              58
+              140,
+              112
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-f0sbvx",
           "label": "Commande du capteur d'oxygène dissous",
-          "duration": 20,
+          "duration": 1,
           "etp": 0.1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1315,12 +1315,12 @@
         "id": 20,
         "type": "pert/activity",
         "pos": [
-          8640,
-          1016
+          675,
+          2684
         ],
         "size": [
-          240,
-          144
+          140,
+          180
         ],
         "flags": {},
         "order": 31,
@@ -1332,7 +1332,7 @@
             "link": 22,
             "pos": [
               0,
-              76
+              112
             ]
           },
           {
@@ -1341,7 +1341,7 @@
             "link": 23,
             "pos": [
               0,
-              96
+              132
             ]
           },
           {
@@ -1350,7 +1350,7 @@
             "link": null,
             "pos": [
               0,
-              116
+              152
             ]
           }
         ],
@@ -1362,15 +1362,15 @@
               43
             ],
             "pos": [
-              240,
-              76
+              140,
+              112
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-89tfua",
           "label": "Intégration du capteur d'oxygène dissous",
-          "duration": 4,
+          "duration": 0.25,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1389,12 +1389,12 @@
         "id": 21,
         "type": "pert/activity",
         "pos": [
-          6180,
-          1292
+          495,
+          2684
         ],
         "size": [
-          300,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 16,
@@ -1406,7 +1406,7 @@
             "link": 24,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -1415,7 +1415,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -1427,15 +1427,15 @@
               25
             ],
             "pos": [
-              300,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-d36l4c",
           "label": "Sélection du capteur de turbidité",
-          "duration": 5,
+          "duration": 0.25,
           "etp": 0.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1454,12 +1454,12 @@
         "id": 22,
         "type": "pert/activity",
         "pos": [
-          6510,
-          1292
+          540,
+          4868
         ],
         "size": [
-          900,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 24,
@@ -1471,7 +1471,7 @@
             "link": 25,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -1480,7 +1480,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -1492,15 +1492,15 @@
               26
             ],
             "pos": [
-              900,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-dpdjei",
           "label": "Commande du capteur de turbidité",
-          "duration": 15,
+          "duration": 0.75,
           "etp": 0.1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1519,12 +1519,12 @@
         "id": 23,
         "type": "pert/activity",
         "pos": [
-          8640,
-          1292
+          675,
+          2996
         ],
         "size": [
-          180,
-          144
+          140,
+          162
         ],
         "flags": {},
         "order": 32,
@@ -1536,7 +1536,7 @@
             "link": 26,
             "pos": [
               0,
-              76
+              94
             ]
           },
           {
@@ -1545,7 +1545,7 @@
             "link": 27,
             "pos": [
               0,
-              96
+              114
             ]
           },
           {
@@ -1554,7 +1554,7 @@
             "link": null,
             "pos": [
               0,
-              116
+              134
             ]
           }
         ],
@@ -1566,15 +1566,15 @@
               44
             ],
             "pos": [
-              180,
-              76
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-j82wz8",
           "label": "Intégration du capteur de turbidité",
-          "duration": 3,
+          "duration": 0.25,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1593,12 +1593,12 @@
         "id": 24,
         "type": "pert/activity",
         "pos": [
-          6180,
-          1568
+          495,
+          2996
         ],
         "size": [
-          300,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 17,
@@ -1610,7 +1610,7 @@
             "link": 28,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -1619,7 +1619,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -1631,15 +1631,15 @@
               29
             ],
             "pos": [
-              300,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-30tt5m",
           "label": "Sélection du capteur de chlorophylle-a",
-          "duration": 5,
+          "duration": 0.25,
           "etp": 0.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1658,12 +1658,12 @@
         "id": 25,
         "type": "pert/activity",
         "pos": [
-          6510,
-          1568
+          540,
+          5180
         ],
         "size": [
-          1500,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 25,
@@ -1675,7 +1675,7 @@
             "link": 29,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -1684,7 +1684,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -1696,15 +1696,15 @@
               30
             ],
             "pos": [
-              1500,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-pxnee4",
           "label": "Commande du capteur de chlorophylle-a",
-          "duration": 25,
+          "duration": 1.25,
           "etp": 0.1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1723,12 +1723,12 @@
         "id": 26,
         "type": "pert/activity",
         "pos": [
-          8640,
-          1568
+          675,
+          3308
         ],
         "size": [
-          240,
-          144
+          140,
+          162
         ],
         "flags": {},
         "order": 33,
@@ -1740,7 +1740,7 @@
             "link": 30,
             "pos": [
               0,
-              76
+              94
             ]
           },
           {
@@ -1749,7 +1749,7 @@
             "link": 31,
             "pos": [
               0,
-              96
+              114
             ]
           },
           {
@@ -1758,7 +1758,7 @@
             "link": null,
             "pos": [
               0,
-              116
+              134
             ]
           }
         ],
@@ -1770,15 +1770,15 @@
               45
             ],
             "pos": [
-              240,
-              76
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-ln5rwi",
           "label": "Intégration du capteur de chlorophylle-a",
-          "duration": 4,
+          "duration": 0.25,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1797,12 +1797,12 @@
         "id": 27,
         "type": "pert/activity",
         "pos": [
-          6180,
-          1844
+          495,
+          3308
         ],
         "size": [
-          300,
-          122
+          140,
+          140
         ],
         "flags": {},
         "order": 18,
@@ -1814,7 +1814,7 @@
             "link": 32,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -1823,7 +1823,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              96
             ]
           }
         ],
@@ -1835,15 +1835,15 @@
               33
             ],
             "pos": [
-              300,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-w9j22x",
           "label": "Sélection du capteur de pH",
-          "duration": 5,
+          "duration": 0.25,
           "etp": 0.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1862,12 +1862,12 @@
         "id": 28,
         "type": "pert/activity",
         "pos": [
-          6510,
-          1844
+          540,
+          5492
         ],
         "size": [
-          900,
-          122
+          140,
+          140
         ],
         "flags": {},
         "order": 26,
@@ -1879,7 +1879,7 @@
             "link": 33,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -1888,7 +1888,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              96
             ]
           }
         ],
@@ -1900,15 +1900,15 @@
               34
             ],
             "pos": [
-              900,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-ojjfcx",
           "label": "Commande du capteur de pH",
-          "duration": 15,
+          "duration": 0.75,
           "etp": 0.1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1927,11 +1927,11 @@
         "id": 29,
         "type": "pert/activity",
         "pos": [
-          8640,
-          1844
+          675,
+          3620
         ],
         "size": [
-          180,
+          140,
           144
         ],
         "flags": {},
@@ -1974,7 +1974,7 @@
               46
             ],
             "pos": [
-              180,
+              140,
               76
             ]
           }
@@ -1982,7 +1982,7 @@
         "properties": {
           "uid": "a-mmn6gow0-p0wv2g",
           "label": "Intégration du capteur de pH",
-          "duration": 3,
+          "duration": 0.25,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -2001,12 +2001,12 @@
         "id": 30,
         "type": "pert/activity",
         "pos": [
-          6180,
-          2120
+          495,
+          3620
         ],
         "size": [
-          300,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 19,
@@ -2018,7 +2018,7 @@
             "link": 36,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -2027,7 +2027,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -2039,15 +2039,15 @@
               37
             ],
             "pos": [
-              300,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-c6mdxj",
           "label": "Sélection du capteur de nitrates",
-          "duration": 5,
+          "duration": 0.25,
           "etp": 0.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -2066,12 +2066,12 @@
         "id": 31,
         "type": "pert/activity",
         "pos": [
-          6510,
-          2120
+          540,
+          5804
         ],
         "size": [
-          2100,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 27,
@@ -2083,7 +2083,7 @@
             "link": 37,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -2092,7 +2092,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -2104,15 +2104,15 @@
               38
             ],
             "pos": [
-              2100,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-tr7e5f",
           "label": "Commande du capteur de nitrates",
-          "duration": 35,
+          "duration": 1.75,
           "etp": 0.1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -2131,12 +2131,12 @@
         "id": 32,
         "type": "pert/activity",
         "pos": [
-          8640,
-          2120
+          675,
+          1436
         ],
         "size": [
-          300,
-          126
+          140,
+          162
         ],
         "flags": {},
         "order": 35,
@@ -2148,7 +2148,7 @@
             "link": 38,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -2157,7 +2157,7 @@
             "link": 39,
             "pos": [
               0,
-              78
+              114
             ]
           },
           {
@@ -2166,7 +2166,7 @@
             "link": null,
             "pos": [
               0,
-              98
+              134
             ]
           }
         ],
@@ -2178,15 +2178,15 @@
               47
             ],
             "pos": [
-              300,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-3nkfpy",
           "label": "Intégration du capteur de nitrates",
-          "duration": 5,
+          "duration": 0.25,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -2205,12 +2205,12 @@
         "id": 33,
         "type": "pert/activity",
         "pos": [
-          9750,
-          2396
+          765,
+          2060
         ],
         "size": [
-          600,
-          246
+          140,
+          282
         ],
         "flags": {},
         "order": 36,
@@ -2222,7 +2222,7 @@
             "link": 40,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -2231,7 +2231,7 @@
             "link": 41,
             "pos": [
               0,
-              78
+              114
             ]
           },
           {
@@ -2240,7 +2240,7 @@
             "link": 42,
             "pos": [
               0,
-              98
+              134
             ]
           },
           {
@@ -2249,7 +2249,7 @@
             "link": 43,
             "pos": [
               0,
-              118
+              154
             ]
           },
           {
@@ -2258,7 +2258,7 @@
             "link": 44,
             "pos": [
               0,
-              138
+              174
             ]
           },
           {
@@ -2267,7 +2267,7 @@
             "link": 45,
             "pos": [
               0,
-              158
+              194
             ]
           },
           {
@@ -2276,7 +2276,7 @@
             "link": 46,
             "pos": [
               0,
-              178
+              214
             ]
           },
           {
@@ -2285,7 +2285,7 @@
             "link": 47,
             "pos": [
               0,
-              198
+              234
             ]
           },
           {
@@ -2294,7 +2294,7 @@
             "link": null,
             "pos": [
               0,
-              218
+              254
             ]
           }
         ],
@@ -2307,15 +2307,15 @@
               49
             ],
             "pos": [
-              600,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-0esu1o",
           "label": "Essais de compatibilité électromagnétique",
-          "duration": 10,
+          "duration": 0.5,
           "etp": 1.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -2334,7 +2334,7 @@
         "id": 34,
         "type": "pert/milestone",
         "pos": [
-          10380,
+          825,
           188
         ],
         "size": [
@@ -2366,9 +2366,9 @@
         "properties": {
           "uid": "j-mmn6gow0-ok2pc3",
           "label": "Charge utile instrumentée livrée",
-          "due_date": "2026-11-27",
-          "due_mode": "date",
-          "due_offset": null,
+          "due_date": "",
+          "due_mode": "offset",
+          "due_offset": 8.75,
           "tag": "COTD",
           "notes": "",
           "deliverables": [
@@ -2390,12 +2390,12 @@
         "id": 35,
         "type": "pert/activity",
         "pos": [
-          10380,
-          2396
+          825,
+          812
         ],
         "size": [
-          720,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 38,
@@ -2407,7 +2407,7 @@
             "link": 49,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -2416,7 +2416,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -2428,15 +2428,15 @@
               50
             ],
             "pos": [
-              720,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmn6gow0-1ranei",
           "label": "Dossier de qualification des capteurs",
-          "duration": 12,
+          "duration": 0.5,
           "etp": 1,
           "charge_mode": "heures",
           "charge_hours": 180,
@@ -2455,8 +2455,8 @@
         "id": 36,
         "type": "pert/milestone",
         "pos": [
-          11130,
-          188
+          885,
+          500
         ],
         "size": [
           189.294921875,
@@ -2487,9 +2487,9 @@
         "properties": {
           "uid": "j-mmn6gow0-6gz51r",
           "label": "Dossier capteurs remis",
-          "due_date": "2026-12-18",
-          "due_mode": "date",
-          "due_offset": null,
+          "due_date": "",
+          "due_mode": "offset",
+          "due_offset": 9.5,
           "tag": "",
           "notes": "Six livrables la même semaine : l'onglet Livrables signale la concomitance.",
           "deliverables": [
@@ -2532,7 +2532,7 @@
         "type": "pert/milestone",
         "pos": [
           80,
-          592
+          940
         ],
         "size": [
           238.103515625,
@@ -2558,9 +2558,9 @@
         "properties": {
           "uid": "j-mmn6gow0-8fd0dm",
           "label": "Point d'étape fournisseur ADCP",
-          "due_date": "2026-06-05",
-          "due_mode": "date",
-          "due_offset": null,
+          "due_date": "",
+          "due_mode": "offset",
+          "due_offset": 3,
           "tag": "",
           "notes": "Jalon ORPHELIN (ni entrée ni sortie), oublié SOUS la note voisine : deux constats de l'onglet Analyse.",
           "deliverables": []
@@ -2571,11 +2571,11 @@
         "id": 39,
         "type": "pert/risk",
         "pos": [
-          -4060,
+          -100,
           60
         ],
         "size": [
-          7980,
+          405,
           34
         ],
         "flags": {},
@@ -2595,11 +2595,11 @@
         "id": 40,
         "type": "pert/risk",
         "pos": [
-          -4060,
+          -100,
           124
         ],
         "size": [
-          7080,
+          360,
           34
         ],
         "flags": {},
@@ -2608,7 +2608,7 @@
         "properties": {
           "uid": "r-mmn6gow0-xjn2ob",
           "label": "Délai du fournisseur ADCP",
-          "start_offset": -20,
+          "start_offset": -1,
           "covers": [
             "a-mmn6gow0-92o9xz"
           ],
@@ -2620,7 +2620,7 @@
         "type": "pert/label",
         "pos": [
           60,
-          584
+          932
         ],
         "size": [
           280.8125,

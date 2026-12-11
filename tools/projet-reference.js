@@ -102,7 +102,7 @@ function helpers() {
   };
   // Dates calculees des jalons (pour regler le recit).
   window.refReport = () => pertGraph._nodes.filter(n => n.type === 'pert/milestone').map(n => ({
-    label: n.properties.label, ef: pertIsoLocal ? (n.ef === null ? null : pertIsoLocal(pertOffsetToDate(n.ef))) : null,
+    label: n.properties.label, efo: n.ef, dueo: pertMilestoneHasDue(n) ? pertMilestoneDueOffset(n) : null, ef: pertIsoLocal ? (n.ef === null ? null : pertIsoLocal(pertOffsetToDate(n.ef))) : null,
     due: pertDueISO ? pertDueISO(n) : '', slack: n.slack, missed: n.target_missed, crit: n.is_critical,
     shared: n.properties.shared ? (pertSharedIsCopy(n) ? 'copie' : 'publie') : '',
   }));

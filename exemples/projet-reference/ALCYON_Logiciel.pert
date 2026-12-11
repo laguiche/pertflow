@@ -9,27 +9,27 @@
         "saved_at": "2026-04-08T11:00",
         "saved_by": "Antoine Dubreuil",
         "comment": "Premier planning logiciel",
-        "fingerprint": "1f4f9743f2071f"
+        "fingerprint": "00cb97ed78703c"
       },
       {
         "rev": 2,
         "saved_at": "2026-09-16T10:30",
         "saved_by": "Antoine Dubreuil",
         "comment": "Version de mer ; abonnement énergie détaché",
-        "fingerprint": "0cb50bf02aee72"
+        "fingerprint": "1cb7d2ebb4e468"
       },
       {
         "rev": 3,
         "saved_at": "2026-12-08T10:00",
         "saved_by": "Antoine Dubreuil",
         "comment": "Abonnements mis à jour ; avancement au 11/12",
-        "fingerprint": "0e03508449cc5d"
+        "fingerprint": "025c0c0c077b3a"
       }
     ],
     "author": "",
     "title": "ALCYON — Logiciel",
-    "t0": "2026-04-06",
-    "unit": "j",
+    "t0": "2026-03-31",
+    "unit": "mois",
     "layout_gap": 30,
     "link_mode": "courbe",
     "prop_width": true,
@@ -61,8 +61,8 @@
         "id": 1,
         "type": "pert/milestone",
         "pos": [
-          2160,
-          360
+          183.8709677419355,
+          632
         ],
         "size": [
           226.642578125,
@@ -90,11 +90,11 @@
         "properties": {
           "uid": "j-mlowyts0-z4uim5",
           "label": "Spécification système validée",
-          "due_date": "2026-05-25",
+          "due_date": "2026-06-02",
           "due_mode": "date",
-          "due_offset": 60,
+          "due_offset": 3,
           "tag": "ING",
-          "notes": "Cible en T0 + X (60 j ouvrés) chez son porteur.",
+          "notes": "Cible en T0 + 3 mois chez son porteur.",
           "deliverables": [
             {
               "ref": "SYS-01",
@@ -111,7 +111,7 @@
             "owner": "p-mlowyts0-igehg5",
             "owner_title": "ALCYON — Programme",
             "rev": 2,
-            "forecast": "2026-05-11",
+            "forecast": "2026-05-18",
             "forecast_from": "ALCYON — Programme rév. 1",
             "read_at": "2026-11-12T09:00"
           },
@@ -123,8 +123,8 @@
         "id": 2,
         "type": "pert/milestone",
         "pos": [
-          5100,
-          1304
+          334.8387096774194,
+          2156
         ],
         "size": [
           235.1376953125,
@@ -157,9 +157,9 @@
         "properties": {
           "uid": "j-mmn6gow0-mx6x36",
           "label": "Interfaces capteurs figées",
-          "due_date": "2026-07-31",
+          "due_date": "2026-08-18",
           "due_mode": "date",
-          "due_offset": null,
+          "due_offset": 5.5,
           "tag": "ING",
           "notes": "Point de passage (prédécesseur ET successeur) dont la cible borne la date au plus tard.",
           "deliverables": [
@@ -173,7 +173,7 @@
             "owner": "p-mmn6gow0-xdrxc0",
             "owner_title": "ALCYON — Instrumentation",
             "rev": 2,
-            "forecast": "2026-08-10",
+            "forecast": "2026-08-25",
             "forecast_from": "ALCYON — Instrumentation rév. 2",
             "read_at": "2026-11-12T09:00"
           },
@@ -185,12 +185,12 @@
         "id": 3,
         "type": "pert/activity",
         "pos": [
-          2190,
-          596
+          213.8709677419355,
+          886
         ],
         "size": [
-          900,
-          122
+          140,
+          140
         ],
         "flags": {},
         "order": 5,
@@ -202,7 +202,7 @@
             "link": 1,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -211,7 +211,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              96
             ]
           }
         ],
@@ -232,15 +232,15 @@
               24
             ],
             "pos": [
-              900,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mnpthuo0-joogkz",
           "label": "Architecture logicielle",
-          "duration": 15,
+          "duration": 0.75,
           "etp": 2,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -259,12 +259,12 @@
         "id": 4,
         "type": "pert/activity",
         "pos": [
-          5160,
-          1540
+          394.8387096774194,
+          886
         ],
         "size": [
-          720,
-          126
+          140,
+          144
         ],
         "flags": {},
         "order": 8,
@@ -276,7 +276,7 @@
             "link": 2,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -285,7 +285,7 @@
             "link": 3,
             "pos": [
               0,
-              78
+              96
             ]
           },
           {
@@ -294,7 +294,7 @@
             "link": null,
             "pos": [
               0,
-              98
+              116
             ]
           }
         ],
@@ -306,15 +306,15 @@
               14
             ],
             "pos": [
-              720,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mnpthuo0-kerpog",
           "label": "Pilote de la sonde CTD",
-          "duration": 12,
+          "duration": 0.5,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -333,12 +333,12 @@
         "id": 5,
         "type": "pert/activity",
         "pos": [
-          5160,
-          1776
+          394.8387096774194,
+          2410
         ],
         "size": [
-          900,
-          126
+          140,
+          162
         ],
         "flags": {},
         "order": 9,
@@ -350,7 +350,7 @@
             "link": 4,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -359,7 +359,7 @@
             "link": 5,
             "pos": [
               0,
-              78
+              114
             ]
           },
           {
@@ -368,7 +368,7 @@
             "link": null,
             "pos": [
               0,
-              98
+              134
             ]
           }
         ],
@@ -380,15 +380,15 @@
               15
             ],
             "pos": [
-              900,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mnpthuo0-ozqm64",
           "label": "Pilote du courantomètre ADCP",
-          "duration": 15,
+          "duration": 0.75,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -407,12 +407,12 @@
         "id": 6,
         "type": "pert/activity",
         "pos": [
-          5160,
-          2012
+          394.8387096774194,
+          2664
         ],
         "size": [
-          480,
-          126
+          140,
+          144
         ],
         "flags": {},
         "order": 10,
@@ -424,7 +424,7 @@
             "link": 6,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -433,7 +433,7 @@
             "link": 7,
             "pos": [
               0,
-              78
+              96
             ]
           },
           {
@@ -442,7 +442,7 @@
             "link": null,
             "pos": [
               0,
-              98
+              116
             ]
           }
         ],
@@ -454,15 +454,15 @@
               16
             ],
             "pos": [
-              480,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mnpthuo0-by1env",
           "label": "Pilote de la station météo",
-          "duration": 8,
+          "duration": 0.5,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -481,12 +481,12 @@
         "id": 7,
         "type": "pert/activity",
         "pos": [
-          5160,
-          2248
+          394.8387096774194,
+          2918
         ],
         "size": [
-          300,
-          126
+          140,
+          162
         ],
         "flags": {},
         "order": 11,
@@ -498,7 +498,7 @@
             "link": 8,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -507,7 +507,7 @@
             "link": 9,
             "pos": [
               0,
-              78
+              114
             ]
           },
           {
@@ -516,7 +516,7 @@
             "link": null,
             "pos": [
               0,
-              98
+              134
             ]
           }
         ],
@@ -528,15 +528,15 @@
               17
             ],
             "pos": [
-              300,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mnpthuo0-8y9olh",
           "label": "Pilote du récepteur GNSS",
-          "duration": 5,
+          "duration": 0.25,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -555,12 +555,12 @@
         "id": 8,
         "type": "pert/activity",
         "pos": [
-          5160,
-          2484
+          394.8387096774194,
+          3172
         ],
         "size": [
-          1080,
-          126
+          140,
+          162
         ],
         "flags": {},
         "order": 12,
@@ -572,7 +572,7 @@
             "link": 10,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -581,7 +581,7 @@
             "link": 11,
             "pos": [
               0,
-              78
+              114
             ]
           },
           {
@@ -590,7 +590,7 @@
             "link": null,
             "pos": [
               0,
-              98
+              134
             ]
           }
         ],
@@ -602,15 +602,15 @@
               18
             ],
             "pos": [
-              1080,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mnpthuo0-48ngko",
           "label": "Pilote des capteurs biogéochimiques",
-          "duration": 18,
+          "duration": 1,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -629,12 +629,12 @@
         "id": 9,
         "type": "pert/activity",
         "pos": [
-          5160,
-          2720
+          394.8387096774194,
+          3426
         ],
         "size": [
-          360,
-          126
+          140,
+          162
         ],
         "flags": {},
         "order": 13,
@@ -646,7 +646,7 @@
             "link": 12,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -655,7 +655,7 @@
             "link": 13,
             "pos": [
               0,
-              78
+              114
             ]
           },
           {
@@ -664,7 +664,7 @@
             "link": null,
             "pos": [
               0,
-              98
+              134
             ]
           }
         ],
@@ -676,15 +676,15 @@
               19
             ],
             "pos": [
-              360,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mnpthuo0-wo5zfc",
           "label": "Pilote du transpondeur AIS",
-          "duration": 6,
+          "duration": 0.25,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -703,12 +703,12 @@
         "id": 10,
         "type": "pert/activity",
         "pos": [
-          6270,
-          2484
+          484.8387096774194,
+          1140
         ],
         "size": [
-          600,
-          206
+          140,
+          224
         ],
         "flags": {},
         "order": 19,
@@ -720,7 +720,7 @@
             "link": 14,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -729,7 +729,7 @@
             "link": 15,
             "pos": [
               0,
-              78
+              96
             ]
           },
           {
@@ -738,7 +738,7 @@
             "link": 16,
             "pos": [
               0,
-              98
+              116
             ]
           },
           {
@@ -747,7 +747,7 @@
             "link": 17,
             "pos": [
               0,
-              118
+              136
             ]
           },
           {
@@ -756,7 +756,7 @@
             "link": 18,
             "pos": [
               0,
-              138
+              156
             ]
           },
           {
@@ -765,7 +765,7 @@
             "link": 19,
             "pos": [
               0,
-              158
+              176
             ]
           },
           {
@@ -774,7 +774,7 @@
             "link": null,
             "pos": [
               0,
-              178
+              196
             ]
           }
         ],
@@ -786,15 +786,15 @@
               21
             ],
             "pos": [
-              600,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mnpthuo0-9fitgb",
           "label": "Tests unitaires des pilotes",
-          "duration": 10,
+          "duration": 0.5,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -813,12 +813,12 @@
         "id": 11,
         "type": "pert/activity",
         "pos": [
-          3120,
-          596
+          288.8709677419355,
+          1140
         ],
         "size": [
-          1200,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 14,
@@ -830,7 +830,7 @@
             "link": 20,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -839,7 +839,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -851,15 +851,15 @@
               35
             ],
             "pos": [
-              1200,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mnpthuo0-u4h7mj",
           "label": "Gestion d'énergie embarquée",
-          "duration": 20,
+          "duration": 1,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -878,12 +878,12 @@
         "id": 12,
         "type": "pert/activity",
         "pos": [
-          6900,
-          2484
+          544.8387096774194,
+          1648
         ],
         "size": [
-          1500,
-          122
+          140,
+          140
         ],
         "flags": {},
         "order": 23,
@@ -895,7 +895,7 @@
             "link": 21,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -904,7 +904,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              96
             ]
           }
         ],
@@ -916,15 +916,15 @@
               34
             ],
             "pos": [
-              1500,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mnpthuo0-59m7ws",
           "label": "Ordonnanceur de mesures",
-          "duration": 25,
+          "duration": 1.25,
           "etp": 1.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -943,12 +943,12 @@
         "id": 13,
         "type": "pert/activity",
         "pos": [
-          3120,
-          832
+          288.8709677419355,
+          1648
         ],
         "size": [
-          2100,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 15,
@@ -960,7 +960,7 @@
             "link": 22,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -969,7 +969,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -981,15 +981,15 @@
               36
             ],
             "pos": [
-              2100,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mnpthuo0-xdt9o4",
           "label": "Protocole de télétransmission satellite",
-          "duration": 35,
+          "duration": 1.75,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1008,12 +1008,12 @@
         "id": 14,
         "type": "pert/activity",
         "pos": [
-          3120,
-          1068
+          288.8709677419355,
+          1902
         ],
         "size": [
-          1200,
-          122
+          140,
+          140
         ],
         "flags": {},
         "order": 16,
@@ -1025,7 +1025,7 @@
             "link": 23,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -1034,7 +1034,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              96
             ]
           }
         ],
@@ -1046,15 +1046,15 @@
               37
             ],
             "pos": [
-              1200,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mnpthuo0-c1fhxd",
           "label": "Liaison radio côtière",
-          "duration": 20,
+          "duration": 1,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1073,12 +1073,12 @@
         "id": 15,
         "type": "pert/activity",
         "pos": [
-          3120,
-          360
+          288.8709677419355,
+          1394
         ],
         "size": [
-          1800,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 17,
@@ -1090,7 +1090,7 @@
             "link": 24,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -1099,7 +1099,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -1113,15 +1113,15 @@
               28
             ],
             "pos": [
-              1800,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mnpthuo0-xyn4ti",
           "label": "Base de données des mesures",
-          "duration": 30,
+          "duration": 1.5,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1140,12 +1140,12 @@
         "id": 16,
         "type": "pert/activity",
         "pos": [
-          4950,
-          360
+          408.8709677419355,
+          3680
         ],
         "size": [
-          2400,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 20,
@@ -1157,7 +1157,7 @@
             "link": 25,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -1166,7 +1166,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -1178,15 +1178,15 @@
               30
             ],
             "pos": [
-              2400,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mnpthuo0-43dnae",
           "label": "Portail de diffusion des données",
-          "duration": 40,
+          "duration": 2,
           "etp": 1,
           "charge_mode": "heures",
           "charge_hours": 520,
@@ -1205,12 +1205,12 @@
         "id": 17,
         "type": "pert/activity",
         "pos": [
-          4950,
-          596
+          408.8709677419355,
+          3934
         ],
         "size": [
-          1200,
-          122
+          140,
+          140
         ],
         "flags": {},
         "order": 21,
@@ -1222,7 +1222,7 @@
             "link": 26,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -1231,7 +1231,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              96
             ]
           }
         ],
@@ -1244,15 +1244,15 @@
               29
             ],
             "pos": [
-              1200,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mnpthuo0-83l7fm",
           "label": "API d'accès aux mesures",
-          "duration": 20,
+          "duration": 1,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1271,12 +1271,12 @@
         "id": 18,
         "type": "pert/activity",
         "pos": [
-          6180,
-          596
+          498.8709677419355,
+          1394
         ],
         "size": [
-          900,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 24,
@@ -1288,7 +1288,7 @@
             "link": 27,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -1297,7 +1297,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -1309,15 +1309,15 @@
               31
             ],
             "pos": [
-              900,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mnpthuo0-iat3zl",
           "label": "Tableaux de bord de surveillance",
-          "duration": 15,
+          "duration": 0.75,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1336,12 +1336,12 @@
         "id": 19,
         "type": "pert/activity",
         "pos": [
-          4950,
-          1068
+          408.8709677419355,
+          4188
         ],
         "size": [
-          600,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 22,
@@ -1353,7 +1353,7 @@
             "link": 28,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -1362,7 +1362,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -1374,15 +1374,15 @@
               32
             ],
             "pos": [
-              600,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mnpthuo0-ejvd3i",
           "label": "Archivage long terme des mesures",
-          "duration": 10,
+          "duration": 0.5,
           "etp": 0.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1401,12 +1401,12 @@
         "id": 20,
         "type": "pert/activity",
         "pos": [
-          6180,
-          1068
+          498.8709677419355,
+          632
         ],
         "size": [
-          720,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 25,
@@ -1418,7 +1418,7 @@
             "link": 29,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -1427,7 +1427,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -1439,15 +1439,15 @@
               33
             ],
             "pos": [
-              720,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mnpthuo0-k9mxz4",
           "label": "Sécurité et authentification du portail",
-          "duration": 12,
+          "duration": 0.5,
           "etp": 0.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1466,7 +1466,7 @@
         "id": 21,
         "type": "pert/milestone",
         "pos": [
-          7410,
+          588.8709677419355,
           124
         ],
         "size": [
@@ -1527,12 +1527,12 @@
         "id": 22,
         "type": "pert/activity",
         "pos": [
-          8430,
-          2484
+          649.8387096774194,
+          1140
         ],
         "size": [
-          900,
-          166
+          140,
+          184
         ],
         "flags": {},
         "order": 26,
@@ -1544,7 +1544,7 @@
             "link": 34,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -1553,7 +1553,7 @@
             "link": 35,
             "pos": [
               0,
-              78
+              96
             ]
           },
           {
@@ -1562,7 +1562,7 @@
             "link": 36,
             "pos": [
               0,
-              98
+              116
             ]
           },
           {
@@ -1571,7 +1571,7 @@
             "link": 37,
             "pos": [
               0,
-              118
+              136
             ]
           },
           {
@@ -1580,7 +1580,7 @@
             "link": null,
             "pos": [
               0,
-              138
+              156
             ]
           }
         ],
@@ -1592,15 +1592,15 @@
               38
             ],
             "pos": [
-              900,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mnpthuo0-9g1uf4",
           "label": "Intégration logicielle",
-          "duration": 15,
+          "duration": 0.75,
           "etp": 2,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1619,8 +1619,8 @@
         "id": 23,
         "type": "pert/milestone",
         "pos": [
-          9360,
-          124
+          724.8387096774195,
+          378
         ],
         "size": [
           208.619140625,
@@ -1651,9 +1651,9 @@
         "properties": {
           "uid": "j-mnpthuo0-8dr8za",
           "label": "Logiciel embarqué V1 livré",
-          "due_date": "2026-12-04",
-          "due_mode": "date",
-          "due_offset": null,
+          "due_date": "",
+          "due_mode": "offset",
+          "due_offset": 8.25,
           "tag": "COTD",
           "notes": "",
           "deliverables": [
@@ -1680,11 +1680,11 @@
         "id": 24,
         "type": "pert/risk",
         "pos": [
-          -1080,
+          60,
           60
         ],
         "size": [
-          9540,
+          450,
           34
         ],
         "flags": {},
@@ -1704,8 +1704,8 @@
         "id": 25,
         "type": "pert/milestone",
         "pos": [
-          16800,
-          3428
+          946.4516129032257,
+          4950
         ],
         "size": [
           197.29296875,
@@ -1733,9 +1733,9 @@
         "properties": {
           "uid": "j-mtsbkv40-kyt4cx",
           "label": "Fin des essais en bassin",
-          "due_date": "2027-04-30",
+          "due_date": "2027-06-24",
           "due_mode": "date",
-          "due_offset": null,
+          "due_offset": 9.75,
           "tag": "ING",
           "notes": "",
           "deliverables": [
@@ -1749,7 +1749,7 @@
             "owner": "p-mtsbkv40-26y7jg",
             "owner_title": "ALCYON — Essais",
             "rev": 3,
-            "forecast": "2027-05-10",
+            "forecast": "2027-07-03",
             "forecast_from": "ALCYON — Essais rév. 3",
             "read_at": "2026-11-12T09:00"
           },
@@ -1761,8 +1761,8 @@
         "id": 26,
         "type": "pert/milestone",
         "pos": [
-          11100,
-          2956
+          574.8387096774193,
+          4442
         ],
         "size": [
           292.63671875,
@@ -1792,7 +1792,7 @@
           "label": "Pack batteries disponible (repère interne)",
           "due_date": "2026-12-18",
           "due_mode": "date",
-          "due_offset": null,
+          "due_offset": 9.5,
           "tag": "COTD",
           "notes": "",
           "deliverables": [
@@ -1815,12 +1815,12 @@
         "id": 27,
         "type": "pert/activity",
         "pos": [
-          16830,
-          3664
+          976.4516129032257,
+          5204
         ],
         "size": [
-          720,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 6,
@@ -1832,7 +1832,7 @@
             "link": 39,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -1841,7 +1841,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -1853,15 +1853,15 @@
               40
             ],
             "pos": [
-              720,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mu3ubf40-deq8cf",
           "label": "Correctifs après les essais en bassin",
-          "duration": 12,
+          "duration": 0.5,
           "etp": 1.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1880,7 +1880,7 @@
         "id": 28,
         "type": "pert/milestone",
         "pos": [
-          17580,
+          1036.4516129032259,
           124
         ],
         "size": [
@@ -1912,9 +1912,9 @@
         "properties": {
           "uid": "j-mu3ubf40-crvt94",
           "label": "Logiciel V2 (version de mer) livré",
-          "due_date": "2027-05-19",
-          "due_mode": "date",
-          "due_offset": null,
+          "due_date": "",
+          "due_mode": "offset",
+          "due_offset": 15.5,
           "tag": "COTD",
           "notes": "",
           "deliverables": [],
@@ -1930,12 +1930,12 @@
         "id": 29,
         "type": "pert/activity",
         "pos": [
-          11130,
-          3192
+          604.8387096774193,
+          4696
         ],
         "size": [
-          300,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 7,
@@ -1947,7 +1947,7 @@
             "link": 41,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -1956,7 +1956,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -1966,15 +1966,15 @@
             "type": "pert_flow",
             "links": null,
             "pos": [
-              300,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mu3ubf40-d84s0b",
           "label": "Essais de consommation sur pack réel",
-          "duration": 5,
+          "duration": 0.25,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,

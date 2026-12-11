@@ -9,34 +9,34 @@
         "saved_at": "2026-03-09T10:00",
         "saved_by": "Erwan Kerdraon",
         "comment": "Premier planning de la structure",
-        "fingerprint": "04ad439a2fd3b8"
+        "fingerprint": "074dc08360c940"
       },
       {
         "rev": 2,
         "saved_at": "2026-06-22T17:00",
         "saved_by": "Erwan Kerdraon",
         "comment": "Calculs de stabilité : plus partagés (jalon interne)",
-        "fingerprint": "1d54510095ebec"
+        "fingerprint": "0637683f341888"
       },
       {
         "rev": 3,
         "saved_at": "2026-10-20T09:15",
         "saved_by": "Erwan Kerdraon",
         "comment": "Revue COPIL n°3 appliquée",
-        "fingerprint": "198c413eed7796"
+        "fingerprint": "1c043ff95ec144"
       },
       {
         "rev": 4,
         "saved_at": "2026-12-07T16:30",
         "saved_by": "Nadia Belkacem",
-        "comment": "Avancement au 11/12 ; fabrication de la coque +10 j",
-        "fingerprint": "1583c8b770785f"
+        "comment": "Avancement au 11/12 ; fabrication de la coque +1 mois",
+        "fingerprint": "1543b896f3ebf5"
       }
     ],
     "author": "",
     "title": "ALCYON — Structure",
     "t0": "2026-03-02",
-    "unit": "j",
+    "unit": "mois",
     "layout_gap": 30,
     "link_mode": "coude",
     "prop_width": true,
@@ -75,8 +75,8 @@
         "id": 1,
         "type": "pert/milestone",
         "pos": [
-          3660,
-          294
+          240,
+          312
         ],
         "size": [
           226.642578125,
@@ -104,11 +104,11 @@
         "properties": {
           "uid": "j-mlowyts0-z4uim5",
           "label": "Spécification système validée",
-          "due_date": "2026-05-25",
+          "due_date": "2026-06-02",
           "due_mode": "date",
-          "due_offset": 60,
+          "due_offset": 3,
           "tag": "ING",
-          "notes": "Cible en T0 + X (60 j ouvrés) chez son porteur.",
+          "notes": "Cible en T0 + 3 mois chez son porteur.",
           "deliverables": [
             {
               "ref": "SYS-01",
@@ -125,7 +125,7 @@
             "owner": "p-mlowyts0-igehg5",
             "owner_title": "ALCYON — Programme",
             "rev": 3,
-            "forecast": "2026-05-28",
+            "forecast": "2026-06-10",
             "forecast_from": "ALCYON — Programme rév. 3",
             "read_at": "2026-10-20T09:15"
           },
@@ -137,12 +137,12 @@
         "id": 2,
         "type": "pert/activity",
         "pos": [
-          3690,
-          464
+          270,
+          500
         ],
         "size": [
-          1200,
-          122
+          140,
+          140
         ],
         "flags": {},
         "order": 4,
@@ -154,7 +154,7 @@
             "link": 1,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -163,7 +163,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              96
             ]
           }
         ],
@@ -177,15 +177,15 @@
               18
             ],
             "pos": [
-              1200,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmiyaao0-j83jv2",
           "label": "Études hydrodynamiques",
-          "duration": 20,
+          "duration": 1,
           "etp": 1.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -204,12 +204,12 @@
         "id": 3,
         "type": "pert/activity",
         "pos": [
-          4920,
-          294
+          360,
+          876
         ],
         "size": [
-          1500,
-          122
+          140,
+          140
         ],
         "flags": {},
         "order": 5,
@@ -221,7 +221,7 @@
             "link": 2,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -230,7 +230,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              96
             ]
           }
         ],
@@ -244,15 +244,15 @@
               23
             ],
             "pos": [
-              1500,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmiyaao0-ez2swx",
           "label": "Conception de la coque",
-          "duration": 25,
+          "duration": 1.25,
           "etp": 2,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -271,12 +271,12 @@
         "id": 4,
         "type": "pert/activity",
         "pos": [
-          4920,
-          634
+          360,
+          1064
         ],
         "size": [
-          1200,
-          122
+          140,
+          140
         ],
         "flags": {},
         "order": 6,
@@ -288,7 +288,7 @@
             "link": 3,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -297,7 +297,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              96
             ]
           }
         ],
@@ -309,15 +309,15 @@
               5
             ],
             "pos": [
-              1200,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmiyaao0-e7m2wc",
           "label": "Conception du flotteur",
-          "duration": 20,
+          "duration": 1,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -336,12 +336,12 @@
         "id": 5,
         "type": "pert/activity",
         "pos": [
-          6450,
-          294
+          465,
+          1252
         ],
         "size": [
-          600,
-          126
+          140,
+          144
         ],
         "flags": {},
         "order": 10,
@@ -353,7 +353,7 @@
             "link": 4,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -362,7 +362,7 @@
             "link": 5,
             "pos": [
               0,
-              78
+              96
             ]
           },
           {
@@ -371,7 +371,7 @@
             "link": null,
             "pos": [
               0,
-              98
+              116
             ]
           }
         ],
@@ -383,15 +383,15 @@
               6
             ],
             "pos": [
-              600,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmiyaao0-hy7tqm",
           "label": "Calculs de stabilité",
-          "duration": 10,
+          "duration": 0.5,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -410,8 +410,8 @@
         "id": 6,
         "type": "pert/milestone",
         "pos": [
-          7080,
-          294
+          525,
+          688
         ],
         "size": [
           209.29296875,
@@ -444,9 +444,9 @@
         "properties": {
           "uid": "j-mmiyaao0-lslea5",
           "label": "Calculs de stabilité validés",
-          "due_date": "2026-08-14",
-          "due_mode": "date",
-          "due_offset": null,
+          "due_date": "",
+          "due_mode": "offset",
+          "due_offset": 6,
           "tag": "ING",
           "notes": "",
           "deliverables": [],
@@ -458,12 +458,12 @@
         "id": 7,
         "type": "pert/activity",
         "pos": [
-          7110,
-          634
+          555,
+          876
         ],
         "size": [
-          720,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 14,
@@ -475,7 +475,7 @@
             "link": 7,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -484,7 +484,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -496,15 +496,15 @@
               8
             ],
             "pos": [
-              720,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmiyaao0-cg9fx3",
           "label": "Plans de la coque et du flotteur",
-          "duration": 12,
+          "duration": 0.5,
           "etp": 2,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -523,8 +523,8 @@
         "id": 8,
         "type": "pert/milestone",
         "pos": [
-          7860,
-          634
+          615,
+          500
         ],
         "size": [
           192.60546875,
@@ -558,9 +558,9 @@
         "properties": {
           "uid": "j-mmiyaao0-6qetig",
           "label": "Plans de structure figés",
-          "due_date": "2026-09-04",
-          "due_mode": "date",
-          "due_offset": null,
+          "due_date": "",
+          "due_mode": "offset",
+          "due_offset": 6.5,
           "tag": "ING",
           "notes": "",
           "deliverables": [
@@ -587,12 +587,12 @@
         "id": 9,
         "type": "pert/activity",
         "pos": [
-          7890,
-          804
+          645,
+          1252
         ],
         "size": [
-          900,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 17,
@@ -604,7 +604,7 @@
             "link": 9,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -613,7 +613,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -625,15 +625,15 @@
               10
             ],
             "pos": [
-              900,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmiyaao0-vooyvu",
           "label": "Consultation des chantiers navals",
-          "duration": 15,
+          "duration": 0.75,
           "etp": 0.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -652,12 +652,12 @@
         "id": 10,
         "type": "pert/activity",
         "pos": [
-          8820,
-          804
+          720,
+          876
         ],
         "size": [
-          1800,
-          122
+          140,
+          140
         ],
         "flags": {},
         "order": 19,
@@ -669,7 +669,7 @@
             "link": 10,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -678,7 +678,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              96
             ]
           }
         ],
@@ -691,15 +691,15 @@
               12
             ],
             "pos": [
-              1800,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmiyaao0-341qc8",
           "label": "Approvisionnement acier inox",
-          "duration": 30,
+          "duration": 1.5,
           "etp": 0.2,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -718,11 +718,11 @@
         "id": 11,
         "type": "pert/activity",
         "pos": [
-          10650,
-          804
+          840,
+          1252
         ],
         "size": [
-          3000,
+          195,
           122
         ],
         "flags": {},
@@ -756,7 +756,7 @@
               13
             ],
             "pos": [
-              3000,
+              195,
               58
             ]
           }
@@ -764,14 +764,14 @@
         "properties": {
           "uid": "a-mmiyaao0-tz3joe",
           "label": "Fabrication de la coque",
-          "duration": 55,
+          "duration": 3.25,
           "etp": 1,
           "charge_mode": "heures",
           "charge_hours": 2400,
           "responsible": "Chantier naval (sous-traitant)",
           "macro_task": "Fabrication",
           "group": "Coque",
-          "notes": "Chantier en retard de deux semaines (soudures reprises).",
+          "notes": "Chantier en retard d'un mois (soudures reprises).",
           "anticipated": false,
           "progress": "EN_COURS",
           "color": "#1F618D"
@@ -783,12 +783,12 @@
         "id": 12,
         "type": "pert/activity",
         "pos": [
-          10650,
-          294
+          840,
+          312
         ],
         "size": [
-          2100,
-          122
+          140,
+          140
         ],
         "flags": {},
         "order": 22,
@@ -800,7 +800,7 @@
             "link": 12,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -809,7 +809,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              96
             ]
           }
         ],
@@ -821,15 +821,15 @@
               14
             ],
             "pos": [
-              2100,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmiyaao0-f4badb",
           "label": "Fabrication du flotteur",
-          "duration": 35,
+          "duration": 1.75,
           "etp": 1,
           "charge_mode": "heures",
           "charge_hours": 1300,
@@ -848,12 +848,12 @@
         "id": 13,
         "type": "pert/activity",
         "pos": [
-          13980,
-          804
+          1065,
+          1252
         ],
         "size": [
-          600,
-          126
+          140,
+          144
         ],
         "flags": {},
         "order": 23,
@@ -865,7 +865,7 @@
             "link": 13,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -874,7 +874,7 @@
             "link": 14,
             "pos": [
               0,
-              78
+              96
             ]
           },
           {
@@ -883,7 +883,7 @@
             "link": null,
             "pos": [
               0,
-              98
+              116
             ]
           }
         ],
@@ -895,15 +895,15 @@
               15
             ],
             "pos": [
-              600,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmiyaao0-0ahhil",
           "label": "Traitement anticorrosion",
-          "duration": 10,
+          "duration": 0.5,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -922,11 +922,11 @@
         "id": 14,
         "type": "pert/activity",
         "pos": [
-          14610,
-          804
+          1125,
+          876
         ],
         "size": [
-          150,
+          140,
           140
         ],
         "flags": {},
@@ -960,7 +960,7 @@
               26
             ],
             "pos": [
-              150,
+              140,
               76
             ]
           }
@@ -968,7 +968,7 @@
         "properties": {
           "uid": "a-mmiyaao0-tkulgq",
           "label": "Contrôle dimensionnel",
-          "duration": 2.5,
+          "duration": 0.25,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -987,7 +987,7 @@
         "id": 15,
         "type": "pert/milestone",
         "pos": [
-          15000,
+          1215,
           124
         ],
         "size": [
@@ -1026,7 +1026,7 @@
           "label": "Structure livrée à l'intégration",
           "due_date": "",
           "due_mode": "offset",
-          "due_offset": 240,
+          "due_offset": 12.5,
           "tag": "COTD",
           "notes": "Engagement en T0 + X chez son porteur : la revue le décide en T0 + X.",
           "deliverables": [
@@ -1053,12 +1053,12 @@
         "id": 16,
         "type": "pert/activity",
         "pos": [
-          4920,
-          464
+          360,
+          688
         ],
         "size": [
-          900,
-          122
+          140,
+          176
         ],
         "flags": {},
         "order": 7,
@@ -1070,7 +1070,7 @@
             "link": 18,
             "pos": [
               0,
-              58
+              112
             ]
           },
           {
@@ -1079,7 +1079,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              132
             ]
           }
         ],
@@ -1091,15 +1091,15 @@
               19
             ],
             "pos": [
-              900,
-              58
+              140,
+              112
             ]
           }
         ],
         "properties": {
           "uid": "a-mmiyaao0-cjtwj6",
           "label": "Étude d'ancrage (houle centennale)",
-          "duration": 15,
+          "duration": 0.75,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1118,12 +1118,12 @@
         "id": 17,
         "type": "pert/activity",
         "pos": [
-          5850,
-          464
+          435,
+          500
         ],
         "size": [
-          600,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 11,
@@ -1135,7 +1135,7 @@
             "link": 19,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -1144,7 +1144,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -1156,15 +1156,15 @@
               20
             ],
             "pos": [
-              600,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmiyaao0-7alpaa",
           "label": "Dimensionnement de la ligne de mouillage",
-          "duration": 10,
+          "duration": 0.5,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1183,12 +1183,12 @@
         "id": 18,
         "type": "pert/activity",
         "pos": [
-          6480,
-          464
+          495,
+          312
         ],
         "size": [
-          2400,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 13,
@@ -1200,7 +1200,7 @@
             "link": 20,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -1209,7 +1209,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -1221,15 +1221,15 @@
               21
             ],
             "pos": [
-              2400,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmiyaao0-0t8sdm",
           "label": "Approvisionnement chaîne et corps-mort",
-          "duration": 40,
+          "duration": 2,
           "etp": 0.2,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1248,7 +1248,7 @@
         "id": 19,
         "type": "pert/milestone",
         "pos": [
-          8910,
+          645,
           124
         ],
         "size": [
@@ -1280,9 +1280,9 @@
         "properties": {
           "uid": "j-mmiyaao0-e2lq2g",
           "label": "Ancrage disponible sur quai",
-          "due_date": "2027-03-26",
-          "due_mode": "date",
-          "due_offset": null,
+          "due_date": "",
+          "due_mode": "offset",
+          "due_offset": 12.75,
           "tag": "",
           "notes": "",
           "deliverables": [],
@@ -1298,12 +1298,12 @@
         "id": 20,
         "type": "pert/activity",
         "pos": [
-          6450,
-          634
+          465,
+          1440
         ],
         "size": [
-          600,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 8,
@@ -1315,7 +1315,7 @@
             "link": 22,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -1324,7 +1324,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -1336,15 +1336,15 @@
               24
             ],
             "pos": [
-              600,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmiyaao0-1tw3lp",
           "label": "Conception du puits instrument",
-          "duration": 10,
+          "duration": 0.5,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1363,12 +1363,12 @@
         "id": 21,
         "type": "pert/activity",
         "pos": [
-          6450,
-          804
+          465,
+          1628
         ],
         "size": [
-          480,
-          122
+          140,
+          176
         ],
         "flags": {},
         "order": 9,
@@ -1380,7 +1380,7 @@
             "link": 23,
             "pos": [
               0,
-              58
+              112
             ]
           },
           {
@@ -1389,7 +1389,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              132
             ]
           }
         ],
@@ -1399,15 +1399,15 @@
             "type": "pert_flow",
             "links": null,
             "pos": [
-              480,
-              58
+              140,
+              112
             ]
           }
         ],
         "properties": {
           "uid": "a-mmiyaao0-crj2fl",
           "label": "Conception des passe-coques et presse-étoupes",
-          "duration": 8,
+          "duration": 0.5,
           "etp": 0.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1426,12 +1426,12 @@
         "id": 22,
         "type": "pert/activity",
         "pos": [
-          7890,
-          294
+          645,
+          1440
         ],
         "size": [
-          900,
-          126
+          140,
+          162
         ],
         "flags": {},
         "order": 18,
@@ -1443,7 +1443,7 @@
             "link": 24,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -1452,7 +1452,7 @@
             "link": 25,
             "pos": [
               0,
-              78
+              114
             ]
           },
           {
@@ -1461,7 +1461,7 @@
             "link": null,
             "pos": [
               0,
-              98
+              134
             ]
           }
         ],
@@ -1473,15 +1473,15 @@
               27
             ],
             "pos": [
-              900,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmiyaao0-uxskjn",
           "label": "Fabrication du puits instrument",
-          "duration": 15,
+          "duration": 0.75,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1500,12 +1500,12 @@
         "id": 23,
         "type": "pert/activity",
         "pos": [
-          14790,
-          804
+          1170,
+          1440
         ],
         "size": [
-          180,
-          122
+          140,
+          140
         ],
         "flags": {},
         "order": 25,
@@ -1515,71 +1515,6 @@
             "name": "",
             "type": "pert_flow",
             "link": 26,
-            "pos": [
-              0,
-              58
-            ]
-          },
-          {
-            "name": "",
-            "type": "pert_flow",
-            "link": null,
-            "pos": [
-              0,
-              78
-            ]
-          }
-        ],
-        "outputs": [
-          {
-            "name": "",
-            "type": "pert_flow",
-            "links": [
-              16
-            ],
-            "pos": [
-              180,
-              58
-            ]
-          }
-        ],
-        "properties": {
-          "uid": "a-mmiyaao0-p8ykho",
-          "label": "Peinture antifouling",
-          "duration": 3,
-          "etp": 2,
-          "charge_mode": "etp",
-          "charge_hours": null,
-          "responsible": "Chantier naval (sous-traitant)",
-          "macro_task": "Fabrication",
-          "group": "Coque",
-          "notes": "",
-          "anticipated": false,
-          "progress": "NON_COMMENCE",
-          "color": "#1F618D"
-        },
-        "color": "#1F618D",
-        "bgcolor": "#ffffff"
-      },
-      {
-        "id": 24,
-        "type": "pert/activity",
-        "pos": [
-          8820,
-          294
-        ],
-        "size": [
-          240,
-          140
-        ],
-        "flags": {},
-        "order": 20,
-        "mode": 0,
-        "inputs": [
-          {
-            "name": "",
-            "type": "pert_flow",
-            "link": 27,
             "pos": [
               0,
               76
@@ -1600,18 +1535,83 @@
             "name": "",
             "type": "pert_flow",
             "links": [
+              16
+            ],
+            "pos": [
+              140,
+              76
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-p8ykho",
+          "label": "Peinture antifouling",
+          "duration": 0.25,
+          "etp": 2,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Chantier naval (sous-traitant)",
+          "macro_task": "Fabrication",
+          "group": "Coque",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#1F618D"
+        },
+        "color": "#1F618D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 24,
+        "type": "pert/activity",
+        "pos": [
+          720,
+          1064
+        ],
+        "size": [
+          140,
+          176
+        ],
+        "flags": {},
+        "order": 20,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 27,
+            "pos": [
+              0,
+              112
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              132
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
               17
             ],
             "pos": [
-              240,
-              76
+              140,
+              112
             ]
           }
         ],
         "properties": {
           "uid": "a-mmiyaao0-l6fv70",
           "label": "Marquage et feu de signalisation maritime",
-          "duration": 4,
+          "duration": 0.25,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1631,11 +1631,11 @@
         "type": "pert/activity",
         "pos": [
           60,
-          974
+          1816
         ],
         "size": [
-          300,
-          140
+          140,
+          176
         ],
         "flags": {},
         "order": 1,
@@ -1647,7 +1647,7 @@
             "link": null,
             "pos": [
               0,
-              76
+              112
             ]
           }
         ],
@@ -1657,15 +1657,15 @@
             "type": "pert_flow",
             "links": null,
             "pos": [
-              300,
-              76
+              140,
+              112
             ]
           }
         ],
         "properties": {
           "uid": "a-mmiyaao0-gznau9",
           "label": "Veille normative (société de classification)",
-          "duration": 5,
+          "duration": 0.25,
           "etp": 0.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1685,7 +1685,7 @@
         "type": "pert/label",
         "pos": [
           60,
-          1126
+          2004
         ],
         "size": [
           231.458984375,
@@ -1710,11 +1710,11 @@
         "id": 27,
         "type": "pert/risk",
         "pos": [
-          -7830,
+          -120,
           60
         ],
         "size": [
-          13470,
+          690,
           34
         ],
         "flags": {},

@@ -9,20 +9,20 @@
         "saved_at": "2026-03-11T14:00",
         "saved_by": "Sofia Almeida",
         "comment": "Premier planning énergie",
-        "fingerprint": "096acb42d67636"
+        "fingerprint": "0e78ce3466a421"
       },
       {
         "rev": 2,
         "saved_at": "2026-12-02T11:00",
         "saved_by": "Tom Garnier",
         "comment": "Câblage repris : la livraison glisse",
-        "fingerprint": "04af4a29e62f93"
+        "fingerprint": "0e5c3e2ac7e758"
       }
     ],
     "author": "",
     "title": "ALCYON — Énergie",
     "t0": "2026-03-02",
-    "unit": "j",
+    "unit": "mois",
     "layout_gap": 30,
     "link_mode": "droit",
     "prop_width": true,
@@ -54,8 +54,8 @@
         "id": 1,
         "type": "pert/milestone",
         "pos": [
-          3660,
-          312
+          240,
+          316
         ],
         "size": [
           226.642578125,
@@ -83,11 +83,11 @@
         "properties": {
           "uid": "j-mlowyts0-z4uim5",
           "label": "Spécification système validée",
-          "due_date": "2026-05-25",
+          "due_date": "2026-06-02",
           "due_mode": "date",
-          "due_offset": 60,
+          "due_offset": 3,
           "tag": "ING",
-          "notes": "Cible en T0 + X (60 j ouvrés) chez son porteur.",
+          "notes": "Cible en T0 + 3 mois chez son porteur.",
           "deliverables": [
             {
               "ref": "SYS-01",
@@ -104,7 +104,7 @@
             "owner": "p-mlowyts0-igehg5",
             "owner_title": "ALCYON — Programme",
             "rev": 1,
-            "forecast": "2026-05-11",
+            "forecast": "2026-05-18",
             "forecast_from": "ALCYON — Programme rév. 1",
             "read_at": "2026-03-11T14:00"
           },
@@ -116,8 +116,8 @@
         "id": 2,
         "type": "pert/milestone",
         "pos": [
-          8100,
-          312
+          450,
+          2044
         ],
         "size": [
           204.0341796875,
@@ -145,9 +145,9 @@
         "properties": {
           "uid": "j-mmiyaao0-6qetig",
           "label": "Plans de structure figés",
-          "due_date": "2026-09-04",
+          "due_date": "2026-09-17",
           "due_mode": "date",
-          "due_offset": null,
+          "due_offset": 6.5,
           "tag": "ING",
           "notes": "",
           "deliverables": [
@@ -166,7 +166,7 @@
             "owner": "p-mmiyaao0-6kmllx",
             "owner_title": "ALCYON — Structure",
             "rev": 1,
-            "forecast": "2026-08-26",
+            "forecast": "2026-09-10",
             "forecast_from": "ALCYON — Structure rév. 1",
             "read_at": "2026-03-11T14:00"
           },
@@ -178,12 +178,12 @@
         "id": 3,
         "type": "pert/activity",
         "pos": [
-          3690,
-          500
+          270,
+          508
         ],
         "size": [
-          600,
-          122
+          140,
+          140
         ],
         "flags": {},
         "order": 4,
@@ -195,7 +195,7 @@
             "link": 1,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -204,7 +204,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              96
             ]
           }
         ],
@@ -218,15 +218,15 @@
               16
             ],
             "pos": [
-              600,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmm1qn40-x2ujlp",
           "label": "Bilan énergétique",
-          "duration": 10,
+          "duration": 0.5,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -245,12 +245,12 @@
         "id": 4,
         "type": "pert/activity",
         "pos": [
-          4320,
-          500
+          330,
+          700
         ],
         "size": [
-          480,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 5,
@@ -262,7 +262,7 @@
             "link": 2,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -271,7 +271,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -283,15 +283,15 @@
               6
             ],
             "pos": [
-              480,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmm1qn40-xz006z",
           "label": "Choix des panneaux solaires",
-          "duration": 8,
+          "duration": 0.5,
           "etp": 0.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -310,12 +310,12 @@
         "id": 5,
         "type": "pert/activity",
         "pos": [
-          4320,
-          688
+          330,
+          1084
         ],
         "size": [
-          1200,
-          122
+          140,
+          140
         ],
         "flags": {},
         "order": 6,
@@ -327,7 +327,7 @@
             "link": 3,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -336,7 +336,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              96
             ]
           }
         ],
@@ -350,15 +350,15 @@
               21
             ],
             "pos": [
-              1200,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmm1qn40-jgfcv9",
           "label": "Conception du pack batteries",
-          "duration": 20,
+          "duration": 1,
           "etp": 1.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -377,8 +377,8 @@
         "id": 6,
         "type": "pert/activity",
         "pos": [
-          5550,
-          500
+          420,
+          1660
         ],
         "size": [
           140,
@@ -442,8 +442,8 @@
         "id": 7,
         "type": "pert/milestone",
         "pos": [
-          8460,
-          312
+          444,
+          508
         ],
         "size": [
           263.94921875,
@@ -484,12 +484,12 @@
         "id": 8,
         "type": "pert/activity",
         "pos": [
-          8190,
-          500
+          540,
+          700
         ],
         "size": [
-          720,
-          126
+          140,
+          162
         ],
         "flags": {},
         "order": 8,
@@ -501,7 +501,7 @@
             "link": 5,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -510,7 +510,7 @@
             "link": 6,
             "pos": [
               0,
-              78
+              114
             ]
           },
           {
@@ -519,7 +519,7 @@
             "link": null,
             "pos": [
               0,
-              98
+              134
             ]
           }
         ],
@@ -532,15 +532,15 @@
               19
             ],
             "pos": [
-              720,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmm1qn40-zigckx",
           "label": "Intégration mécanique des panneaux",
-          "duration": 12,
+          "duration": 0.5,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -559,12 +559,12 @@
         "id": 9,
         "type": "pert/activity",
         "pos": [
-          5550,
-          688
+          420,
+          1468
         ],
         "size": [
-          1800,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 10,
@@ -576,7 +576,7 @@
             "link": 7,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -585,7 +585,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -597,15 +597,15 @@
               11
             ],
             "pos": [
-              1800,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmm1qn40-zewajq",
           "label": "Carte de gestion d'énergie",
-          "duration": 30,
+          "duration": 1.5,
           "etp": 1,
           "charge_mode": "heures",
           "charge_hours": 600,
@@ -624,12 +624,12 @@
         "id": 10,
         "type": "pert/activity",
         "pos": [
-          8580,
-          876
+          564,
+          1084
         ],
         "size": [
-          600,
-          126
+          140,
+          144
         ],
         "flags": {},
         "order": 13,
@@ -641,7 +641,7 @@
             "link": 8,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -650,7 +650,7 @@
             "link": 9,
             "pos": [
               0,
-              78
+              96
             ]
           },
           {
@@ -659,7 +659,7 @@
             "link": null,
             "pos": [
               0,
-              98
+              116
             ]
           }
         ],
@@ -671,15 +671,15 @@
               10
             ],
             "pos": [
-              600,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmm1qn40-4tu9bw",
           "label": "Assemblage du pack batteries",
-          "duration": 10,
+          "duration": 0.5,
           "etp": 2,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -698,12 +698,12 @@
         "id": 11,
         "type": "pert/activity",
         "pos": [
-          9210,
-          876
+          624,
+          1660
         ],
         "size": [
-          1200,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 16,
@@ -715,7 +715,7 @@
             "link": 10,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -724,7 +724,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -736,15 +736,15 @@
               13
             ],
             "pos": [
-              1200,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmm1qn40-bjevze",
           "label": "Essais de cyclage des batteries",
-          "duration": 20,
+          "duration": 1,
           "etp": 0.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -763,12 +763,12 @@
         "id": 12,
         "type": "pert/activity",
         "pos": [
-          8940,
-          500
+          600,
+          1468
         ],
         "size": [
-          3000,
-          126
+          180,
+          144
         ],
         "flags": {},
         "order": 14,
@@ -780,7 +780,7 @@
             "link": 11,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -789,7 +789,7 @@
             "link": 12,
             "pos": [
               0,
-              78
+              96
             ]
           },
           {
@@ -798,7 +798,7 @@
             "link": null,
             "pos": [
               0,
-              98
+              116
             ]
           }
         ],
@@ -810,15 +810,15 @@
               20
             ],
             "pos": [
-              3000,
-              58
+              180,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmm1qn40-y2sqm1",
           "label": "Câblage et distribution",
-          "duration": 60,
+          "duration": 3,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -837,7 +837,7 @@
         "id": 13,
         "type": "pert/milestone",
         "pos": [
-          13080,
+          870,
           124
         ],
         "size": [
@@ -879,9 +879,9 @@
         "properties": {
           "uid": "j-mmm1qn40-dquzy5",
           "label": "Sous-système énergie livré",
-          "due_date": "2027-01-08",
-          "due_mode": "date",
-          "due_offset": null,
+          "due_date": "",
+          "due_mode": "offset",
+          "due_offset": 10.5,
           "tag": "COTD",
           "notes": "",
           "deliverables": [
@@ -908,12 +908,12 @@
         "id": 14,
         "type": "pert/activity",
         "pos": [
-          4320,
-          312
+          330,
+          892
         ],
         "size": [
-          600,
-          122
+          140,
+          158
         ],
         "flags": {},
         "order": 7,
@@ -925,7 +925,7 @@
             "link": 16,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -934,7 +934,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              114
             ]
           }
         ],
@@ -946,15 +946,15 @@
               17
             ],
             "pos": [
-              600,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmm1qn40-5nf0br",
           "label": "Étude d'une éolienne d'appoint",
-          "duration": 10,
+          "duration": 0.5,
           "etp": 0.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -973,12 +973,12 @@
         "id": 15,
         "type": "pert/activity",
         "pos": [
-          4950,
-          312
+          390,
+          1276
         ],
         "size": [
-          1500,
-          122
+          140,
+          140
         ],
         "flags": {},
         "order": 12,
@@ -990,7 +990,7 @@
             "link": 17,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -999,7 +999,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              96
             ]
           }
         ],
@@ -1011,15 +1011,15 @@
               18
             ],
             "pos": [
-              1500,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmm1qn40-z07mbw",
           "label": "Commande de l'éolienne",
-          "duration": 25,
+          "duration": 1.25,
           "etp": 0.1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1038,12 +1038,12 @@
         "id": 16,
         "type": "pert/activity",
         "pos": [
-          8940,
-          312
+          600,
+          1276
         ],
         "size": [
-          360,
-          126
+          140,
+          162
         ],
         "flags": {},
         "order": 15,
@@ -1055,7 +1055,7 @@
             "link": 18,
             "pos": [
               0,
-              58
+              94
             ]
           },
           {
@@ -1064,7 +1064,7 @@
             "link": 19,
             "pos": [
               0,
-              78
+              114
             ]
           },
           {
@@ -1073,7 +1073,7 @@
             "link": null,
             "pos": [
               0,
-              98
+              134
             ]
           }
         ],
@@ -1085,15 +1085,15 @@
               15
             ],
             "pos": [
-              360,
-              58
+              140,
+              94
             ]
           }
         ],
         "properties": {
           "uid": "a-mmm1qn40-zsdc3n",
           "label": "Intégration de l'éolienne sur le mât",
-          "duration": 6,
+          "duration": 0.25,
           "etp": 1,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1112,12 +1112,12 @@
         "id": 17,
         "type": "pert/activity",
         "pos": [
-          12570,
-          500
+          810,
+          1468
         ],
         "size": [
-          480,
-          122
+          140,
+          140
         ],
         "flags": {},
         "order": 17,
@@ -1129,7 +1129,7 @@
             "link": 20,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -1138,7 +1138,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              96
             ]
           }
         ],
@@ -1150,15 +1150,15 @@
               14
             ],
             "pos": [
-              480,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmm1qn40-5zhrza",
           "label": "Protection contre la foudre",
-          "duration": 8,
+          "duration": 0.5,
           "etp": 0.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1177,12 +1177,12 @@
         "id": 18,
         "type": "pert/activity",
         "pos": [
-          5550,
-          876
+          420,
+          1852
         ],
         "size": [
-          600,
-          122
+          140,
+          140
         ],
         "flags": {},
         "order": 11,
@@ -1194,7 +1194,7 @@
             "link": 21,
             "pos": [
               0,
-              58
+              76
             ]
           },
           {
@@ -1203,7 +1203,7 @@
             "link": null,
             "pos": [
               0,
-              78
+              96
             ]
           }
         ],
@@ -1213,15 +1213,15 @@
             "type": "pert_flow",
             "links": null,
             "pos": [
-              600,
-              58
+              140,
+              76
             ]
           }
         ],
         "properties": {
           "uid": "a-mmm1qn40-e7sz1x",
           "label": "Étude thermique du caisson",
-          "duration": 10,
+          "duration": 0.5,
           "etp": 0.5,
           "charge_mode": "etp",
           "charge_hours": null,
@@ -1240,11 +1240,11 @@
         "id": 19,
         "type": "pert/risk",
         "pos": [
-          -360,
+          60,
           60
         ],
         "size": [
-          12840,
+          630,
           34
         ],
         "flags": {},
