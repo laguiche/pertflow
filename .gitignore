@@ -19,6 +19,12 @@ node_modules/
 # restent hors dépôt ses produits temporaires.
 tools/.smoke-out/
 
+# Projet de reference ALCYON : plannings FICTIFS, entierement fabriques par
+# tools/projet-reference.js (aucune donnee reelle) — versionnes pour la comparaison
+# « dos a dos » avec une autre implementation.
+!exemples/projet-reference/*.pert
+!exemples/projet-reference/revisions/*.pert
+
 # ── Jeux d'essai (test_cases/) ────────────────────────────────────────────────────────
 # Versionnés, mais en LISTE BLANCHE : tout est ignoré par défaut, chaque fichier partagé
 # est réautorisé nommément. Le sens de la règle est volontaire — un planning déposé ici

@@ -2478,7 +2478,7 @@ button.synth-goto.review-cr { white-space: nowrap; }
 </style>
 </head>
 <body>
-  <script>window.PERTFLOW_BUILD = {"date":"11/12/2026","tag":"v0.36"};</script>
+  <script>window.PERTFLOW_BUILD = {"date":"11/12/2026","tag":"v0.36.1"};</script>
 
   <!-- ── Dialogue Paramètres ──────────────────────────────────────────────── -->
   <div id="settings-dialog">
@@ -20354,7 +20354,9 @@ function pertPublishStatus(res) {
   let txt;
   if (res.projectEnd !== null && res.projectEnd !== undefined) {
     const unit = (window.pertMeta && window.pertMeta.unit) || "j";
-    txt = "Fin projet : " + res.projectEnd + " " + unit;
+    // Arrondie à 2 décimales comme les marges (pertFormatSlack) : en mois, un jalon
+    // daté donne une fin fractionnaire (15.274193548387096) affichée brute jusqu'ici.
+    txt = "Fin projet : " + (Math.round(res.projectEnd * 100) / 100) + " " + unit;
     const d = pertOffsetToDate(res.projectEnd);
     if (d) txt += " (" + pertFormatDate(d) + ")";
   } else {

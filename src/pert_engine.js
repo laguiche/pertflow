@@ -1137,7 +1137,9 @@ function pertPublishStatus(res) {
   let txt;
   if (res.projectEnd !== null && res.projectEnd !== undefined) {
     const unit = (window.pertMeta && window.pertMeta.unit) || "j";
-    txt = "Fin projet : " + res.projectEnd + " " + unit;
+    // Arrondie à 2 décimales comme les marges (pertFormatSlack) : en mois, un jalon
+    // daté donne une fin fractionnaire (15.274193548387096) affichée brute jusqu'ici.
+    txt = "Fin projet : " + (Math.round(res.projectEnd * 100) / 100) + " " + unit;
     const d = pertOffsetToDate(res.projectEnd);
     if (d) txt += " (" + pertFormatDate(d) + ")";
   } else {

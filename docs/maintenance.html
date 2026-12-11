@@ -200,6 +200,12 @@ npm test                                                     # 47 tests, ~190 s
   son <strong>dernier bloc</strong> (<code>lastElementChild</code>) et non un champ nommé : l'ordre des champs évolue, et
   une capture qui coupe juste avant ce qu'elle illustre ne se voit pas au moment du build.</li>
 <li><strong><code>check-bundle.js</code></strong> vérifie le bundle livré, pas les sources — à lancer après un build.</li>
+<li><strong>Projet de référence ALCYON</strong> (<code>exemples/projet-reference/</code>, hors <code>npm test</code>) : un programme
+  complet en mois, <strong>fabriqué par l'application</strong> (<code>projet-reference.js</code>, horloge et hasard figés :
+  reproductible à l'octet) et contrôlé par <code>projet-reference-controle.js</code>. Son <code>LISEZMOI.md</code>
+  donne les valeurs attendues ; il sert de jeu de comparaison pour une autre implémentation du
+  format <code>.pert</code>. <strong>Après une évolution du moteur ou du format, le régénérer et reporter dans le
+  <code>LISEZMOI.md</code> les valeurs qui ont changé</strong> : rien d'autre ne le signale.</li>
 </ul>
 <blockquote>
 <p>La suite doit passer <strong>avant</strong> toute clôture de session : c'est le seul filet du projet.</p>

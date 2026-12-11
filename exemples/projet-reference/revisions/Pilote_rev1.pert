@@ -1,0 +1,1603 @@
+{
+  "version": "1.0",
+  "meta": {
+    "lot_id": "p-mlowyts0-igehg5",
+    "revision": 1,
+    "history": [
+      {
+        "rev": 1,
+        "saved_at": "2026-02-16T09:30",
+        "saved_by": "Hélène Marchand",
+        "comment": "Premier planning du pilote : jalons clients publiés",
+        "fingerprint": "07cc5dfcb7f9bb"
+      }
+    ],
+    "author": "",
+    "title": "ALCYON — Programme",
+    "t0": "2026-03-02",
+    "unit": "mois",
+    "layout_gap": 30,
+    "link_mode": "courbe",
+    "prop_width": true,
+    "time_grid": true,
+    "time_grid_intensity": 1,
+    "hours_per_month": 135,
+    "hours_per_day": 8,
+    "hourly_rate": 136,
+    "groups": {
+      "Management": "#5D6D7E",
+      "Ingénierie système": "#2E86C1",
+      "Exploitation": "#16A085"
+    },
+    "new_task_mode": "libre",
+    "new_task_group": "",
+    "autosave": true,
+    "deliv_margin": {
+      "j": 5,
+      "sem": 1,
+      "mois": 1
+    },
+    "deliv_concurrency": 5
+  },
+  "graph": {
+    "last_node_id": 24,
+    "last_link_id": 21,
+    "nodes": [
+      {
+        "id": 1,
+        "type": "pert/milestone",
+        "pos": [
+          60,
+          318
+        ],
+        "size": [
+          186.576171875,
+          105
+        ],
+        "flags": {},
+        "order": 0,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              1
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mlowyts0-52ynr3",
+          "label": "Notification du marché",
+          "due_date": "",
+          "due_mode": "offset",
+          "due_offset": -0.25,
+          "tag": "DOTD",
+          "notes": "Jalon d'ENTRÉE daté AVANT T0 : la tâche qui le suit démarre avant T0 sans être « anticipée ».",
+          "deliverables": [
+            {
+              "ref": "MKT-01",
+              "name": "Acte d'engagement signé",
+              "scope": "CLIENT"
+            }
+          ]
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 2,
+        "type": "pert/activity",
+        "pos": [
+          90,
+          512
+        ],
+        "size": {
+          "0": 140,
+          "1": 158
+        },
+        "flags": {},
+        "order": 7,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 1,
+            "pos": [
+              0,
+              94
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              114
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              2,
+              3,
+              6,
+              8
+            ],
+            "pos": [
+              140,
+              94
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mlowyts0-9mjzdm",
+          "label": "Lancement et organisation du programme",
+          "duration": 0.5,
+          "etp": 2,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Hélène Marchand",
+          "macro_task": "Pilotage",
+          "group": "Management",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#5D6D7E"
+        },
+        "color": "#5D6D7E",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 3,
+        "type": "pert/activity",
+        "pos": [
+          150,
+          900
+        ],
+        "size": {
+          "0": 140,
+          "1": 158
+        },
+        "flags": {},
+        "order": 10,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 2,
+            "pos": [
+              0,
+              94
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              114
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              10
+            ],
+            "pos": [
+              140,
+              94
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mlowyts0-3zzb2b",
+          "label": "Plan de management du programme",
+          "duration": 0.75,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Bastien Roy",
+          "macro_task": "Pilotage",
+          "group": "Management",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#5D6D7E"
+        },
+        "color": "#5D6D7E",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 4,
+        "type": "pert/activity",
+        "pos": [
+          150,
+          706
+        ],
+        "size": {
+          "0": 140,
+          "1": 158
+        },
+        "flags": {},
+        "order": 11,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 3,
+            "pos": [
+              0,
+              94
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              114
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              4
+            ],
+            "pos": [
+              140,
+              94
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mlowyts0-bzfip4",
+          "label": "Analyse fonctionnelle du besoin",
+          "duration": 1,
+          "etp": 2,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Inès Fabre",
+          "macro_task": "Ingénierie système",
+          "group": "Ingénierie système",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#2E86C1"
+        },
+        "color": "#2E86C1",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 5,
+        "type": "pert/activity",
+        "pos": [
+          240,
+          1482
+        ],
+        "size": {
+          "0": 140,
+          "1": 140
+        },
+        "flags": {},
+        "order": 14,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 4,
+            "pos": [
+              0,
+              76
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              96
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              5
+            ],
+            "pos": [
+              140,
+              76
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mlowyts0-nnepfz",
+          "label": "Spécification système",
+          "duration": 1.25,
+          "etp": 2.5,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Inès Fabre",
+          "macro_task": "Ingénierie système",
+          "group": "Ingénierie système",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#2E86C1"
+        },
+        "color": "#2E86C1",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 6,
+        "type": "pert/milestone",
+        "pos": [
+          345,
+          318
+        ],
+        "size": {
+          "0": 226.642578125,
+          "1": 120
+        },
+        "flags": {},
+        "order": 15,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 5
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              9
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mlowyts0-z4uim5",
+          "label": "Spécification système validée",
+          "due_date": "",
+          "due_mode": "offset",
+          "due_offset": 3,
+          "tag": "ING",
+          "notes": "Cible en T0 + 3 mois chez son porteur.",
+          "deliverables": [
+            {
+              "ref": "SYS-01",
+              "name": "Spécification technique de besoin",
+              "scope": "CLIENT"
+            },
+            {
+              "ref": "SYS-02",
+              "name": "Matrice de conformité",
+              "scope": "INTERNE"
+            }
+          ],
+          "shared": {
+            "owner": "p-mlowyts0-igehg5",
+            "owner_title": "ALCYON — Programme"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 7,
+        "type": "pert/activity",
+        "pos": [
+          150,
+          1094
+        ],
+        "size": {
+          "0": 140,
+          "1": 140
+        },
+        "flags": {},
+        "order": 12,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 6,
+            "pos": [
+              0,
+              76
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              96
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              11
+            ],
+            "pos": [
+              140,
+              76
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mlowyts0-ljid1y",
+          "label": "Plan d'assurance qualité",
+          "duration": 0.5,
+          "etp": 0.5,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Bastien Roy",
+          "macro_task": "Pilotage",
+          "group": "Management",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#5D6D7E"
+        },
+        "color": "#5D6D7E",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 8,
+        "type": "pert/milestone",
+        "pos": [
+          765,
+          318
+        ],
+        "size": [
+          300,
+          106
+        ],
+        "flags": {},
+        "order": 1,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              7
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mlowyts0-upibix",
+          "label": "Autorisation d'occupation du domaine maritime",
+          "due_date": "",
+          "due_mode": "offset",
+          "due_offset": 11.5,
+          "tag": "ING",
+          "notes": "Délivrée par l'autorité maritime (fictive) : jalon d'entrée externe.",
+          "deliverables": []
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 9,
+        "type": "pert/activity",
+        "pos": [
+          795,
+          900
+        ],
+        "size": {
+          "0": 140,
+          "1": 140
+        },
+        "flags": {},
+        "order": 8,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 7,
+            "pos": [
+              0,
+              76
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              96
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              19
+            ],
+            "pos": [
+              140,
+              76
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mlowyts0-ods1y5",
+          "label": "Dossier de sécurité maritime",
+          "duration": 1,
+          "etp": 0.5,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Rémi Collin",
+          "macro_task": "Mise en service",
+          "group": "Exploitation",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#16A085"
+        },
+        "color": "#16A085",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 10,
+        "type": "pert/activity",
+        "pos": [
+          150,
+          1288
+        ],
+        "size": {
+          "0": 140,
+          "1": 140
+        },
+        "flags": {},
+        "order": 13,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 8,
+            "pos": [
+              0,
+              76
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              96
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": null,
+            "pos": [
+              140,
+              76
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mlowyts0-cln1to",
+          "label": "Communication et site du programme",
+          "duration": 1.5,
+          "etp": 0.3,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Bastien Roy",
+          "macro_task": "",
+          "group": "Management",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#5D6D7E"
+        },
+        "color": "#5D6D7E",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 11,
+        "type": "pert/activity",
+        "pos": [
+          375,
+          900
+        ],
+        "size": {
+          "0": 140,
+          "1": 164
+        },
+        "flags": {},
+        "order": 16,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 9,
+            "pos": [
+              0,
+              76
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 10,
+            "pos": [
+              0,
+              96
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 11,
+            "pos": [
+              0,
+              116
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              136
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              12
+            ],
+            "pos": [
+              140,
+              76
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mlowyts0-5lytqa",
+          "label": "Dossiers de revue RCP",
+          "duration": 0.5,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Bastien Roy",
+          "macro_task": "Revues",
+          "group": "Management",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#5D6D7E"
+        },
+        "color": "#5D6D7E",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 12,
+        "type": "pert/milestone",
+        "pos": [
+          435,
+          512
+        ],
+        "size": {
+          "0": 285.27734375,
+          "1": 120
+        },
+        "flags": {},
+        "order": 17,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 12
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              13
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mlowyts0-3fe9f0",
+          "label": "Revue de conception préliminaire (RCP)",
+          "due_date": "",
+          "due_mode": "offset",
+          "due_offset": 3.75,
+          "tag": "COTD",
+          "notes": "",
+          "deliverables": [
+            {
+              "ref": "RCP-01",
+              "name": "Dossier de conception préliminaire",
+              "scope": "CLIENT"
+            },
+            {
+              "ref": "RCP-02",
+              "name": "Plan de développement",
+              "scope": "CLIENT"
+            }
+          ],
+          "shared": {
+            "owner": "p-mlowyts0-igehg5",
+            "owner_title": "ALCYON — Programme"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 13,
+        "type": "pert/activity",
+        "pos": [
+          465,
+          1094
+        ],
+        "size": {
+          "0": 140,
+          "1": 140
+        },
+        "flags": {},
+        "order": 18,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 13,
+            "pos": [
+              0,
+              76
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              96
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              14
+            ],
+            "pos": [
+              140,
+              76
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mlowyts0-ms69vx",
+          "label": "Dossiers de revue RCD",
+          "duration": 0.5,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Bastien Roy",
+          "macro_task": "Revues",
+          "group": "Management",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#5D6D7E"
+        },
+        "color": "#5D6D7E",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 14,
+        "type": "pert/milestone",
+        "pos": [
+          525,
+          706
+        ],
+        "size": {
+          "0": 265.935546875,
+          "1": 120
+        },
+        "flags": {},
+        "order": 19,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 14
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              16
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mlowyts0-i3psnj",
+          "label": "Revue de conception détaillée (RCD)",
+          "due_date": "",
+          "due_mode": "offset",
+          "due_offset": 7.5,
+          "tag": "DOTD",
+          "notes": "",
+          "deliverables": [
+            {
+              "ref": "RCD-01",
+              "name": "Dossier de conception détaillée",
+              "scope": "CLIENT"
+            },
+            {
+              "ref": "RCD-02",
+              "name": "Plan de qualification",
+              "scope": "CLIENT"
+            },
+            {
+              "ref": "RCD-03",
+              "name": "Analyse de sûreté de fonctionnement",
+              "scope": "PARTENAIRE"
+            }
+          ],
+          "shared": {
+            "owner": "p-mlowyts0-igehg5",
+            "owner_title": "ALCYON — Programme"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 15,
+        "type": "pert/milestone",
+        "pos": [
+          75,
+          124
+        ],
+        "size": [
+          203.9375,
+          120
+        ],
+        "flags": {},
+        "order": 2,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": null
+          }
+        ],
+        "properties": {
+          "uid": "j-mlowyts0-uhtz8o",
+          "label": "Bouée qualifiée en bassin",
+          "due_date": "",
+          "due_mode": "offset",
+          "due_offset": 15,
+          "tag": "COTD",
+          "notes": "",
+          "deliverables": [
+            {
+              "ref": "QUA-01",
+              "name": "Rapport de qualification en bassin",
+              "scope": "CLIENT"
+            }
+          ],
+          "shared": {
+            "owner": "p-mlowyts0-igehg5",
+            "owner_title": "ALCYON — Programme"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 16,
+        "type": "pert/milestone",
+        "pos": [
+          1020,
+          512
+        ],
+        "size": [
+          169.466796875,
+          105
+        ],
+        "flags": {},
+        "order": 3,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              15
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mlowyts0-og2ce5",
+          "label": "Mise à l'eau sur site",
+          "due_date": "",
+          "due_mode": "offset",
+          "due_offset": 15.75,
+          "tag": "DOTD",
+          "notes": "",
+          "deliverables": [],
+          "shared": {
+            "owner": "p-mlowyts0-igehg5",
+            "owner_title": "ALCYON — Programme"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 17,
+        "type": "pert/activity",
+        "pos": [
+          1050,
+          900
+        ],
+        "size": {
+          "0": 140,
+          "1": 140
+        },
+        "flags": {},
+        "order": 9,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 15,
+            "pos": [
+              0,
+              76
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              96
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              17
+            ],
+            "pos": [
+              140,
+              76
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mlowyts0-k8jalx",
+          "label": "Formation des exploitants",
+          "duration": 0.75,
+          "etp": 1.5,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Rémi Collin",
+          "macro_task": "Mise en service",
+          "group": "Exploitation",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#16A085"
+        },
+        "color": "#16A085",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 18,
+        "type": "pert/activity",
+        "pos": [
+          555,
+          900
+        ],
+        "size": {
+          "0": 140,
+          "1": 158
+        },
+        "flags": {},
+        "order": 20,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 16,
+            "pos": [
+              0,
+              94
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              114
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              18
+            ],
+            "pos": [
+              140,
+              94
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mlowyts0-gggcf5",
+          "label": "Rédaction du manuel d'exploitation",
+          "duration": 1,
+          "etp": 1,
+          "charge_mode": "heures",
+          "charge_hours": 320,
+          "responsible": "Rémi Collin",
+          "macro_task": "Mise en service",
+          "group": "Exploitation",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#16A085"
+        },
+        "color": "#16A085",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 19,
+        "type": "pert/milestone",
+        "pos": [
+          1365,
+          900
+        ],
+        "size": {
+          "0": 230.6328125,
+          "1": 120
+        },
+        "flags": {},
+        "order": 21,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 17
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 18
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 19
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              20
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mlowyts0-s5j7tk",
+          "label": "Mise en service opérationnelle",
+          "due_date": "",
+          "due_mode": "offset",
+          "due_offset": 17.75,
+          "tag": "DOTD",
+          "notes": "",
+          "deliverables": [
+            {
+              "ref": "MES-01",
+              "name": "Procès-verbal de mise en service",
+              "scope": "CLIENT"
+            },
+            {
+              "ref": "MES-02",
+              "name": "Manuel d'exploitation",
+              "scope": "CLIENT"
+            },
+            {
+              "ref": "MES-03",
+              "name": "Dossier de fin de programme",
+              "scope": "INTERNE"
+            }
+          ],
+          "shared": {
+            "owner": "p-mlowyts0-igehg5",
+            "owner_title": "ALCYON — Programme"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 20,
+        "type": "pert/activity",
+        "pos": [
+          1395,
+          1094
+        ],
+        "size": {
+          "0": 140,
+          "1": 140
+        },
+        "flags": {},
+        "order": 22,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 20,
+            "pos": [
+              0,
+              76
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              96
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              21
+            ],
+            "pos": [
+              140,
+              76
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mlowyts0-z0pzyv",
+          "label": "Clôture administrative",
+          "duration": 0.5,
+          "etp": 0.5,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Hélène Marchand",
+          "macro_task": "Pilotage",
+          "group": "Management",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#5D6D7E"
+        },
+        "color": "#5D6D7E",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 21,
+        "type": "pert/milestone",
+        "pos": [
+          1455,
+          124
+        ],
+        "size": {
+          "0": 160,
+          "1": 55
+        },
+        "flags": {},
+        "order": 23,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 21
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": null
+          }
+        ],
+        "properties": {
+          "uid": "j-mlowyts0-j0fkj6",
+          "label": "Programme clos",
+          "due_date": "",
+          "due_mode": "",
+          "due_offset": null,
+          "tag": "",
+          "notes": "",
+          "deliverables": []
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 22,
+        "type": "pert/label",
+        "pos": [
+          60,
+          168
+        ],
+        "size": [
+          557.79296875,
+          74
+        ],
+        "flags": {},
+        "order": 4,
+        "mode": 0,
+        "properties": {
+          "uid": "l-mlowyts0-kupkd2",
+          "text": "PROGRAMME ALCYON\nBouée océanographique autonome — planning du pilote",
+          "font_size": 20,
+          "text_align": "center",
+          "bold": true,
+          "text_color": "#ffffff",
+          "bg_color": "#1F3A5F",
+          "manual_size": false
+        },
+        "bgcolor": "#1a1a2e"
+      },
+      {
+        "id": 23,
+        "type": "pert/label",
+        "pos": [
+          435,
+          642
+        ],
+        "size": [
+          369.072265625,
+          52
+        ],
+        "flags": {},
+        "order": 5,
+        "mode": 0,
+        "properties": {
+          "uid": "l-mlowyts0-a0jee2",
+          "text": "Les cinq jalons clients sont publiés AVANT toute synchronisation :\nles lots s'y abonnent dès leur premier planning.",
+          "font_size": 12,
+          "text_align": "left",
+          "bold": false,
+          "text_color": "#7D6608",
+          "bg_color": "#FCF3CF",
+          "manual_size": false
+        },
+        "bgcolor": "#1a1a2e"
+      },
+      {
+        "id": 24,
+        "type": "pert/risk",
+        "pos": [
+          -840,
+          60
+        ],
+        "size": [
+          120,
+          34
+        ],
+        "flags": {},
+        "order": 6,
+        "mode": 0,
+        "properties": {
+          "uid": "r-mlowyts0-ontgax",
+          "label": "Retard de versement des financements",
+          "start_offset": 0,
+          "covers": [
+            "a-mlowyts0-9mjzdm",
+            "a-mlowyts0-bzfip4"
+          ],
+          "color": "#c0392b"
+        }
+      }
+    ],
+    "links": [
+      [
+        1,
+        1,
+        0,
+        2,
+        0,
+        "pert_flow"
+      ],
+      [
+        2,
+        2,
+        0,
+        3,
+        0,
+        "pert_flow"
+      ],
+      [
+        3,
+        2,
+        0,
+        4,
+        0,
+        "pert_flow"
+      ],
+      [
+        4,
+        4,
+        0,
+        5,
+        0,
+        "pert_flow"
+      ],
+      [
+        5,
+        5,
+        0,
+        6,
+        0,
+        "pert_flow"
+      ],
+      [
+        6,
+        2,
+        0,
+        7,
+        0,
+        "pert_flow"
+      ],
+      [
+        7,
+        8,
+        0,
+        9,
+        0,
+        "pert_flow"
+      ],
+      [
+        8,
+        2,
+        0,
+        10,
+        0,
+        "pert_flow"
+      ],
+      [
+        9,
+        6,
+        0,
+        11,
+        0,
+        "pert_flow"
+      ],
+      [
+        10,
+        3,
+        0,
+        11,
+        1,
+        "pert_flow"
+      ],
+      [
+        11,
+        7,
+        0,
+        11,
+        2,
+        "pert_flow"
+      ],
+      [
+        12,
+        11,
+        0,
+        12,
+        0,
+        "pert_flow"
+      ],
+      [
+        13,
+        12,
+        0,
+        13,
+        0,
+        "pert_flow"
+      ],
+      [
+        14,
+        13,
+        0,
+        14,
+        0,
+        "pert_flow"
+      ],
+      [
+        15,
+        16,
+        0,
+        17,
+        0,
+        "pert_flow"
+      ],
+      [
+        16,
+        14,
+        0,
+        18,
+        0,
+        "pert_flow"
+      ],
+      [
+        17,
+        17,
+        0,
+        19,
+        0,
+        "pert_flow"
+      ],
+      [
+        18,
+        18,
+        0,
+        19,
+        1,
+        "pert_flow"
+      ],
+      [
+        19,
+        9,
+        0,
+        19,
+        2,
+        "pert_flow"
+      ],
+      [
+        20,
+        19,
+        0,
+        20,
+        0,
+        "pert_flow"
+      ],
+      [
+        21,
+        20,
+        0,
+        21,
+        0,
+        "pert_flow"
+      ]
+    ],
+    "groups": [],
+    "config": {},
+    "extra": {},
+    "version": 0.4
+  }
+}
