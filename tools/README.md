@@ -72,6 +72,20 @@ un clone nu, sans rien préparer.
 > un serveur d'impression et le chemin complet des classeurs liés (`docProps/`,
 > `xl/externalLinks/`, `xl/comments*`, `printerSettings`).
 
+### Projet de référence ALCYON (`exemples/projet-reference/`)
+
+Un programme fictif complet (pilote + six lots, révisions, abonnements, revue close et revue en
+cours, copie défectueuse) qui exerce toutes les fonctions et les subtilités du moteur, pour une
+comparaison « dos à dos » avec une autre implémentation. Récit, état et valeurs attendues :
+`exemples/projet-reference/LISEZMOI.md`. Il n'entre pas dans `npm test`.
+
+- `node projet-reference.js` le **fabrique par l'application** (données et récit dans
+  `projet-reference-donnees.js`). Horloge et hasard figés : deux exécutions donnent des fichiers
+  identiques à l'octet — un écart après une évolution du code est donc un vrai changement de
+  format ou de calcul.
+- `node projet-reference-controle.js` rouvre chaque planning, relève son état et déclenche chaque
+  export (code 1 au premier échec).
+
 ---
 
 ## 4. Vérifier le bundle livré

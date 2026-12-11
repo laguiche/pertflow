@@ -1,0 +1,1433 @@
+{
+  "version": "1.0",
+  "meta": {
+    "lot_id": "p-mmm1qn40-ceb644",
+    "revision": 1,
+    "history": [
+      {
+        "rev": 1,
+        "saved_at": "2026-03-11T14:00",
+        "saved_by": "Sofia Almeida",
+        "comment": "Premier planning énergie",
+        "fingerprint": "096acb42d67636"
+      }
+    ],
+    "author": "",
+    "title": "ALCYON — Énergie",
+    "t0": "2026-03-02",
+    "unit": "j",
+    "layout_gap": 30,
+    "link_mode": "droit",
+    "prop_width": true,
+    "time_grid": false,
+    "time_grid_intensity": 1,
+    "hours_per_month": 135,
+    "hours_per_day": 8,
+    "hourly_rate": 136,
+    "groups": {
+      "Solaire": "#D4AC0D",
+      "Stockage": "#CA6F1E",
+      "Distribution": "#AF601A"
+    },
+    "new_task_mode": "libre",
+    "new_task_group": "",
+    "autosave": true,
+    "deliv_margin": {
+      "j": 5,
+      "sem": 1,
+      "mois": 1
+    },
+    "deliv_concurrency": 5
+  },
+  "graph": {
+    "last_node_id": 19,
+    "last_link_id": 21,
+    "nodes": [
+      {
+        "id": 1,
+        "type": "pert/milestone",
+        "pos": [
+          3660,
+          312
+        ],
+        "size": [
+          226.642578125,
+          120
+        ],
+        "flags": {},
+        "order": 0,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              1
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mlowyts0-z4uim5",
+          "label": "Spécification système validée",
+          "due_date": "2026-05-25",
+          "due_mode": "date",
+          "due_offset": 60,
+          "tag": "ING",
+          "notes": "Cible en T0 + X (60 j ouvrés) chez son porteur.",
+          "deliverables": [
+            {
+              "ref": "SYS-01",
+              "name": "Spécification technique de besoin",
+              "scope": "CLIENT"
+            },
+            {
+              "ref": "SYS-02",
+              "name": "Matrice de conformité",
+              "scope": "INTERNE"
+            }
+          ],
+          "shared": {
+            "owner": "p-mlowyts0-igehg5",
+            "owner_title": "ALCYON — Programme",
+            "rev": 1,
+            "forecast": "2026-05-11",
+            "forecast_from": "ALCYON — Programme rév. 1",
+            "read_at": "2026-03-11T14:00"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 2,
+        "type": "pert/milestone",
+        "pos": [
+          8100,
+          312
+        ],
+        "size": [
+          204.0341796875,
+          120
+        ],
+        "flags": {},
+        "order": 1,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              5
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mmiyaao0-6qetig",
+          "label": "Plans de structure figés",
+          "due_date": "2026-09-04",
+          "due_mode": "date",
+          "due_offset": null,
+          "tag": "ING",
+          "notes": "",
+          "deliverables": [
+            {
+              "ref": "STR-01",
+              "name": "Plans d'ensemble coque et flotteur",
+              "scope": "PARTENAIRE"
+            },
+            {
+              "ref": "STR-02",
+              "name": "Note de calcul de stabilité",
+              "scope": "CLIENT"
+            }
+          ],
+          "shared": {
+            "owner": "p-mmiyaao0-6kmllx",
+            "owner_title": "ALCYON — Structure",
+            "rev": 1,
+            "forecast": "2026-08-26",
+            "forecast_from": "ALCYON — Structure rév. 1",
+            "read_at": "2026-03-11T14:00"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 3,
+        "type": "pert/activity",
+        "pos": [
+          3690,
+          500
+        ],
+        "size": {
+          "0": 600,
+          "1": 122
+        },
+        "flags": {},
+        "order": 4,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 1,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              2,
+              3,
+              16
+            ],
+            "pos": [
+              600,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmm1qn40-x2ujlp",
+          "label": "Bilan énergétique",
+          "duration": 10,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Sofia Almeida",
+          "macro_task": "Architecture énergie",
+          "group": "Distribution",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#AF601A"
+        },
+        "color": "#AF601A",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 4,
+        "type": "pert/activity",
+        "pos": [
+          4320,
+          500
+        ],
+        "size": {
+          "0": 480,
+          "1": 122
+        },
+        "flags": {},
+        "order": 5,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 2,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              6
+            ],
+            "pos": [
+              480,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmm1qn40-xz006z",
+          "label": "Choix des panneaux solaires",
+          "duration": 8,
+          "etp": 0.5,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Tom Garnier",
+          "macro_task": "Architecture énergie",
+          "group": "Solaire",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#D4AC0D"
+        },
+        "color": "#D4AC0D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 5,
+        "type": "pert/activity",
+        "pos": [
+          4320,
+          688
+        ],
+        "size": {
+          "0": 1200,
+          "1": 122
+        },
+        "flags": {},
+        "order": 6,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 3,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              4,
+              7,
+              21
+            ],
+            "pos": [
+              1200,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmm1qn40-jgfcv9",
+          "label": "Conception du pack batteries",
+          "duration": 20,
+          "etp": 1.5,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Sofia Almeida",
+          "macro_task": "Architecture énergie",
+          "group": "Stockage",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#CA6F1E"
+        },
+        "color": "#CA6F1E",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 6,
+        "type": "pert/activity",
+        "pos": [
+          5550,
+          500
+        ],
+        "size": {
+          "0": 140,
+          "1": 158
+        },
+        "flags": {},
+        "order": 9,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 4,
+            "pos": [
+              0,
+              94
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              114
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              8
+            ],
+            "pos": [
+              140,
+              94
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmm1qn40-v6q5vz",
+          "label": "Notification de commande des cellules",
+          "duration": 0,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Sofia Almeida",
+          "macro_task": "Stockage",
+          "group": "Stockage",
+          "notes": "Durée NULLE, volontairement : signalée par l'onglet Analyse.",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#CA6F1E"
+        },
+        "color": "#CA6F1E",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 7,
+        "type": "pert/milestone",
+        "pos": [
+          8460,
+          312
+        ],
+        "size": [
+          263.94921875,
+          70
+        ],
+        "flags": {},
+        "order": 2,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              9
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mmm1qn40-faonwa",
+          "label": "Cellules lithium livrées (fournisseur)",
+          "due_date": "2026-09-14",
+          "due_mode": "date",
+          "due_offset": null,
+          "tag": "",
+          "notes": "Jalon d'ENTRÉE daté APRÈS T0 : contrainte externe qui retient l'assemblage.",
+          "deliverables": []
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 8,
+        "type": "pert/activity",
+        "pos": [
+          8190,
+          500
+        ],
+        "size": {
+          "0": 720,
+          "1": 126
+        },
+        "flags": {},
+        "order": 8,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 5,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 6,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              98
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              12,
+              19
+            ],
+            "pos": [
+              720,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmm1qn40-zigckx",
+          "label": "Intégration mécanique des panneaux",
+          "duration": 12,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Tom Garnier",
+          "macro_task": "Intégration énergie",
+          "group": "Solaire",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#D4AC0D"
+        },
+        "color": "#D4AC0D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 9,
+        "type": "pert/activity",
+        "pos": [
+          5550,
+          688
+        ],
+        "size": {
+          "0": 1800,
+          "1": 122
+        },
+        "flags": {},
+        "order": 10,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 7,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              11
+            ],
+            "pos": [
+              1800,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmm1qn40-zewajq",
+          "label": "Carte de gestion d'énergie",
+          "duration": 30,
+          "etp": 1,
+          "charge_mode": "heures",
+          "charge_hours": 600,
+          "responsible": "Tom Garnier",
+          "macro_task": "Intégration énergie",
+          "group": "Distribution",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#AF601A"
+        },
+        "color": "#AF601A",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 10,
+        "type": "pert/activity",
+        "pos": [
+          8580,
+          876
+        ],
+        "size": {
+          "0": 600,
+          "1": 126
+        },
+        "flags": {},
+        "order": 13,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 8,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 9,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              98
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              10
+            ],
+            "pos": [
+              600,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmm1qn40-4tu9bw",
+          "label": "Assemblage du pack batteries",
+          "duration": 10,
+          "etp": 2,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Sofia Almeida",
+          "macro_task": "Stockage",
+          "group": "Stockage",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#CA6F1E"
+        },
+        "color": "#CA6F1E",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 11,
+        "type": "pert/activity",
+        "pos": [
+          9210,
+          876
+        ],
+        "size": {
+          "0": 1200,
+          "1": 122
+        },
+        "flags": {},
+        "order": 16,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 10,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              13
+            ],
+            "pos": [
+              1200,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmm1qn40-bjevze",
+          "label": "Essais de cyclage des batteries",
+          "duration": 20,
+          "etp": 0.5,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Sofia Almeida",
+          "macro_task": "Stockage",
+          "group": "Stockage",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#CA6F1E"
+        },
+        "color": "#CA6F1E",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 12,
+        "type": "pert/activity",
+        "pos": [
+          8940,
+          500
+        ],
+        "size": {
+          "0": 900,
+          "1": 126
+        },
+        "flags": {},
+        "order": 14,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 11,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 12,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              98
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              20
+            ],
+            "pos": [
+              900,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmm1qn40-y2sqm1",
+          "label": "Câblage et distribution",
+          "duration": 15,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Tom Garnier",
+          "macro_task": "Intégration énergie",
+          "group": "Distribution",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#AF601A"
+        },
+        "color": "#AF601A",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 13,
+        "type": "pert/milestone",
+        "pos": [
+          10440,
+          124
+        ],
+        "size": {
+          "0": 211.970703125,
+          "1": 120
+        },
+        "flags": {},
+        "order": 18,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 13
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 14
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 15
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": null
+          }
+        ],
+        "properties": {
+          "uid": "j-mmm1qn40-dquzy5",
+          "label": "Sous-système énergie livré",
+          "due_date": "2026-12-18",
+          "due_mode": "date",
+          "due_offset": null,
+          "tag": "COTD",
+          "notes": "",
+          "deliverables": [
+            {
+              "ref": "ENE-01",
+              "name": "Pack batteries qualifié",
+              "scope": "INTERNE"
+            },
+            {
+              "ref": "ENE-02",
+              "name": "Rapport d'essais de cyclage",
+              "scope": "CLIENT"
+            }
+          ],
+          "shared": {
+            "owner": "p-mmm1qn40-ceb644",
+            "owner_title": "ALCYON — Énergie"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 14,
+        "type": "pert/activity",
+        "pos": [
+          4320,
+          312
+        ],
+        "size": {
+          "0": 600,
+          "1": 122
+        },
+        "flags": {},
+        "order": 7,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 16,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              17
+            ],
+            "pos": [
+              600,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmm1qn40-5nf0br",
+          "label": "Étude d'une éolienne d'appoint",
+          "duration": 10,
+          "etp": 0.5,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Tom Garnier",
+          "macro_task": "Production d'appoint",
+          "group": "Solaire",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#D4AC0D"
+        },
+        "color": "#D4AC0D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 15,
+        "type": "pert/activity",
+        "pos": [
+          4950,
+          312
+        ],
+        "size": {
+          "0": 1500,
+          "1": 122
+        },
+        "flags": {},
+        "order": 12,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 17,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              18
+            ],
+            "pos": [
+              1500,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmm1qn40-z07mbw",
+          "label": "Commande de l'éolienne",
+          "duration": 25,
+          "etp": 0.1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Tom Garnier",
+          "macro_task": "Production d'appoint",
+          "group": "Solaire",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#D4AC0D"
+        },
+        "color": "#D4AC0D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 16,
+        "type": "pert/activity",
+        "pos": [
+          8940,
+          312
+        ],
+        "size": {
+          "0": 360,
+          "1": 126
+        },
+        "flags": {},
+        "order": 15,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 18,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 19,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              98
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              15
+            ],
+            "pos": [
+              360,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmm1qn40-zsdc3n",
+          "label": "Intégration de l'éolienne sur le mât",
+          "duration": 6,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Tom Garnier",
+          "macro_task": "Production d'appoint",
+          "group": "Solaire",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#D4AC0D"
+        },
+        "color": "#D4AC0D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 17,
+        "type": "pert/activity",
+        "pos": [
+          9870,
+          500
+        ],
+        "size": {
+          "0": 480,
+          "1": 122
+        },
+        "flags": {},
+        "order": 17,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 20,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              14
+            ],
+            "pos": [
+              480,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmm1qn40-5zhrza",
+          "label": "Protection contre la foudre",
+          "duration": 8,
+          "etp": 0.5,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Tom Garnier",
+          "macro_task": "Intégration énergie",
+          "group": "Distribution",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#AF601A"
+        },
+        "color": "#AF601A",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 18,
+        "type": "pert/activity",
+        "pos": [
+          5550,
+          876
+        ],
+        "size": {
+          "0": 600,
+          "1": 122
+        },
+        "flags": {},
+        "order": 11,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 21,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": null,
+            "pos": [
+              600,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmm1qn40-e7sz1x",
+          "label": "Étude thermique du caisson",
+          "duration": 10,
+          "etp": 0.5,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Sofia Almeida",
+          "macro_task": "Architecture énergie",
+          "group": "Stockage",
+          "notes": "Fin de chaîne SANS jalon, volontairement (onglet Analyse).",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#CA6F1E"
+        },
+        "color": "#CA6F1E",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 19,
+        "type": "pert/risk",
+        "pos": [
+          -2100,
+          60
+        ],
+        "size": [
+          10200,
+          34
+        ],
+        "flags": {},
+        "order": 3,
+        "mode": 0,
+        "properties": {
+          "uid": "r-mmm1qn40-5zik2g",
+          "label": "Pénurie de cellules lithium",
+          "start_offset": 0,
+          "covers": [
+            "a-mmm1qn40-4tu9bw",
+            "a-mmm1qn40-bjevze"
+          ],
+          "color": "#e67e22"
+        }
+      }
+    ],
+    "links": [
+      [
+        1,
+        1,
+        0,
+        3,
+        0,
+        "pert_flow"
+      ],
+      [
+        2,
+        3,
+        0,
+        4,
+        0,
+        "pert_flow"
+      ],
+      [
+        3,
+        3,
+        0,
+        5,
+        0,
+        "pert_flow"
+      ],
+      [
+        4,
+        5,
+        0,
+        6,
+        0,
+        "pert_flow"
+      ],
+      [
+        5,
+        2,
+        0,
+        8,
+        0,
+        "pert_flow"
+      ],
+      [
+        6,
+        4,
+        0,
+        8,
+        1,
+        "pert_flow"
+      ],
+      [
+        7,
+        5,
+        0,
+        9,
+        0,
+        "pert_flow"
+      ],
+      [
+        8,
+        6,
+        0,
+        10,
+        0,
+        "pert_flow"
+      ],
+      [
+        9,
+        7,
+        0,
+        10,
+        1,
+        "pert_flow"
+      ],
+      [
+        10,
+        10,
+        0,
+        11,
+        0,
+        "pert_flow"
+      ],
+      [
+        11,
+        9,
+        0,
+        12,
+        0,
+        "pert_flow"
+      ],
+      [
+        12,
+        8,
+        0,
+        12,
+        1,
+        "pert_flow"
+      ],
+      [
+        13,
+        11,
+        0,
+        13,
+        0,
+        "pert_flow"
+      ],
+      [
+        14,
+        17,
+        0,
+        13,
+        1,
+        "pert_flow"
+      ],
+      [
+        15,
+        16,
+        0,
+        13,
+        2,
+        "pert_flow"
+      ],
+      [
+        16,
+        3,
+        0,
+        14,
+        0,
+        "pert_flow"
+      ],
+      [
+        17,
+        14,
+        0,
+        15,
+        0,
+        "pert_flow"
+      ],
+      [
+        18,
+        15,
+        0,
+        16,
+        0,
+        "pert_flow"
+      ],
+      [
+        19,
+        8,
+        0,
+        16,
+        1,
+        "pert_flow"
+      ],
+      [
+        20,
+        12,
+        0,
+        17,
+        0,
+        "pert_flow"
+      ],
+      [
+        21,
+        5,
+        0,
+        18,
+        0,
+        "pert_flow"
+      ]
+    ],
+    "groups": [],
+    "config": {},
+    "extra": {},
+    "version": 0.4
+  }
+}

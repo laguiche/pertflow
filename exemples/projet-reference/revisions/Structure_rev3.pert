@@ -1,0 +1,1951 @@
+{
+  "version": "1.0",
+  "meta": {
+    "lot_id": "p-mmiyaao0-6kmllx",
+    "revision": 3,
+    "history": [
+      {
+        "rev": 1,
+        "saved_at": "2026-03-09T10:00",
+        "saved_by": "Erwan Kerdraon",
+        "comment": "Premier planning de la structure",
+        "fingerprint": "04ad439a2fd3b8"
+      },
+      {
+        "rev": 2,
+        "saved_at": "2026-06-22T17:00",
+        "saved_by": "Erwan Kerdraon",
+        "comment": "Calculs de stabilité : plus partagés (jalon interne)",
+        "fingerprint": "1d54510095ebec"
+      },
+      {
+        "rev": 3,
+        "saved_at": "2026-10-20T09:15",
+        "saved_by": "Erwan Kerdraon",
+        "comment": "Revue COPIL n°3 appliquée",
+        "fingerprint": "198c413eed7796"
+      }
+    ],
+    "author": "",
+    "title": "ALCYON — Structure",
+    "t0": "2026-03-02",
+    "unit": "j",
+    "layout_gap": 30,
+    "link_mode": "coude",
+    "prop_width": true,
+    "time_grid": false,
+    "time_grid_intensity": 1,
+    "hours_per_month": 135,
+    "hours_per_day": 8,
+    "hourly_rate": 136,
+    "groups": {
+      "Coque": "#1F618D",
+      "Flotteur": "#2874A6",
+      "Ancrage": "#7D3C98"
+    },
+    "new_task_mode": "libre",
+    "new_task_group": "",
+    "autosave": true,
+    "deliv_margin": {
+      "j": 5,
+      "sem": 1,
+      "mois": 1
+    },
+    "deliv_concurrency": 5,
+    "review": {
+      "draft": null,
+      "journal": [],
+      "applied": [
+        "rv-mv9hl6o0-kbz0"
+      ]
+    }
+  },
+  "graph": {
+    "last_node_id": 27,
+    "last_link_id": 27,
+    "nodes": [
+      {
+        "id": 1,
+        "type": "pert/milestone",
+        "pos": [
+          3660,
+          294
+        ],
+        "size": [
+          226.642578125,
+          120
+        ],
+        "flags": {},
+        "order": 0,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              1
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mlowyts0-z4uim5",
+          "label": "Spécification système validée",
+          "due_date": "2026-05-25",
+          "due_mode": "date",
+          "due_offset": 60,
+          "tag": "ING",
+          "notes": "Cible en T0 + X (60 j ouvrés) chez son porteur.",
+          "deliverables": [
+            {
+              "ref": "SYS-01",
+              "name": "Spécification technique de besoin",
+              "scope": "CLIENT"
+            },
+            {
+              "ref": "SYS-02",
+              "name": "Matrice de conformité",
+              "scope": "INTERNE"
+            }
+          ],
+          "shared": {
+            "owner": "p-mlowyts0-igehg5",
+            "owner_title": "ALCYON — Programme",
+            "rev": 3,
+            "forecast": "2026-05-28",
+            "forecast_from": "ALCYON — Programme rév. 3",
+            "read_at": "2026-10-20T09:15"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 2,
+        "type": "pert/activity",
+        "pos": [
+          3690,
+          464
+        ],
+        "size": [
+          1200,
+          122
+        ],
+        "flags": {},
+        "order": 4,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 1,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              2,
+              3,
+              18
+            ],
+            "pos": [
+              1200,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-j83jv2",
+          "label": "Études hydrodynamiques",
+          "duration": 20,
+          "etp": 1.5,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Erwan Kerdraon",
+          "macro_task": "Conception structure",
+          "group": "Coque",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#1F618D"
+        },
+        "color": "#1F618D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 3,
+        "type": "pert/activity",
+        "pos": [
+          4920,
+          294
+        ],
+        "size": [
+          1500,
+          122
+        ],
+        "flags": {},
+        "order": 5,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 2,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              4,
+              22,
+              23
+            ],
+            "pos": [
+              1500,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-ez2swx",
+          "label": "Conception de la coque",
+          "duration": 25,
+          "etp": 2,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Erwan Kerdraon",
+          "macro_task": "Conception structure",
+          "group": "Coque",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#1F618D"
+        },
+        "color": "#1F618D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 4,
+        "type": "pert/activity",
+        "pos": [
+          4920,
+          634
+        ],
+        "size": [
+          1200,
+          122
+        ],
+        "flags": {},
+        "order": 6,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 3,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              5
+            ],
+            "pos": [
+              1200,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-e7m2wc",
+          "label": "Conception du flotteur",
+          "duration": 20,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Nadia Belkacem",
+          "macro_task": "Conception structure",
+          "group": "Flotteur",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#2874A6"
+        },
+        "color": "#2874A6",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 5,
+        "type": "pert/activity",
+        "pos": [
+          6450,
+          294
+        ],
+        "size": [
+          600,
+          126
+        ],
+        "flags": {},
+        "order": 10,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 4,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 5,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              98
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              6
+            ],
+            "pos": [
+              600,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-hy7tqm",
+          "label": "Calculs de stabilité",
+          "duration": 10,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Nadia Belkacem",
+          "macro_task": "Conception structure",
+          "group": "Coque",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#1F618D"
+        },
+        "color": "#1F618D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 6,
+        "type": "pert/milestone",
+        "pos": [
+          7080,
+          294
+        ],
+        "size": [
+          209.29296875,
+          90
+        ],
+        "flags": {},
+        "order": 12,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 6
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              7
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mmiyaao0-lslea5",
+          "label": "Calculs de stabilité validés",
+          "due_date": "2026-08-14",
+          "due_mode": "date",
+          "due_offset": null,
+          "tag": "ING",
+          "notes": "",
+          "deliverables": [],
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 7,
+        "type": "pert/activity",
+        "pos": [
+          7110,
+          634
+        ],
+        "size": [
+          720,
+          122
+        ],
+        "flags": {},
+        "order": 14,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 7,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              8
+            ],
+            "pos": [
+              720,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-cg9fx3",
+          "label": "Plans de la coque et du flotteur",
+          "duration": 12,
+          "etp": 2,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Erwan Kerdraon",
+          "macro_task": "Conception structure",
+          "group": "Coque",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#1F618D"
+        },
+        "color": "#1F618D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 8,
+        "type": "pert/milestone",
+        "pos": [
+          7860,
+          634
+        ],
+        "size": [
+          192.60546875,
+          120
+        ],
+        "flags": {},
+        "order": 16,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 8
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              9,
+              25
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mmiyaao0-6qetig",
+          "label": "Plans de structure figés",
+          "due_date": "2026-09-04",
+          "due_mode": "date",
+          "due_offset": null,
+          "tag": "ING",
+          "notes": "",
+          "deliverables": [
+            {
+              "ref": "STR-01",
+              "name": "Plans d'ensemble coque et flotteur",
+              "scope": "PARTENAIRE"
+            },
+            {
+              "ref": "STR-02",
+              "name": "Note de calcul de stabilité",
+              "scope": "CLIENT"
+            }
+          ],
+          "shared": {
+            "owner": "p-mmiyaao0-6kmllx",
+            "owner_title": "ALCYON — Structure"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 9,
+        "type": "pert/activity",
+        "pos": [
+          7890,
+          804
+        ],
+        "size": [
+          900,
+          122
+        ],
+        "flags": {},
+        "order": 17,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 9,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              10
+            ],
+            "pos": [
+              900,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-vooyvu",
+          "label": "Consultation des chantiers navals",
+          "duration": 15,
+          "etp": 0.5,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Erwan Kerdraon",
+          "macro_task": "Fabrication",
+          "group": "Coque",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#1F618D"
+        },
+        "color": "#1F618D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 10,
+        "type": "pert/activity",
+        "pos": [
+          8820,
+          804
+        ],
+        "size": [
+          1800,
+          122
+        ],
+        "flags": {},
+        "order": 19,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 10,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              11,
+              12
+            ],
+            "pos": [
+              1800,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-341qc8",
+          "label": "Approvisionnement acier inox",
+          "duration": 30,
+          "etp": 0.2,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Nadia Belkacem",
+          "macro_task": "Fabrication",
+          "group": "Coque",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#1F618D"
+        },
+        "color": "#1F618D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 11,
+        "type": "pert/activity",
+        "pos": [
+          10650,
+          804
+        ],
+        "size": [
+          2700,
+          122
+        ],
+        "flags": {},
+        "order": 21,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 11,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              13
+            ],
+            "pos": [
+              2700,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-tz3joe",
+          "label": "Fabrication de la coque",
+          "duration": 45,
+          "etp": 1,
+          "charge_mode": "heures",
+          "charge_hours": 2400,
+          "responsible": "Chantier naval (sous-traitant)",
+          "macro_task": "Fabrication",
+          "group": "Coque",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#1F618D"
+        },
+        "color": "#1F618D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 12,
+        "type": "pert/activity",
+        "pos": [
+          10650,
+          294
+        ],
+        "size": [
+          2100,
+          122
+        ],
+        "flags": {},
+        "order": 22,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 12,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              14
+            ],
+            "pos": [
+              2100,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-f4badb",
+          "label": "Fabrication du flotteur",
+          "duration": 35,
+          "etp": 1,
+          "charge_mode": "heures",
+          "charge_hours": 1300,
+          "responsible": "Chantier naval (sous-traitant)",
+          "macro_task": "Fabrication",
+          "group": "Flotteur",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#2874A6"
+        },
+        "color": "#2874A6",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 13,
+        "type": "pert/activity",
+        "pos": [
+          13380,
+          804
+        ],
+        "size": [
+          600,
+          126
+        ],
+        "flags": {},
+        "order": 23,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 13,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 14,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              98
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              15
+            ],
+            "pos": [
+              600,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-0ahhil",
+          "label": "Traitement anticorrosion",
+          "duration": 10,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Chantier naval (sous-traitant)",
+          "macro_task": "Fabrication",
+          "group": "Coque",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#1F618D"
+        },
+        "color": "#1F618D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 14,
+        "type": "pert/activity",
+        "pos": [
+          14010,
+          804
+        ],
+        "size": [
+          150,
+          140
+        ],
+        "flags": {},
+        "order": 24,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 15,
+            "pos": [
+              0,
+              76
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              96
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              26
+            ],
+            "pos": [
+              150,
+              76
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-tkulgq",
+          "label": "Contrôle dimensionnel",
+          "duration": 2.5,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Nadia Belkacem",
+          "macro_task": "Fabrication",
+          "group": "Coque",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#1F618D"
+        },
+        "color": "#1F618D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 15,
+        "type": "pert/milestone",
+        "pos": [
+          14400,
+          124
+        ],
+        "size": [
+          226.126953125,
+          120
+        ],
+        "flags": {},
+        "order": 26,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 16
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 17
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": null
+          }
+        ],
+        "properties": {
+          "uid": "j-mmiyaao0-bdi81m",
+          "label": "Structure livrée à l'intégration",
+          "due_date": "",
+          "due_mode": "offset",
+          "due_offset": 240,
+          "tag": "COTD",
+          "notes": "Engagement en T0 + X chez son porteur : la revue le décide en T0 + X.",
+          "deliverables": [
+            {
+              "ref": "STR-03",
+              "name": "Coque et flotteur assemblés",
+              "scope": "INTERNE"
+            },
+            {
+              "ref": "STR-04",
+              "name": "PV de contrôle dimensionnel",
+              "scope": "CLIENT"
+            }
+          ],
+          "shared": {
+            "owner": "p-mmiyaao0-6kmllx",
+            "owner_title": "ALCYON — Structure"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 16,
+        "type": "pert/activity",
+        "pos": [
+          4920,
+          464
+        ],
+        "size": [
+          900,
+          122
+        ],
+        "flags": {},
+        "order": 7,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 18,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              19
+            ],
+            "pos": [
+              900,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-cjtwj6",
+          "label": "Étude d'ancrage (houle centennale)",
+          "duration": 15,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Lucas Morvan",
+          "macro_task": "Ancrage",
+          "group": "Ancrage",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#7D3C98"
+        },
+        "color": "#7D3C98",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 17,
+        "type": "pert/activity",
+        "pos": [
+          5850,
+          464
+        ],
+        "size": [
+          600,
+          122
+        ],
+        "flags": {},
+        "order": 11,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 19,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              20
+            ],
+            "pos": [
+              600,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-7alpaa",
+          "label": "Dimensionnement de la ligne de mouillage",
+          "duration": 10,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Lucas Morvan",
+          "macro_task": "Ancrage",
+          "group": "Ancrage",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#7D3C98"
+        },
+        "color": "#7D3C98",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 18,
+        "type": "pert/activity",
+        "pos": [
+          6480,
+          464
+        ],
+        "size": [
+          2400,
+          122
+        ],
+        "flags": {},
+        "order": 13,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 20,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              21
+            ],
+            "pos": [
+              2400,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-0t8sdm",
+          "label": "Approvisionnement chaîne et corps-mort",
+          "duration": 40,
+          "etp": 0.2,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Lucas Morvan",
+          "macro_task": "Ancrage",
+          "group": "Ancrage",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#7D3C98"
+        },
+        "color": "#7D3C98",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 19,
+        "type": "pert/milestone",
+        "pos": [
+          8910,
+          124
+        ],
+        "size": [
+          217.923828125,
+          85
+        ],
+        "flags": {},
+        "order": 15,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 21
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": null
+          }
+        ],
+        "properties": {
+          "uid": "j-mmiyaao0-e2lq2g",
+          "label": "Ancrage disponible sur quai",
+          "due_date": "2027-03-26",
+          "due_mode": "date",
+          "due_offset": null,
+          "tag": "",
+          "notes": "",
+          "deliverables": [],
+          "shared": {
+            "owner": "p-mmiyaao0-6kmllx",
+            "owner_title": "ALCYON — Structure"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 20,
+        "type": "pert/activity",
+        "pos": [
+          6450,
+          634
+        ],
+        "size": [
+          600,
+          122
+        ],
+        "flags": {},
+        "order": 8,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 22,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              24
+            ],
+            "pos": [
+              600,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-1tw3lp",
+          "label": "Conception du puits instrument",
+          "duration": 10,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Nadia Belkacem",
+          "macro_task": "Conception structure",
+          "group": "Coque",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#1F618D"
+        },
+        "color": "#1F618D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 21,
+        "type": "pert/activity",
+        "pos": [
+          6450,
+          804
+        ],
+        "size": [
+          480,
+          122
+        ],
+        "flags": {},
+        "order": 9,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 23,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": null,
+            "pos": [
+              480,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-crj2fl",
+          "label": "Conception des passe-coques et presse-étoupes",
+          "duration": 8,
+          "etp": 0.5,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Nadia Belkacem",
+          "macro_task": "Conception structure",
+          "group": "Coque",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#1F618D"
+        },
+        "color": "#1F618D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 22,
+        "type": "pert/activity",
+        "pos": [
+          7890,
+          294
+        ],
+        "size": [
+          900,
+          126
+        ],
+        "flags": {},
+        "order": 18,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 24,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 25,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              98
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              27
+            ],
+            "pos": [
+              900,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-uxskjn",
+          "label": "Fabrication du puits instrument",
+          "duration": 15,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Atelier mécanique",
+          "macro_task": "Fabrication",
+          "group": "Coque",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#1F618D"
+        },
+        "color": "#1F618D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 23,
+        "type": "pert/activity",
+        "pos": [
+          14190,
+          804
+        ],
+        "size": [
+          180,
+          122
+        ],
+        "flags": {},
+        "order": 25,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 26,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              16
+            ],
+            "pos": [
+              180,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-p8ykho",
+          "label": "Peinture antifouling",
+          "duration": 3,
+          "etp": 2,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Chantier naval (sous-traitant)",
+          "macro_task": "Fabrication",
+          "group": "Coque",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#1F618D"
+        },
+        "color": "#1F618D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 24,
+        "type": "pert/activity",
+        "pos": [
+          8820,
+          294
+        ],
+        "size": [
+          240,
+          140
+        ],
+        "flags": {},
+        "order": 20,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 27,
+            "pos": [
+              0,
+              76
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              96
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              17
+            ],
+            "pos": [
+              240,
+              76
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-l6fv70",
+          "label": "Marquage et feu de signalisation maritime",
+          "duration": 4,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Lucas Morvan",
+          "macro_task": "Fabrication",
+          "group": "Flotteur",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#2874A6"
+        },
+        "color": "#2874A6",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 25,
+        "type": "pert/activity",
+        "pos": [
+          60,
+          974
+        ],
+        "size": [
+          300,
+          122
+        ],
+        "flags": {},
+        "order": 1,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              58
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": null,
+            "pos": [
+              300,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mmiyaao0-gznau9",
+          "label": "Veille normative (société de classification)",
+          "duration": 5,
+          "etp": 0.5,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Nadia Belkacem",
+          "macro_task": "",
+          "group": "Coque",
+          "notes": "Tâche ISOLÉE, volontairement : elle apparaît dans l'onglet Analyse.",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#1F618D"
+        },
+        "color": "#1F618D",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 26,
+        "type": "pert/label",
+        "pos": [
+          7890,
+          914
+        ],
+        "size": [
+          231.458984375,
+          52
+        ],
+        "flags": {},
+        "order": 2,
+        "mode": 0,
+        "properties": {
+          "uid": "l-mmiyaao0-frjkka",
+          "text": "Hypothèse : le chantier naval est retenu\nà l'issue de la consultation (S29).",
+          "font_size": 12,
+          "text_align": "left",
+          "bold": false,
+          "text_color": "#784212",
+          "bg_color": "#FDEBD0",
+          "manual_size": false
+        },
+        "bgcolor": "#1a1a2e"
+      },
+      {
+        "id": 27,
+        "type": "pert/risk",
+        "pos": [
+          -7830,
+          60
+        ],
+        "size": [
+          13020,
+          34
+        ],
+        "flags": {},
+        "order": 3,
+        "mode": 0,
+        "properties": {
+          "uid": "r-mmiyaao0-6247u5",
+          "label": "Hausse du prix de l'acier inox",
+          "start_offset": 0,
+          "covers": [
+            "a-mmiyaao0-341qc8",
+            "a-mmiyaao0-tz3joe"
+          ],
+          "color": "#cb4335"
+        }
+      }
+    ],
+    "links": [
+      [
+        1,
+        1,
+        0,
+        2,
+        0,
+        "pert_flow"
+      ],
+      [
+        2,
+        2,
+        0,
+        3,
+        0,
+        "pert_flow"
+      ],
+      [
+        3,
+        2,
+        0,
+        4,
+        0,
+        "pert_flow"
+      ],
+      [
+        4,
+        3,
+        0,
+        5,
+        0,
+        "pert_flow"
+      ],
+      [
+        5,
+        4,
+        0,
+        5,
+        1,
+        "pert_flow"
+      ],
+      [
+        6,
+        5,
+        0,
+        6,
+        0,
+        "pert_flow"
+      ],
+      [
+        7,
+        6,
+        0,
+        7,
+        0,
+        "pert_flow"
+      ],
+      [
+        8,
+        7,
+        0,
+        8,
+        0,
+        "pert_flow"
+      ],
+      [
+        9,
+        8,
+        0,
+        9,
+        0,
+        "pert_flow"
+      ],
+      [
+        10,
+        9,
+        0,
+        10,
+        0,
+        "pert_flow"
+      ],
+      [
+        11,
+        10,
+        0,
+        11,
+        0,
+        "pert_flow"
+      ],
+      [
+        12,
+        10,
+        0,
+        12,
+        0,
+        "pert_flow"
+      ],
+      [
+        13,
+        11,
+        0,
+        13,
+        0,
+        "pert_flow"
+      ],
+      [
+        14,
+        12,
+        0,
+        13,
+        1,
+        "pert_flow"
+      ],
+      [
+        15,
+        13,
+        0,
+        14,
+        0,
+        "pert_flow"
+      ],
+      [
+        16,
+        23,
+        0,
+        15,
+        0,
+        "pert_flow"
+      ],
+      [
+        17,
+        24,
+        0,
+        15,
+        1,
+        "pert_flow"
+      ],
+      [
+        18,
+        2,
+        0,
+        16,
+        0,
+        "pert_flow"
+      ],
+      [
+        19,
+        16,
+        0,
+        17,
+        0,
+        "pert_flow"
+      ],
+      [
+        20,
+        17,
+        0,
+        18,
+        0,
+        "pert_flow"
+      ],
+      [
+        21,
+        18,
+        0,
+        19,
+        0,
+        "pert_flow"
+      ],
+      [
+        22,
+        3,
+        0,
+        20,
+        0,
+        "pert_flow"
+      ],
+      [
+        23,
+        3,
+        0,
+        21,
+        0,
+        "pert_flow"
+      ],
+      [
+        24,
+        20,
+        0,
+        22,
+        0,
+        "pert_flow"
+      ],
+      [
+        25,
+        8,
+        0,
+        22,
+        1,
+        "pert_flow"
+      ],
+      [
+        26,
+        14,
+        0,
+        23,
+        0,
+        "pert_flow"
+      ],
+      [
+        27,
+        22,
+        0,
+        24,
+        0,
+        "pert_flow"
+      ]
+    ],
+    "groups": [],
+    "config": {},
+    "extra": {},
+    "version": 0.4
+  }
+}

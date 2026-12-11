@@ -1,0 +1,2328 @@
+{
+  "version": "1.0",
+  "meta": {
+    "lot_id": "p-mnpthuo0-dxfdzx",
+    "revision": 3,
+    "history": [
+      {
+        "rev": 1,
+        "saved_at": "2026-04-08T11:00",
+        "saved_by": "Antoine Dubreuil",
+        "comment": "Premier planning logiciel",
+        "fingerprint": "1f4f9743f2071f"
+      },
+      {
+        "rev": 2,
+        "saved_at": "2026-09-16T10:30",
+        "saved_by": "Antoine Dubreuil",
+        "comment": "Version de mer ; abonnement énergie détaché",
+        "fingerprint": "0cb50bf02aee72"
+      },
+      {
+        "rev": 3,
+        "saved_at": "2026-12-08T10:00",
+        "saved_by": "Antoine Dubreuil",
+        "comment": "Abonnements mis à jour ; avancement au 11/12",
+        "fingerprint": "0e03508449cc5d"
+      }
+    ],
+    "author": "",
+    "title": "ALCYON — Logiciel",
+    "t0": "2026-04-06",
+    "unit": "j",
+    "layout_gap": 30,
+    "link_mode": "courbe",
+    "prop_width": true,
+    "time_grid": false,
+    "time_grid_intensity": 1,
+    "hours_per_month": 135,
+    "hours_per_day": 8,
+    "hourly_rate": 136,
+    "groups": {
+      "Embarqué": "#6C3483",
+      "Télétransmission": "#A93226",
+      "Plateforme données": "#884EA0"
+    },
+    "new_task_mode": "libre",
+    "new_task_group": "",
+    "autosave": true,
+    "deliv_margin": {
+      "j": 5,
+      "sem": 1,
+      "mois": 1
+    },
+    "deliv_concurrency": 5
+  },
+  "graph": {
+    "last_node_id": 29,
+    "last_link_id": 41,
+    "nodes": [
+      {
+        "id": 1,
+        "type": "pert/milestone",
+        "pos": [
+          2160,
+          360
+        ],
+        "size": [
+          226.642578125,
+          120
+        ],
+        "flags": {},
+        "order": 0,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              1
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mlowyts0-z4uim5",
+          "label": "Spécification système validée",
+          "due_date": "2026-05-25",
+          "due_mode": "date",
+          "due_offset": 60,
+          "tag": "ING",
+          "notes": "Cible en T0 + X (60 j ouvrés) chez son porteur.",
+          "deliverables": [
+            {
+              "ref": "SYS-01",
+              "name": "Spécification technique de besoin",
+              "scope": "CLIENT"
+            },
+            {
+              "ref": "SYS-02",
+              "name": "Matrice de conformité",
+              "scope": "INTERNE"
+            }
+          ],
+          "shared": {
+            "owner": "p-mlowyts0-igehg5",
+            "owner_title": "ALCYON — Programme",
+            "rev": 2,
+            "forecast": "2026-05-11",
+            "forecast_from": "ALCYON — Programme rév. 1",
+            "read_at": "2026-11-12T09:00"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 2,
+        "type": "pert/milestone",
+        "pos": [
+          5100,
+          1304
+        ],
+        "size": [
+          235.1376953125,
+          120
+        ],
+        "flags": {},
+        "order": 1,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              3,
+              5,
+              7,
+              9,
+              11,
+              13
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mmn6gow0-mx6x36",
+          "label": "Interfaces capteurs figées",
+          "due_date": "2026-07-31",
+          "due_mode": "date",
+          "due_offset": null,
+          "tag": "ING",
+          "notes": "Point de passage (prédécesseur ET successeur) dont la cible borne la date au plus tard.",
+          "deliverables": [
+            {
+              "ref": "INS-01",
+              "name": "Document de définition des interfaces",
+              "scope": "PARTENAIRE"
+            }
+          ],
+          "shared": {
+            "owner": "p-mmn6gow0-xdrxc0",
+            "owner_title": "ALCYON — Instrumentation",
+            "rev": 2,
+            "forecast": "2026-08-10",
+            "forecast_from": "ALCYON — Instrumentation rév. 2",
+            "read_at": "2026-11-12T09:00"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 3,
+        "type": "pert/activity",
+        "pos": [
+          2190,
+          596
+        ],
+        "size": [
+          900,
+          122
+        ],
+        "flags": {},
+        "order": 5,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 1,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              20,
+              22,
+              23,
+              24
+            ],
+            "pos": [
+              900,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mnpthuo0-joogkz",
+          "label": "Architecture logicielle",
+          "duration": 15,
+          "etp": 2,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Antoine Dubreuil",
+          "macro_task": "Logiciel embarqué",
+          "group": "Embarqué",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#6C3483"
+        },
+        "color": "#6C3483",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 4,
+        "type": "pert/activity",
+        "pos": [
+          5160,
+          1540
+        ],
+        "size": [
+          720,
+          126
+        ],
+        "flags": {},
+        "order": 8,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 2,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 3,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              98
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              14
+            ],
+            "pos": [
+              720,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mnpthuo0-kerpog",
+          "label": "Pilote de la sonde CTD",
+          "duration": 12,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Lina Chevalier",
+          "macro_task": "Logiciel embarqué",
+          "group": "Embarqué",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#6C3483"
+        },
+        "color": "#6C3483",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 5,
+        "type": "pert/activity",
+        "pos": [
+          5160,
+          1776
+        ],
+        "size": [
+          900,
+          126
+        ],
+        "flags": {},
+        "order": 9,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 4,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 5,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              98
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              15
+            ],
+            "pos": [
+              900,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mnpthuo0-ozqm64",
+          "label": "Pilote du courantomètre ADCP",
+          "duration": 15,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Lina Chevalier",
+          "macro_task": "Logiciel embarqué",
+          "group": "Embarqué",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#6C3483"
+        },
+        "color": "#6C3483",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 6,
+        "type": "pert/activity",
+        "pos": [
+          5160,
+          2012
+        ],
+        "size": [
+          480,
+          126
+        ],
+        "flags": {},
+        "order": 10,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 6,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 7,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              98
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              16
+            ],
+            "pos": [
+              480,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mnpthuo0-by1env",
+          "label": "Pilote de la station météo",
+          "duration": 8,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Lina Chevalier",
+          "macro_task": "Logiciel embarqué",
+          "group": "Embarqué",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#6C3483"
+        },
+        "color": "#6C3483",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 7,
+        "type": "pert/activity",
+        "pos": [
+          5160,
+          2248
+        ],
+        "size": [
+          300,
+          126
+        ],
+        "flags": {},
+        "order": 11,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 8,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 9,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              98
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              17
+            ],
+            "pos": [
+              300,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mnpthuo0-8y9olh",
+          "label": "Pilote du récepteur GNSS",
+          "duration": 5,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Lina Chevalier",
+          "macro_task": "Logiciel embarqué",
+          "group": "Embarqué",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#6C3483"
+        },
+        "color": "#6C3483",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 8,
+        "type": "pert/activity",
+        "pos": [
+          5160,
+          2484
+        ],
+        "size": [
+          1080,
+          126
+        ],
+        "flags": {},
+        "order": 12,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 10,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 11,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              98
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              18
+            ],
+            "pos": [
+              1080,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mnpthuo0-48ngko",
+          "label": "Pilote des capteurs biogéochimiques",
+          "duration": 18,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Lina Chevalier",
+          "macro_task": "Logiciel embarqué",
+          "group": "Embarqué",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#6C3483"
+        },
+        "color": "#6C3483",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 9,
+        "type": "pert/activity",
+        "pos": [
+          5160,
+          2720
+        ],
+        "size": [
+          360,
+          126
+        ],
+        "flags": {},
+        "order": 13,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 12,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 13,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              98
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              19
+            ],
+            "pos": [
+              360,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mnpthuo0-wo5zfc",
+          "label": "Pilote du transpondeur AIS",
+          "duration": 6,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Lina Chevalier",
+          "macro_task": "Logiciel embarqué",
+          "group": "Embarqué",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#6C3483"
+        },
+        "color": "#6C3483",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 10,
+        "type": "pert/activity",
+        "pos": [
+          6270,
+          2484
+        ],
+        "size": [
+          600,
+          206
+        ],
+        "flags": {},
+        "order": 19,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 14,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 15,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 16,
+            "pos": [
+              0,
+              98
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 17,
+            "pos": [
+              0,
+              118
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 18,
+            "pos": [
+              0,
+              138
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 19,
+            "pos": [
+              0,
+              158
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              178
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              21
+            ],
+            "pos": [
+              600,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mnpthuo0-9fitgb",
+          "label": "Tests unitaires des pilotes",
+          "duration": 10,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Lina Chevalier",
+          "macro_task": "Logiciel embarqué",
+          "group": "Embarqué",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#6C3483"
+        },
+        "color": "#6C3483",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 11,
+        "type": "pert/activity",
+        "pos": [
+          3120,
+          596
+        ],
+        "size": [
+          1200,
+          122
+        ],
+        "flags": {},
+        "order": 14,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 20,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              35
+            ],
+            "pos": [
+              1200,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mnpthuo0-u4h7mj",
+          "label": "Gestion d'énergie embarquée",
+          "duration": 20,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Lina Chevalier",
+          "macro_task": "Logiciel embarqué",
+          "group": "Embarqué",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#6C3483"
+        },
+        "color": "#6C3483",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 12,
+        "type": "pert/activity",
+        "pos": [
+          6900,
+          2484
+        ],
+        "size": [
+          1500,
+          122
+        ],
+        "flags": {},
+        "order": 23,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 21,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              34
+            ],
+            "pos": [
+              1500,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mnpthuo0-59m7ws",
+          "label": "Ordonnanceur de mesures",
+          "duration": 25,
+          "etp": 1.5,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Antoine Dubreuil",
+          "macro_task": "Logiciel embarqué",
+          "group": "Embarqué",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#6C3483"
+        },
+        "color": "#6C3483",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 13,
+        "type": "pert/activity",
+        "pos": [
+          3120,
+          832
+        ],
+        "size": [
+          2100,
+          122
+        ],
+        "flags": {},
+        "order": 15,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 22,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              36
+            ],
+            "pos": [
+              2100,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mnpthuo0-xdt9o4",
+          "label": "Protocole de télétransmission satellite",
+          "duration": 35,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Yanis Lefort",
+          "macro_task": "Télétransmission",
+          "group": "Télétransmission",
+          "notes": "",
+          "anticipated": false,
+          "progress": "EN_COURS",
+          "color": "#A93226"
+        },
+        "color": "#A93226",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 14,
+        "type": "pert/activity",
+        "pos": [
+          3120,
+          1068
+        ],
+        "size": [
+          1200,
+          122
+        ],
+        "flags": {},
+        "order": 16,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 23,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              37
+            ],
+            "pos": [
+              1200,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mnpthuo0-c1fhxd",
+          "label": "Liaison radio côtière",
+          "duration": 20,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Yanis Lefort",
+          "macro_task": "Télétransmission",
+          "group": "Télétransmission",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#A93226"
+        },
+        "color": "#A93226",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 15,
+        "type": "pert/activity",
+        "pos": [
+          3120,
+          360
+        ],
+        "size": [
+          1800,
+          122
+        ],
+        "flags": {},
+        "order": 17,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 24,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              25,
+              26,
+              28
+            ],
+            "pos": [
+              1800,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mnpthuo0-xyn4ti",
+          "label": "Base de données des mesures",
+          "duration": 30,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Margaux Petit",
+          "macro_task": "Plateforme données",
+          "group": "Plateforme données",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#884EA0"
+        },
+        "color": "#884EA0",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 16,
+        "type": "pert/activity",
+        "pos": [
+          4950,
+          360
+        ],
+        "size": [
+          2400,
+          122
+        ],
+        "flags": {},
+        "order": 20,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 25,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              30
+            ],
+            "pos": [
+              2400,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mnpthuo0-43dnae",
+          "label": "Portail de diffusion des données",
+          "duration": 40,
+          "etp": 1,
+          "charge_mode": "heures",
+          "charge_hours": 520,
+          "responsible": "Margaux Petit",
+          "macro_task": "Plateforme données",
+          "group": "Plateforme données",
+          "notes": "",
+          "anticipated": false,
+          "progress": "EN_COURS",
+          "color": "#884EA0"
+        },
+        "color": "#884EA0",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 17,
+        "type": "pert/activity",
+        "pos": [
+          4950,
+          596
+        ],
+        "size": [
+          1200,
+          122
+        ],
+        "flags": {},
+        "order": 21,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 26,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              27,
+              29
+            ],
+            "pos": [
+              1200,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mnpthuo0-83l7fm",
+          "label": "API d'accès aux mesures",
+          "duration": 20,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Margaux Petit",
+          "macro_task": "Plateforme données",
+          "group": "Plateforme données",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#884EA0"
+        },
+        "color": "#884EA0",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 18,
+        "type": "pert/activity",
+        "pos": [
+          6180,
+          596
+        ],
+        "size": [
+          900,
+          122
+        ],
+        "flags": {},
+        "order": 24,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 27,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              31
+            ],
+            "pos": [
+              900,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mnpthuo0-iat3zl",
+          "label": "Tableaux de bord de surveillance",
+          "duration": 15,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Margaux Petit",
+          "macro_task": "Plateforme données",
+          "group": "Plateforme données",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#884EA0"
+        },
+        "color": "#884EA0",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 19,
+        "type": "pert/activity",
+        "pos": [
+          4950,
+          1068
+        ],
+        "size": [
+          600,
+          122
+        ],
+        "flags": {},
+        "order": 22,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 28,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              32
+            ],
+            "pos": [
+              600,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mnpthuo0-ejvd3i",
+          "label": "Archivage long terme des mesures",
+          "duration": 10,
+          "etp": 0.5,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Margaux Petit",
+          "macro_task": "Plateforme données",
+          "group": "Plateforme données",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#884EA0"
+        },
+        "color": "#884EA0",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 20,
+        "type": "pert/activity",
+        "pos": [
+          6180,
+          1068
+        ],
+        "size": [
+          720,
+          122
+        ],
+        "flags": {},
+        "order": 25,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 29,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              33
+            ],
+            "pos": [
+              720,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mnpthuo0-k9mxz4",
+          "label": "Sécurité et authentification du portail",
+          "duration": 12,
+          "etp": 0.5,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Yanis Lefort",
+          "macro_task": "Plateforme données",
+          "group": "Plateforme données",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#884EA0"
+        },
+        "color": "#884EA0",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 21,
+        "type": "pert/milestone",
+        "pos": [
+          7410,
+          124
+        ],
+        "size": [
+          203.92578125,
+          106
+        ],
+        "flags": {},
+        "order": 27,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 30
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 31
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 32
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 33
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": null
+          }
+        ],
+        "properties": {
+          "uid": "j-mnpthuo0-mwlie3",
+          "label": "Portail de données ouvert",
+          "due_date": "",
+          "due_mode": "",
+          "due_offset": null,
+          "tag": "",
+          "notes": "Jalon NON partagé mais affiché dans la vue stratégique (case cochée).",
+          "deliverables": [],
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 22,
+        "type": "pert/activity",
+        "pos": [
+          8430,
+          2484
+        ],
+        "size": [
+          900,
+          166
+        ],
+        "flags": {},
+        "order": 26,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 34,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 35,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 36,
+            "pos": [
+              0,
+              98
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 37,
+            "pos": [
+              0,
+              118
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              138
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              38
+            ],
+            "pos": [
+              900,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mnpthuo0-9g1uf4",
+          "label": "Intégration logicielle",
+          "duration": 15,
+          "etp": 2,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Antoine Dubreuil",
+          "macro_task": "Logiciel embarqué",
+          "group": "Embarqué",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#6C3483"
+        },
+        "color": "#6C3483",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 23,
+        "type": "pert/milestone",
+        "pos": [
+          9360,
+          124
+        ],
+        "size": [
+          208.619140625,
+          120
+        ],
+        "flags": {},
+        "order": 28,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 38
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": null
+          }
+        ],
+        "properties": {
+          "uid": "j-mnpthuo0-8dr8za",
+          "label": "Logiciel embarqué V1 livré",
+          "due_date": "2026-12-04",
+          "due_mode": "date",
+          "due_offset": null,
+          "tag": "COTD",
+          "notes": "",
+          "deliverables": [
+            {
+              "ref": "LOG-01",
+              "name": "Logiciel embarqué V1 (binaire et sources)",
+              "scope": "INTERNE"
+            },
+            {
+              "ref": "LOG-02",
+              "name": "Dossier de tests unitaires",
+              "scope": "CLIENT"
+            }
+          ],
+          "shared": {
+            "owner": "p-mnpthuo0-dxfdzx",
+            "owner_title": "ALCYON — Logiciel"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 24,
+        "type": "pert/risk",
+        "pos": [
+          -1080,
+          60
+        ],
+        "size": [
+          9540,
+          34
+        ],
+        "flags": {},
+        "order": 2,
+        "mode": 0,
+        "properties": {
+          "uid": "r-mnpthuo0-2jkxlq",
+          "label": "Disponibilité de la constellation satellite",
+          "start_offset": 0,
+          "covers": [
+            "a-mnpthuo0-xdt9o4"
+          ],
+          "color": "#2471a3"
+        }
+      },
+      {
+        "id": 25,
+        "type": "pert/milestone",
+        "pos": [
+          16800,
+          3428
+        ],
+        "size": [
+          197.29296875,
+          120
+        ],
+        "flags": {},
+        "order": 3,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              39
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mtsbkv40-kyt4cx",
+          "label": "Fin des essais en bassin",
+          "due_date": "2027-04-30",
+          "due_mode": "date",
+          "due_offset": null,
+          "tag": "ING",
+          "notes": "",
+          "deliverables": [
+            {
+              "ref": "ESS-01",
+              "name": "Rapport d'essais en bassin",
+              "scope": "CLIENT"
+            }
+          ],
+          "shared": {
+            "owner": "p-mtsbkv40-26y7jg",
+            "owner_title": "ALCYON — Essais",
+            "rev": 3,
+            "forecast": "2027-05-10",
+            "forecast_from": "ALCYON — Essais rév. 3",
+            "read_at": "2026-11-12T09:00"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 26,
+        "type": "pert/milestone",
+        "pos": [
+          11100,
+          2956
+        ],
+        "size": [
+          292.63671875,
+          105
+        ],
+        "flags": {},
+        "order": 4,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              41
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mu3ubf40-1nzp9y",
+          "label": "Pack batteries disponible (repère interne)",
+          "due_date": "2026-12-18",
+          "due_mode": "date",
+          "due_offset": null,
+          "tag": "COTD",
+          "notes": "",
+          "deliverables": [
+            {
+              "ref": "ENE-01",
+              "name": "Pack batteries qualifié",
+              "scope": "INTERNE"
+            },
+            {
+              "ref": "ENE-02",
+              "name": "Rapport d'essais de cyclage",
+              "scope": "CLIENT"
+            }
+          ],
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 27,
+        "type": "pert/activity",
+        "pos": [
+          16830,
+          3664
+        ],
+        "size": [
+          720,
+          122
+        ],
+        "flags": {},
+        "order": 6,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 39,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              40
+            ],
+            "pos": [
+              720,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mu3ubf40-deq8cf",
+          "label": "Correctifs après les essais en bassin",
+          "duration": 12,
+          "etp": 1.5,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Antoine Dubreuil",
+          "macro_task": "Logiciel embarqué",
+          "group": "Embarqué",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#4A90D9"
+        },
+        "color": "#4A90D9",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 28,
+        "type": "pert/milestone",
+        "pos": [
+          17580,
+          124
+        ],
+        "size": [
+          244.630859375,
+          105
+        ],
+        "flags": {},
+        "order": 18,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 40
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": null
+          }
+        ],
+        "properties": {
+          "uid": "j-mu3ubf40-crvt94",
+          "label": "Logiciel V2 (version de mer) livré",
+          "due_date": "2027-05-19",
+          "due_mode": "date",
+          "due_offset": null,
+          "tag": "COTD",
+          "notes": "",
+          "deliverables": [],
+          "shared": {
+            "owner": "p-mnpthuo0-dxfdzx",
+            "owner_title": "ALCYON — Logiciel"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 29,
+        "type": "pert/activity",
+        "pos": [
+          11130,
+          3192
+        ],
+        "size": [
+          300,
+          122
+        ],
+        "flags": {},
+        "order": 7,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 41,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": null,
+            "pos": [
+              300,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mu3ubf40-d84s0b",
+          "label": "Essais de consommation sur pack réel",
+          "duration": 5,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Lina Chevalier",
+          "macro_task": "Logiciel embarqué",
+          "group": "Embarqué",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#4A90D9"
+        },
+        "color": "#4A90D9",
+        "bgcolor": "#ffffff"
+      }
+    ],
+    "links": [
+      [
+        1,
+        1,
+        0,
+        3,
+        0,
+        "pert_flow"
+      ],
+      [
+        2,
+        3,
+        0,
+        4,
+        0,
+        "pert_flow"
+      ],
+      [
+        3,
+        2,
+        0,
+        4,
+        1,
+        "pert_flow"
+      ],
+      [
+        4,
+        3,
+        0,
+        5,
+        0,
+        "pert_flow"
+      ],
+      [
+        5,
+        2,
+        0,
+        5,
+        1,
+        "pert_flow"
+      ],
+      [
+        6,
+        3,
+        0,
+        6,
+        0,
+        "pert_flow"
+      ],
+      [
+        7,
+        2,
+        0,
+        6,
+        1,
+        "pert_flow"
+      ],
+      [
+        8,
+        3,
+        0,
+        7,
+        0,
+        "pert_flow"
+      ],
+      [
+        9,
+        2,
+        0,
+        7,
+        1,
+        "pert_flow"
+      ],
+      [
+        10,
+        3,
+        0,
+        8,
+        0,
+        "pert_flow"
+      ],
+      [
+        11,
+        2,
+        0,
+        8,
+        1,
+        "pert_flow"
+      ],
+      [
+        12,
+        3,
+        0,
+        9,
+        0,
+        "pert_flow"
+      ],
+      [
+        13,
+        2,
+        0,
+        9,
+        1,
+        "pert_flow"
+      ],
+      [
+        14,
+        4,
+        0,
+        10,
+        0,
+        "pert_flow"
+      ],
+      [
+        15,
+        5,
+        0,
+        10,
+        1,
+        "pert_flow"
+      ],
+      [
+        16,
+        6,
+        0,
+        10,
+        2,
+        "pert_flow"
+      ],
+      [
+        17,
+        7,
+        0,
+        10,
+        3,
+        "pert_flow"
+      ],
+      [
+        18,
+        8,
+        0,
+        10,
+        4,
+        "pert_flow"
+      ],
+      [
+        19,
+        9,
+        0,
+        10,
+        5,
+        "pert_flow"
+      ],
+      [
+        20,
+        3,
+        0,
+        11,
+        0,
+        "pert_flow"
+      ],
+      [
+        21,
+        10,
+        0,
+        12,
+        0,
+        "pert_flow"
+      ],
+      [
+        22,
+        3,
+        0,
+        13,
+        0,
+        "pert_flow"
+      ],
+      [
+        23,
+        3,
+        0,
+        14,
+        0,
+        "pert_flow"
+      ],
+      [
+        24,
+        3,
+        0,
+        15,
+        0,
+        "pert_flow"
+      ],
+      [
+        25,
+        15,
+        0,
+        16,
+        0,
+        "pert_flow"
+      ],
+      [
+        26,
+        15,
+        0,
+        17,
+        0,
+        "pert_flow"
+      ],
+      [
+        27,
+        17,
+        0,
+        18,
+        0,
+        "pert_flow"
+      ],
+      [
+        28,
+        15,
+        0,
+        19,
+        0,
+        "pert_flow"
+      ],
+      [
+        29,
+        17,
+        0,
+        20,
+        0,
+        "pert_flow"
+      ],
+      [
+        30,
+        16,
+        0,
+        21,
+        0,
+        "pert_flow"
+      ],
+      [
+        31,
+        18,
+        0,
+        21,
+        1,
+        "pert_flow"
+      ],
+      [
+        32,
+        19,
+        0,
+        21,
+        2,
+        "pert_flow"
+      ],
+      [
+        33,
+        20,
+        0,
+        21,
+        3,
+        "pert_flow"
+      ],
+      [
+        34,
+        12,
+        0,
+        22,
+        0,
+        "pert_flow"
+      ],
+      [
+        35,
+        11,
+        0,
+        22,
+        1,
+        "pert_flow"
+      ],
+      [
+        36,
+        13,
+        0,
+        22,
+        2,
+        "pert_flow"
+      ],
+      [
+        37,
+        14,
+        0,
+        22,
+        3,
+        "pert_flow"
+      ],
+      [
+        38,
+        22,
+        0,
+        23,
+        0,
+        "pert_flow"
+      ],
+      [
+        39,
+        25,
+        0,
+        27,
+        0,
+        "pert_flow"
+      ],
+      [
+        40,
+        27,
+        0,
+        28,
+        0,
+        "pert_flow"
+      ],
+      [
+        41,
+        26,
+        0,
+        29,
+        0,
+        "pert_flow"
+      ]
+    ],
+    "groups": [],
+    "config": {},
+    "extra": {},
+    "version": 0.4
+  }
+}

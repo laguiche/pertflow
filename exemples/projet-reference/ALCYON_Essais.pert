@@ -1,0 +1,1461 @@
+{
+  "version": "1.0",
+  "meta": {
+    "lot_id": "p-mtsbkv40-26y7jg",
+    "revision": 4,
+    "history": [
+      {
+        "rev": 1,
+        "saved_at": "2026-09-08T09:00",
+        "saved_by": "Paul Lemaire",
+        "comment": "Premier planning des essais (bassin et mer)",
+        "fingerprint": "17c5af04d9cf2a"
+      },
+      {
+        "rev": 2,
+        "saved_at": "2026-09-15T16:00",
+        "saved_by": "Paul Lemaire",
+        "comment": "Les essais en mer passent dans un lot à part",
+        "fingerprint": "07f09b47a677b9"
+      },
+      {
+        "rev": 3,
+        "saved_at": "2026-10-21T10:00",
+        "saved_by": "Paul Lemaire",
+        "comment": "Revue COPIL n°3 appliquée",
+        "fingerprint": "18d0718e334201"
+      },
+      {
+        "rev": 4,
+        "saved_at": "2026-12-08T14:00",
+        "saved_by": "Paul Lemaire",
+        "comment": "Avancement au 11/12 : hall prêt",
+        "fingerprint": "1a748c1c8f579a"
+      }
+    ],
+    "author": "",
+    "title": "ALCYON — Essais",
+    "t0": "2026-09-07",
+    "unit": "j",
+    "layout_gap": 30,
+    "link_mode": "courbe",
+    "prop_width": true,
+    "time_grid": false,
+    "time_grid_intensity": 1,
+    "hours_per_month": 135,
+    "hours_per_day": 8,
+    "hourly_rate": 136,
+    "groups": {
+      "Intégration": "#B9770E",
+      "Bassin": "#2471A3",
+      "Mer": "#1A5276"
+    },
+    "new_task_mode": "libre",
+    "new_task_group": "",
+    "autosave": true,
+    "deliv_margin": {
+      "j": 5,
+      "sem": 1,
+      "mois": 1
+    },
+    "deliv_concurrency": 5,
+    "review": {
+      "draft": null,
+      "journal": [],
+      "applied": [
+        "rv-mv9hl6o0-kbz0"
+      ]
+    }
+  },
+  "graph": {
+    "last_node_id": 30,
+    "last_link_id": 31,
+    "nodes": [
+      {
+        "id": 1,
+        "type": "pert/milestone",
+        "pos": [
+          1800,
+          364
+        ],
+        "size": [
+          265.935546875,
+          120
+        ],
+        "flags": {},
+        "order": 0,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              1
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mlowyts0-i3psnj",
+          "label": "Revue de conception détaillée (RCD)",
+          "due_date": "2026-10-16",
+          "due_mode": "date",
+          "due_offset": null,
+          "tag": "DOTD",
+          "notes": "",
+          "deliverables": [
+            {
+              "ref": "RCD-01",
+              "name": "Dossier de conception détaillée",
+              "scope": "CLIENT"
+            },
+            {
+              "ref": "RCD-02",
+              "name": "Plan de qualification",
+              "scope": "CLIENT"
+            },
+            {
+              "ref": "RCD-03",
+              "name": "Analyse de sûreté de fonctionnement",
+              "scope": "PARTENAIRE"
+            }
+          ],
+          "shared": {
+            "owner": "p-mlowyts0-igehg5",
+            "owner_title": "ALCYON — Programme",
+            "rev": 3,
+            "forecast": "2026-09-14",
+            "forecast_from": "ALCYON — Programme rév. 3",
+            "read_at": "2026-10-21T10:00"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 2,
+        "type": "pert/milestone",
+        "pos": [
+          5880,
+          364
+        ],
+        "size": [
+          226.126953125,
+          120
+        ],
+        "flags": {},
+        "order": 1,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              2
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mmiyaao0-bdi81m",
+          "label": "Structure livrée à l'intégration",
+          "due_date": "2027-02-01",
+          "due_mode": "date",
+          "due_offset": 232,
+          "tag": "COTD",
+          "notes": "Engagement en T0 + X chez son porteur : la revue le décide en T0 + X.",
+          "deliverables": [
+            {
+              "ref": "STR-03",
+              "name": "Coque et flotteur assemblés",
+              "scope": "INTERNE"
+            },
+            {
+              "ref": "STR-04",
+              "name": "PV de contrôle dimensionnel",
+              "scope": "CLIENT"
+            }
+          ],
+          "shared": {
+            "owner": "p-mmiyaao0-6kmllx",
+            "owner_title": "ALCYON — Structure",
+            "rev": 3,
+            "forecast": "2027-01-26",
+            "forecast_from": "ALCYON — Programme rév. 3",
+            "read_at": "2026-10-21T10:00"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 3,
+        "type": "pert/milestone",
+        "pos": [
+          4500,
+          364
+        ],
+        "size": [
+          211.970703125,
+          120
+        ],
+        "flags": {},
+        "order": 2,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              3
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mmm1qn40-dquzy5",
+          "label": "Sous-système énergie livré",
+          "due_date": "2026-12-18",
+          "due_mode": "date",
+          "due_offset": null,
+          "tag": "COTD",
+          "notes": "",
+          "deliverables": [
+            {
+              "ref": "ENE-01",
+              "name": "Pack batteries qualifié",
+              "scope": "INTERNE"
+            },
+            {
+              "ref": "ENE-02",
+              "name": "Rapport d'essais de cyclage",
+              "scope": "CLIENT"
+            }
+          ],
+          "shared": {
+            "owner": "p-mmm1qn40-ceb644",
+            "owner_title": "ALCYON — Énergie",
+            "rev": 3,
+            "forecast": "2026-10-26",
+            "forecast_from": "ALCYON — Programme rév. 3",
+            "read_at": "2026-10-21T10:00"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 4,
+        "type": "pert/milestone",
+        "pos": [
+          3600,
+          364
+        ],
+        "size": [
+          239.287109375,
+          120
+        ],
+        "flags": {},
+        "order": 3,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              6
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mmn6gow0-ok2pc3",
+          "label": "Charge utile instrumentée livrée",
+          "due_date": "2026-11-27",
+          "due_mode": "date",
+          "due_offset": null,
+          "tag": "COTD",
+          "notes": "",
+          "deliverables": [
+            {
+              "ref": "INS-02",
+              "name": "Charge utile instrumentée",
+              "scope": "INTERNE"
+            }
+          ],
+          "shared": {
+            "owner": "p-mmn6gow0-xdrxc0",
+            "owner_title": "ALCYON — Instrumentation",
+            "rev": 3,
+            "forecast": "2026-09-22",
+            "forecast_from": "ALCYON — Programme rév. 3",
+            "read_at": "2026-10-21T10:00"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 5,
+        "type": "pert/milestone",
+        "pos": [
+          3900,
+          364
+        ],
+        "size": [
+          208.619140625,
+          120
+        ],
+        "flags": {},
+        "order": 4,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              8
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "j-mnpthuo0-8dr8za",
+          "label": "Logiciel embarqué V1 livré",
+          "due_date": "2026-12-04",
+          "due_mode": "date",
+          "due_offset": null,
+          "tag": "COTD",
+          "notes": "",
+          "deliverables": [
+            {
+              "ref": "LOG-01",
+              "name": "Logiciel embarqué V1 (binaire et sources)",
+              "scope": "INTERNE"
+            },
+            {
+              "ref": "LOG-02",
+              "name": "Dossier de tests unitaires",
+              "scope": "CLIENT"
+            }
+          ],
+          "shared": {
+            "owner": "p-mnpthuo0-dxfdzx",
+            "owner_title": "ALCYON — Logiciel",
+            "rev": 3,
+            "forecast": "2026-11-17",
+            "forecast_from": "ALCYON — Programme rév. 3",
+            "read_at": "2026-10-21T10:00"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 6,
+        "type": "pert/activity",
+        "pos": [
+          60,
+          364
+        ],
+        "size": [
+          600,
+          122
+        ],
+        "flags": {},
+        "order": 5,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              58
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              4,
+              9
+            ],
+            "pos": [
+              600,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mtsbkv40-yqzlex",
+          "label": "Préparation du hall d'intégration",
+          "duration": 10,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Paul Lemaire",
+          "macro_task": "Intégration",
+          "group": "Intégration",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#B9770E"
+        },
+        "color": "#B9770E",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 7,
+        "type": "pert/activity",
+        "pos": [
+          1830,
+          540
+        ],
+        "size": [
+          1200,
+          122
+        ],
+        "flags": {},
+        "order": 7,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 1,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              16
+            ],
+            "pos": [
+              1200,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mtsbkv40-71e22n",
+          "label": "Rédaction des procédures d'essais",
+          "duration": 20,
+          "etp": 1,
+          "charge_mode": "heures",
+          "charge_hours": 250,
+          "responsible": "Paul Lemaire",
+          "macro_task": "Intégration",
+          "group": "Bassin",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#2471A3"
+        },
+        "color": "#2471A3",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 8,
+        "type": "pert/activity",
+        "pos": [
+          5910,
+          540
+        ],
+        "size": [
+          900,
+          146
+        ],
+        "flags": {},
+        "order": 8,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 2,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 3,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 4,
+            "pos": [
+              0,
+              98
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              118
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              5
+            ],
+            "pos": [
+              900,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mtsbkv40-e7egux",
+          "label": "Intégration mécanique",
+          "duration": 15,
+          "etp": 3,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Paul Lemaire",
+          "macro_task": "Intégration",
+          "group": "Intégration",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#B9770E"
+        },
+        "color": "#B9770E",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 9,
+        "type": "pert/activity",
+        "pos": [
+          6840,
+          540
+        ],
+        "size": [
+          900,
+          126
+        ],
+        "flags": {},
+        "order": 10,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 5,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 6,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              98
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              7
+            ],
+            "pos": [
+              900,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mtsbkv40-fpnrdg",
+          "label": "Intégration électrique et instrumentation",
+          "duration": 15,
+          "etp": 3,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Paul Lemaire",
+          "macro_task": "Intégration",
+          "group": "Intégration",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#B9770E"
+        },
+        "color": "#B9770E",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 10,
+        "type": "pert/activity",
+        "pos": [
+          7770,
+          540
+        ],
+        "size": [
+          600,
+          126
+        ],
+        "flags": {},
+        "order": 11,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 7,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 8,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              98
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              10
+            ],
+            "pos": [
+              600,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mtsbkv40-9g3ifr",
+          "label": "Chargement du logiciel et tests fonctionnels",
+          "duration": 10,
+          "etp": 2,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Paul Lemaire",
+          "macro_task": "Intégration",
+          "group": "Intégration",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#B9770E"
+        },
+        "color": "#B9770E",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 11,
+        "type": "pert/activity",
+        "pos": [
+          690,
+          364
+        ],
+        "size": [
+          180,
+          140
+        ],
+        "flags": {},
+        "order": 9,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 9,
+            "pos": [
+              0,
+              76
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              96
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              11
+            ],
+            "pos": [
+              180,
+              76
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mtsbkv40-czv3lh",
+          "label": "Réservation du bassin d'essais",
+          "duration": 3,
+          "etp": 0.2,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Paul Lemaire",
+          "macro_task": "Essais en bassin",
+          "group": "Bassin",
+          "notes": "",
+          "anticipated": false,
+          "progress": "TERMINE",
+          "color": "#2471A3"
+        },
+        "color": "#2471A3",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 12,
+        "type": "pert/activity",
+        "pos": [
+          8400,
+          540
+        ],
+        "size": [
+          600,
+          126
+        ],
+        "flags": {},
+        "order": 12,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 10,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 11,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              98
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              12,
+              15
+            ],
+            "pos": [
+              600,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mtsbkv40-v0knet",
+          "label": "Essais de flottabilité en bassin",
+          "duration": 10,
+          "etp": 2,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Paul Lemaire",
+          "macro_task": "Essais en bassin",
+          "group": "Bassin",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#2471A3"
+        },
+        "color": "#2471A3",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 13,
+        "type": "pert/activity",
+        "pos": [
+          9030,
+          540
+        ],
+        "size": [
+          300,
+          122
+        ],
+        "flags": {},
+        "order": 13,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 12,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              13
+            ],
+            "pos": [
+              300,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mtsbkv40-44jtn5",
+          "label": "Campagne de mesures en bassin n°1",
+          "duration": 5,
+          "etp": 2,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Paul Lemaire",
+          "macro_task": "Essais en bassin",
+          "group": "Bassin",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#2471A3"
+        },
+        "color": "#2471A3",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 14,
+        "type": "pert/activity",
+        "pos": [
+          9360,
+          540
+        ],
+        "size": [
+          300,
+          122
+        ],
+        "flags": {},
+        "order": 15,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 13,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              14
+            ],
+            "pos": [
+              300,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mtsbkv40-qc2iod",
+          "label": "Campagne de mesures en bassin n°2",
+          "duration": 5,
+          "etp": 2,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Paul Lemaire",
+          "macro_task": "Essais en bassin",
+          "group": "Bassin",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#2471A3"
+        },
+        "color": "#2471A3",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 15,
+        "type": "pert/activity",
+        "pos": [
+          9690,
+          540
+        ],
+        "size": [
+          300,
+          122
+        ],
+        "flags": {},
+        "order": 16,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 14,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              78
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              18
+            ],
+            "pos": [
+              300,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mtsbkv40-z34ord",
+          "label": "Campagne de mesures en bassin n°3",
+          "duration": 5,
+          "etp": 2,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Paul Lemaire",
+          "macro_task": "Essais en bassin",
+          "group": "Bassin",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#2471A3"
+        },
+        "color": "#2471A3",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 16,
+        "type": "pert/activity",
+        "pos": [
+          9030,
+          364
+        ],
+        "size": [
+          720,
+          126
+        ],
+        "flags": {},
+        "order": 14,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 15,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 16,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              98
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              17
+            ],
+            "pos": [
+              720,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mtsbkv40-ln26w3",
+          "label": "Essais de tenue à la houle (bassin)",
+          "duration": 12,
+          "etp": 2,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Paul Lemaire",
+          "macro_task": "Essais en bassin",
+          "group": "Bassin",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#2471A3"
+        },
+        "color": "#2471A3",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 17,
+        "type": "pert/activity",
+        "pos": [
+          10020,
+          540
+        ],
+        "size": [
+          300,
+          126
+        ],
+        "flags": {},
+        "order": 17,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 17,
+            "pos": [
+              0,
+              58
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 18,
+            "pos": [
+              0,
+              78
+            ]
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null,
+            "pos": [
+              0,
+              98
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": [
+              19
+            ],
+            "pos": [
+              300,
+              58
+            ]
+          }
+        ],
+        "properties": {
+          "uid": "a-mtsbkv40-3enpg4",
+          "label": "Dépouillement des essais en bassin",
+          "duration": 5,
+          "etp": 1,
+          "charge_mode": "etp",
+          "charge_hours": null,
+          "responsible": "Inès Fabre",
+          "macro_task": "Essais en bassin",
+          "group": "Bassin",
+          "notes": "",
+          "anticipated": false,
+          "progress": "NON_COMMENCE",
+          "color": "#2471A3"
+        },
+        "color": "#2471A3",
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 18,
+        "type": "pert/milestone",
+        "pos": [
+          10350,
+          540
+        ],
+        "size": [
+          197.29296875,
+          120
+        ],
+        "flags": {},
+        "order": 18,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": 19
+          },
+          {
+            "name": "",
+            "type": "pert_flow",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "pert_flow",
+            "links": []
+          }
+        ],
+        "properties": {
+          "uid": "j-mtsbkv40-kyt4cx",
+          "label": "Fin des essais en bassin",
+          "due_date": "2027-04-30",
+          "due_mode": "date",
+          "due_offset": null,
+          "tag": "ING",
+          "notes": "",
+          "deliverables": [
+            {
+              "ref": "ESS-01",
+              "name": "Rapport d'essais en bassin",
+              "scope": "CLIENT"
+            }
+          ],
+          "shared": {
+            "owner": "p-mtsbkv40-26y7jg",
+            "owner_title": "ALCYON — Essais"
+          },
+          "strategic": true
+        },
+        "bgcolor": "#ffffff"
+      },
+      {
+        "id": 30,
+        "type": "pert/risk",
+        "pos": [
+          -420,
+          124
+        ],
+        "size": [
+          9840,
+          34
+        ],
+        "flags": {},
+        "order": 6,
+        "mode": 0,
+        "properties": {
+          "uid": "r-mtsbkv40-l66wlt",
+          "label": "Indisponibilité du bassin d'essais",
+          "start_offset": 0,
+          "covers": [
+            "a-mtsbkv40-v0knet",
+            "a-mtsbkv40-ln26w3"
+          ],
+          "color": "#5b2c6f"
+        }
+      }
+    ],
+    "links": [
+      [
+        1,
+        1,
+        0,
+        7,
+        0,
+        "pert_flow"
+      ],
+      [
+        2,
+        2,
+        0,
+        8,
+        0,
+        "pert_flow"
+      ],
+      [
+        3,
+        3,
+        0,
+        8,
+        1,
+        "pert_flow"
+      ],
+      [
+        4,
+        6,
+        0,
+        8,
+        2,
+        "pert_flow"
+      ],
+      [
+        5,
+        8,
+        0,
+        9,
+        0,
+        "pert_flow"
+      ],
+      [
+        6,
+        4,
+        0,
+        9,
+        1,
+        "pert_flow"
+      ],
+      [
+        7,
+        9,
+        0,
+        10,
+        0,
+        "pert_flow"
+      ],
+      [
+        8,
+        5,
+        0,
+        10,
+        1,
+        "pert_flow"
+      ],
+      [
+        9,
+        6,
+        0,
+        11,
+        0,
+        "pert_flow"
+      ],
+      [
+        10,
+        10,
+        0,
+        12,
+        0,
+        "pert_flow"
+      ],
+      [
+        11,
+        11,
+        0,
+        12,
+        1,
+        "pert_flow"
+      ],
+      [
+        12,
+        12,
+        0,
+        13,
+        0,
+        "pert_flow"
+      ],
+      [
+        13,
+        13,
+        0,
+        14,
+        0,
+        "pert_flow"
+      ],
+      [
+        14,
+        14,
+        0,
+        15,
+        0,
+        "pert_flow"
+      ],
+      [
+        15,
+        12,
+        0,
+        16,
+        0,
+        "pert_flow"
+      ],
+      [
+        16,
+        7,
+        0,
+        16,
+        1,
+        "pert_flow"
+      ],
+      [
+        17,
+        16,
+        0,
+        17,
+        0,
+        "pert_flow"
+      ],
+      [
+        18,
+        15,
+        0,
+        17,
+        1,
+        "pert_flow"
+      ],
+      [
+        19,
+        17,
+        0,
+        18,
+        0,
+        "pert_flow"
+      ]
+    ],
+    "groups": [],
+    "config": {},
+    "extra": {},
+    "version": 0.4
+  }
+}
